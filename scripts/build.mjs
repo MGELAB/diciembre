@@ -49,6 +49,7 @@ export function minificarCss(css) {
         (_m, r, g, b, a) => `#${hex(r)}${hex(g)}${hex(b)}${+a >= 1 ? "" : hex(a * 255)}`,
       )
       .replace(/([\s:,(-])0\.(\d)/g, "$1.$2")
+      .replace(/([\s:,(])transparent(?=[\s,;)}!])/g, "$1#0000")
       .trim()
       .replace(/\uE000(\d+)\uE000/g, (_m, i) => apartados[i])
   );
@@ -363,7 +364,7 @@ ${pagina.html}
     console.log(`dist/beamly-iframe.html ${kb(iframeHtml)}`);
     if (!(A.uuid && A.formId && cfg.privacyUrl))
       console.warn(
-        "Aviso: falta configurar Acumbamail (uuid, formId) o privacyUrl en src/config.json; el formulario queda oculto y se ofrece WhatsApp.",
+        "Aviso: falta configurar Acumbamail (uuid, formId) o privacyUrl en src/config.json; sin formulario: el cierre es el aviso «Próximamente».",
       );
     if (!base)
       console.warn(

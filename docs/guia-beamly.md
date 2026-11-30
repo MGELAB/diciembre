@@ -88,11 +88,15 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 - [ ] Las portadas de los podcasts cargan (en la cinta de arriba y en las tarjetas).
 - [ ] El botón «Empezar por hoy» baja a la sección «Hoy toca». No debe mandarte al inicio del sitio.
 - [ ] «Hoy toca» muestra la fecha de hoy y el episodio del día.
+- [ ] «La ruta del mes» es un calendario de ventanas del 29 nov al 25 dic, con la de hoy en dorado y las de días pasados abiertas. En el celular se desliza de lado y al abrir la página queda centrado en hoy.
+- [ ] Al tocar un día del calendario, la página sube a «Hoy toca», que dice «Lo del…» con ese día, y aparece «Volver a hoy». «Volver a hoy» regresa al día de hoy.
+- [ ] Los botones del calendario no salen vacíos (cada ventana trae su día de la semana y su número).
 - [ ] El botón «Escucha un adelanto» de una tarjeta reproduce audio.
 - [ ] Al dar play aparece el reproductor abajo a la izquierda, completo y sin tapar los botones redondos del sitio (subir y micrófono). Sigue ahí al bajar hasta el pie de la página.
 - [ ] El menú del sitio sigue funcionando y nada de la página lo tapa.
 - [ ] Ve a otra página del sitio con el menú y vuelve a la de diciembre: todo sigue bien (animaciones, «Hoy toca», audio).
 - [ ] El botón «Compartir por WhatsApp» abre WhatsApp con el mensaje y el enlace `https://juandiegonetwork.com/diciembre2026`.
+- [ ] Mientras el correo no esté configurado, la página termina con el aviso «Próximamente · Un correo diario» bajo el sol, sin botón ni campo de correo. En el celular, el título «Este diciembre, no camines solo.» se lee bien sobre el fondo rosa.
 - [ ] Al pegar el enlace en un chat de WhatsApp aparece la vista previa con la imagen (puede tardar unos minutos la primera vez).
 - [ ] Probado en iPhone con Safari.
 - [ ] Probado en Android con Chrome.

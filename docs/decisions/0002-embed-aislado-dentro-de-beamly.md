@@ -86,3 +86,16 @@ La segunda versión publicada salió con botones en blanco y títulos descuadrad
 **Cómo se prueba.** `tests/e2e/editor-beamly.mjs` ahora, además de pasar el embed por GrapesJS, vacía los botones, quita los `alt`, añade el CSS guardado de la primera versión (`tests/e2e/fixtures/`) y mete las reglas sueltas. Falla con la versión que estaba publicada y pasa con la nueva. La comprobación final se hizo poniendo el bloque en la página publicada real sin quitar sus estilos viejos: 0 diferencias en 577 elementos, a 1440 y a 390.
 
 **Ajustes visuales incluidos**, hechos en código sin pasar por Stitch (va contra `CLAUDE.md` §4 y queda anotado en MAT-77): el medallón de cada estación y su etiqueta son opacos y van centrados sobre el hilo dorado; las opciones de «¿No sabes por dónde empezar?» llevan sangría para no quedar encima del hilo.
+
+## Tercera actualización del 30 nov: calendario de Adviento, cierre «Próximamente» y peso
+
+El cliente pidió cambiar la línea de 6 puntos de «La ruta del mes» por un calendario de 27 ventanas y terminar la página en compartir, con un aviso «Próximamente» para el correo (diseño v2 de Stitch, `docs/design/v2/`). Con eso el embed pasaba de 150 KB, el único tamaño que se sabe que Beamly acepta.
+
+**Decisión.**
+
+- Las 27 ventanas **no van en el HTML**: el script las arma con los datos del calendario que ya viajan en él y con los textos de la lista de hitos del HTML, que es lo que se ve sin JS. Así pesan poco y Beamly no puede vaciar 27 botones. Los rótulos de tramo usan los textos de `contenido.json` tal cual.
+- El hilo dorado ya no recorre la línea de la ruta: baja recto por el margen izquierdo, como en las estaciones. En escritorio la ruta lleva más relleno lateral y en móvil el carril empieza a la derecha del hilo, para que nunca pase por debajo de una ventana o un texto (lo vigila `tests/e2e/smoke.mjs` a 390, 768, 1024 y 1440).
+- **El build solo incluye el estado del cierre que toca.** Los bloques marcados con `@jd:correo` (CSS y JS del formulario) y `@jd:pronto` (aviso «Próximamente») en `src/styles.css` y `src/app.js` se quitan según `src/config.json`. Al configurar Acumbamail basta con volver a correr el build.
+- `minificarCss` acorta además `transparent` a `#0000` y quita las comillas de `[atributo="valor"]`.
+
+**Consecuencias.** El embed queda en 149.9 KB, por debajo del límite de la prueba (150 KB) pero con muy poco margen: cualquier añadido obliga a quitar otra cosa o a probar en Beamly un bloque mayor. La comprobación contra la página publicada real (bloque pasado por el motor del editor, botones vaciados y estilos viejos presentes) dio 0 diferencias en 700 elementos, a 1440 y a 390.

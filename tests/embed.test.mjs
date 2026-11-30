@@ -460,6 +460,13 @@ test("minificarCss no toca url() ni cadenas", () => {
     min,
     `a{background:url("img-0.5x.png"),url(foto-0.5.jpg);content:"x ,  0.5";opacity:.5}`,
   );
+  // Para ganar peso: transparent → #0000 y comillas fuera en [atributo="valor"].
+  assert.equal(
+    minificarCss(
+      `a[data-x="uno"] { background: linear-gradient(#000, transparent); content: "transparent" }`,
+    ),
+    `a[data-x=uno]{background:linear-gradient(#000,#0000);content:"transparent"}`,
+  );
 });
 
 test("acortarClases no reescribe /jd-… dentro de URL", () => {

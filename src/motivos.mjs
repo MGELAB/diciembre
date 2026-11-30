@@ -275,11 +275,11 @@ export function rayosSol() {
 
 // Estrella de Belén: ocho puntas, la de abajo más larga, apuntando al sol.
 export function belen() {
-  const largos = [27, 9, 20, 9, 40, 9, 20, 9];
+  const largos = [28, 12, 21, 12, 41, 12, 21, 12];
   const p = [];
   for (let i = 0; i < 16; i++) {
     const a = (i * Math.PI) / 8 - Math.PI / 2;
-    const r = i % 2 ? 3 : largos[i / 2];
+    const r = i % 2 ? 4.5 : largos[i / 2];
     p.push(`${r1(31 + r * Math.cos(a))} ${r1(30 + r * Math.sin(a))}`);
   }
   return svg(

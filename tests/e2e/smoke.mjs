@@ -438,7 +438,7 @@ for (const ancho of [390, 768, 1024, 1440]) {
   });
   if (ancho >= 1024) {
     r.ok(
-      !v.ancho &&
+      v.desliza === "visible" &&
         Math.abs(v.p29.left - v.p13.left) < 1 &&
         v.p13.top > v.p29.bottom &&
         Math.abs(v.p12.top - v.p29.top) < 1,

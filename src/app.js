@@ -383,7 +383,7 @@
       domingo: VELA,
       gaudete: VELA,
       sjd: '<path d="M12 4v16M7.5 9h9"/>',
-      gpe: '<circle cx="12" cy="9.5" r="4.5"/><path d="M12 7v3.5M12 14v6.5l-3-2"/>',
+      gpe: '<circle cx="12" cy="9.5" r="4.5"/><path d="M12 7.3c1.6.7 1.6 2.9-.3 3.3-1.4-.2-1.6-1.8-.6-2.5M12 14v6.5l-3-2"/>',
       posada: FAROL,
       nochebuena: FAROL,
       navidad:

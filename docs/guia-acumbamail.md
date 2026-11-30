@@ -6,11 +6,11 @@ Esta guía explica cómo encender el correo diario de diciembre: la suscripción
 
 ## Qué hace la página hoy
 
-Mientras falte configuración, **la página no promete ningún correo**: no muestra el campo, «Hoy toca» no trae el botón «¿Te lo mandamos cada mañana?» y la sección final, bajo el título «¿Quieres que sea más fácil?», dice:
+Mientras falte configuración, **la página no pide ningún correo**: no muestra el campo, «Hoy toca» no trae el botón «¿Te lo mandamos cada mañana?» y la página termina en «Compartir» y, debajo, un aviso sereno sin botón:
 
-> Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.
+> **Próximamente · Un correo diario.** Cada mañana, el episodio exacto de ese día en tu correo, hasta Navidad. Lo estamos preparando. Mientras tanto, aquí siempre está lo de hoy.
 
-y ofrece el botón de WhatsApp. Así nadie deja su correo en un formulario que no lleva a ningún lado. Se puede publicar la página hoy así, y activar el correo después.
+Así nadie deja su correo en un formulario que no lleva a ningún lado. Se puede publicar la página hoy así, y activar el correo después. **Al configurar el correo (paso B), el aviso «Próximamente» se convierte en el formulario** «¿Quieres que sea más fácil?» y aparece el botón «¿Te lo mandamos cada mañana?» en «Hoy toca». Es automático: lo decide el build según `src/config.json`.
 
 ## Paso A. Crear la lista y el formulario en Acumbamail
 
@@ -53,7 +53,7 @@ Estos datos no son secretos: aparecen en cualquier formulario publicado. **No ma
 Lo hace el equipo técnico:
 
 1. Llena en `src/config.json`: `acumbamail.uuid`, `acumbamail.formId`, `privacyUrl` y, si el formulario lo exige, `acumbamail.extraFields` (campos extra) o `acumbamail.emailField` (si el campo de correo no se llama `email_1`). Ajusta `acumbamail.dobleOptIn` a lo que tenga la lista: cambia el mensaje de éxito.
-2. Corre `npm run build`. El aviso «falta configurar Acumbamail» debe desaparecer.
+2. Corre `npm run build`. El aviso «falta configurar Acumbamail» debe desaparecer y el cierre de `dist/` pasa del aviso «Próximamente» al formulario.
 3. Corre `npm test` y `npm run lint`.
 4. Hace commit y push con `MAT-77` en el mensaje.
 5. Se vuelve a pegar `dist/beamly-embed.html` en el widget «Embed Code» de Beamly (pasos en `docs/guia-beamly.md`).

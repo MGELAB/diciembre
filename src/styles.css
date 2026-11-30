@@ -1255,6 +1255,8 @@
   color: var(--jd-tinta);
   font-size: 8px;
   font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   translate: -50% 0;
@@ -2247,11 +2249,14 @@
   height: 56px;
   margin: 0 auto 32px;
   fill: var(--jd-oro);
+  stroke: var(--jd-oro-oscuro);
+  stroke-width: 0.8;
   filter: drop-shadow(0 0 10px rgba(242, 196, 61, 0.7));
 }
 
 #jdn-dic .jd-belen-c {
   fill: var(--jd-crema);
+  stroke: none;
 }
 /* @jd:fin */
 
@@ -3204,13 +3209,18 @@
     padding: 64px 0 128px;
   }
 
+  /* Más relleno lateral que el resto: deja libre el hilo dorado del margen izquierdo. */
+  #jdn-dic .jd-ruta-int {
+    padding: 0 104px;
+  }
+
   /* Una sola rejilla de 14 columnas para las dos filas (29 nov a 12 dic, 13 a 25 dic), con los
-     rótulos encima de cada fila. El relleno lateral deja libre el hilo del margen izquierdo. */
+     rótulos encima de cada fila. */
   #jdn-dic .jd-cal {
     grid-template-columns: repeat(14, minmax(0, 76px));
     justify-content: center;
     margin: 48px 0 0;
-    padding: 16px 40px 8px;
+    padding: 16px 0 8px;
     overflow: visible;
     mask-image: none;
   }
@@ -3263,9 +3273,8 @@
   }
 
   #jdn-dic .jd-cal-siempre {
-    max-width: 1198px;
+    max-width: 1118px;
     margin: 36px auto 0;
-    padding: 0 40px;
     font-size: 18px;
   }
 

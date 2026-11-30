@@ -71,15 +71,16 @@ Tipografía: Alegreya 700 para títulos y Alegreya 400 itálica para las frases;
 |---|---|---|---|---|---|
 | Hero | manto `#0B2A33` con estrellas | oro | estrellas del manto, hilo que nace | H1 arriba, una cinta de portadas abajo | H1 a la izquierda en 7 columnas; dos cintas de portadas inclinadas -3° cruzando el pie del hero |
 | Hoy toca | manto, tarjeta crema translúcida con borde oro | oro | fecha grande tipo calendario de hojas | tarjeta a todo el ancho | tarjeta centrada de 960px, fecha a la izquierda y episodios a la derecha |
-| Ruta del mes | manto a morado | oro | hilo horizontal con 6 nodos | carril deslizable con el tramo actual centrado | los 6 nodos en una fila |
+| Ruta del mes | manto a morado | oro | calendario de Adviento: 27 ventanas en forma de nicho | carril deslizable centrado en hoy, con los rótulos encima | rejilla de 14 columnas en dos filas (29 nov a 12 dic, 13 a 25 dic) |
 | Bloque 1 Adviento | morado `#3B1D5E` | oro | corona de Adviento: 4 velas en SVG, encendidas según la semana | tarjetas apiladas | 2 tarjetas lado a lado |
 | Bloque 2 Guadalupe | verde azulado `#103B46` | rosa `#C8506A` | rosas de Castilla en línea fina | carrusel, 1 tarjeta y asoma la siguiente | 4 tarjetas en fila |
 | Bloque 3 Peques | terracota cálido `#8A3B1E` | oro | nopales y cerritos en trazo redondeado | tarjetas apiladas | 2 tarjetas grandes, más juguetonas (giro leve) |
 | Bloque 4 Navidad | rojo profundo `#7A1A1F` | oro | farolitos de posada y estrella de Belén | tarjetas apiladas | 2 tarjetas lado a lado |
 | Bloque 5 Noches | azul marino `#101B4A` | oro pálido | luna creciente y estrellas quietas | carrusel | 3 tarjetas en fila |
 | ¿Por dónde empezar? | degradado de marino a rosa de alba `#E8A598` | tinta | el cielo empieza a aclarar | botones apilados | 6 botones en 2 filas, resultado al lado |
-| Compartir | rosa de alba a crema | oliva | el hilo llega al final | centrado | centrado |
-| CTA final | crema `#FEFFEC` | oliva y oro | sol naciendo: semicírculo dorado en el borde superior | formulario apilado | campo y botón en una línea |
+| Compartir | rosa de alba (el título siempre sobre rosa, contraste AA) | oliva | el hilo llega al final | centrado | centrado |
+| Cierre (sin correo: «Próximamente») | alba a crema | oliva y oro | estrella de Belén sobre el sol naciendo | sol de 240px, 13 miniaturas en dos filas | sol de 360px, 13 miniaturas en una fila |
+| Cierre (con correo: formulario) | crema `#FEFFEC` | oliva y oro | sol naciendo | formulario apilado | campo y botón en una línea |
 
 El texto sobre cada fondo debe cumplir contraste AA: crema sobre los fondos oscuros, tinta sobre alba y crema.
 
@@ -89,11 +90,14 @@ Esta sección manda. El prompt de Stitch se escribe a partir de ella y, si el re
 
 1. **Hero.** H1 «Prepárate este diciembre con JDN», con «diciembre» en Alegreya itálica dorada. Subtítulo y párrafo del brief, textuales. Fondo: cielo estrellado en canvas. Las 13 portadas pasan en cinta continua (marquee CSS): una fila en móvil, dos filas en sentidos opuestos en escritorio. Estas portadas cargan sin `lazy`, a 320px. Botón principal «Empezar por hoy» (baja a la sección 2). Secundario «Ver los 13 podcasts».
 2. **Hoy toca.** Tarjeta que sabe qué día es: fecha, qué celebramos y lo de hoy con botón de play. **Tope: 1 episodio principal, hasta 3 «también hoy» y 1 «para la noche».** Nada más. Trae un botón corto «¿Te lo mandamos cada mañana?» que baja al CTA final, y un enlace «¿Llegaste tarde? Empieza por el Día 1». Sin JS muestra un texto fijo de arranque. Después del 25 dic muestra «Feliz Navidad» con los programas de todos los días.
-3. **La ruta del mes.** Línea de tiempo compacta con los hitos del brief: 29 nov, 9 dic, 12 dic, 16 al 24 dic, 24 y 25 dic, y «todos los días». Resalta el tramo actual. Resuelve la duda del brief sobre el mini calendario.
+3. **La ruta del mes.** Calendario de Adviento de 27 ventanas, del 29 nov al 25 dic (diseño v2 de Stitch, `docs/design/v2/`). Cada ventana muestra el día de la semana, el número y, si toca, un icono: vela los domingos de Adviento (rosa el 13, Gaudete), cruz el 9 dic (San Juan Diego, con contorno dorado), rosa el 12, farolito del 16 al 24 y estrella el 25. Tres estados: ya pasó (abierta, interior ámbar), hoy (oro) y por venir. Encima de cada tramo, los rótulos con la fecha y «qué celebramos» de la tabla del brief, tal cual; «Todos los días» va como línea de cierre. **Al tocar un día, «Hoy toca» muestra ese día** («Lo del 3 de diciembre», con el mismo tope) y aparece «Volver a hoy». Escritorio: rejilla de 14 columnas en dos filas. Móvil: carril deslizable centrado en hoy. Se maneja con teclado (flechas, Inicio, Fin, Enter). Las ventanas las arma el script; sin JS se ve la tabla de la ruta como lista. Fuera del 29 nov al 25 dic ninguna ventana es «hoy», pero todas se pueden tocar.
 4. **Bloques 1 a 5.** Cada bloque: número de estación, título, entrada y sus podcasts como tarjetas en carrusel deslizable (en escritorio se ven todas si son 2 o 3). Tarjeta: portada, frase en itálica, descripción, botón con el texto exacto del brief, y accesos pequeños a Spotify, Apple y web cuando existan. Botón de adelanto «▶ Escucha un adelanto» que reproduce el tráiler o primer episodio en un reproductor único. Los programas en inglés llevan insignia «EN» y `lang="en"`. En el bloque 1 el de inglés va bajo el rótulo «Si el inglés es tu primera lengua».
 5. **¿No sabes por dónde empezar?** Seis situaciones del brief como botones; al tocar una aparece el podcast recomendado con su botón. Sin JS es la tabla completa.
-6. **Compartir.** «Este diciembre, no camines solo.» Botón de WhatsApp con el mensaje pre-escrito del brief y el enlace de la página. Redes `@juandiegonetwork` y `#DiciembreConJDN`.
-7. **CTA final: «¿Quieres que sea más fácil?»** Ya en fondo crema. Texto: cada mañana te llega al correo el episodio exacto de ese día, hasta Navidad. Campo de correo, casilla de consentimiento con enlace a privacidad, botón «Quiero mi episodio diario». Al suscribirse: confirmación y botón de WhatsApp otra vez.
+6. **Compartir.** «Este diciembre, no camines solo.» Botón de WhatsApp con el mensaje pre-escrito del brief y el enlace de la página. Redes `@juandiegonetwork` y `#DiciembreConJDN`. Mientras el correo no esté configurado, es la última sección con acciones.
+7. **Cierre.** Depende de `src/config.json` (D6):
+   - **Sin correo configurado (estado actual): aviso «Próximamente».** Estrella de Belén sobre el sol naciendo, antetítulo «Próximamente», título «Un correo diario» y el texto «Cada mañana, el episodio exacto de ese día en tu correo, hasta Navidad. Lo estamos preparando. Mientras tanto, aquí siempre está lo de hoy.» Debajo, las 13 miniaturas y la firma «Juan Diego Network · Un podcast a la vez.». Sin botón (el de WhatsApp está en compartir) y sin campo de correo.
+   - **Con el correo configurado: «¿Quieres que sea más fácil?»** Ya en fondo crema. Texto: cada mañana te llega al correo el episodio exacto de ese día, hasta Navidad. Campo de correo, casilla de consentimiento con enlace a privacidad, botón «Quiero mi episodio diario». Al suscribirse: confirmación y botón de WhatsApp otra vez.
+   - El build solo incluye el CSS y el JS del estado que toca (bloques `@jd:correo` y `@jd:pronto` de `src/styles.css` y `src/app.js`).
 
 Encabezado y pie propios solo en la versión Vercel. En Beamly ya los pone el sitio.
 
