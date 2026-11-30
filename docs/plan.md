@@ -63,12 +63,32 @@ Lo que debe provocar: «quiero darle play ya».
 | `--jd-rosa` | `#C8506A` | rosas del Tepeyac, 12 dic |
 | `--jd-rojo` | `#B3282D` | Navidad, acentos mínimos |
 
-Tipografía: Alegreya 700 (títulos; itálica para las frases), Montserrat 400/600 (cuerpo). Escala fluida con `clamp()`. Botones píldora.
+Tipografía: Alegreya 700 para títulos y Alegreya 400 itálica para las frases; Montserrat 400 y 700 para cuerpo. Son exactamente los pesos que ya carga el sitio (Alegreya 400/700/400 itálica, Montserrat 300/400/700): no usar 600 ni 700 itálica. Escala fluida con `clamp()`. Botones píldora.
+
+**Recorrido de fondos.** Toda la caminata es de noche hasta el bloque 5; el amanecer llega al final.
+
+| Sección | Fondo | Acento | Motivo | Móvil (390) | Escritorio (1440) |
+|---|---|---|---|---|---|
+| Hero | manto `#0B2A33` con estrellas | oro | estrellas del manto, hilo que nace | H1 arriba, una cinta de portadas abajo | H1 a la izquierda en 7 columnas; dos cintas de portadas inclinadas -3° cruzando el pie del hero |
+| Hoy toca | manto, tarjeta crema translúcida con borde oro | oro | fecha grande tipo calendario de hojas | tarjeta a todo el ancho | tarjeta centrada de 960px, fecha a la izquierda y episodios a la derecha |
+| Ruta del mes | manto a morado | oro | hilo horizontal con 6 nodos | carril deslizable con el tramo actual centrado | los 6 nodos en una fila |
+| Bloque 1 Adviento | morado `#3B1D5E` | oro | corona de Adviento: 4 velas en SVG, encendidas según la semana | tarjetas apiladas | 2 tarjetas lado a lado |
+| Bloque 2 Guadalupe | verde azulado `#103B46` | rosa `#C8506A` | rosas de Castilla en línea fina | carrusel, 1 tarjeta y asoma la siguiente | 4 tarjetas en fila |
+| Bloque 3 Peques | terracota cálido `#8A3B1E` | oro | nopales y cerritos en trazo redondeado | tarjetas apiladas | 2 tarjetas grandes, más juguetonas (giro leve) |
+| Bloque 4 Navidad | rojo profundo `#7A1A1F` | oro | farolitos de posada y estrella de Belén | tarjetas apiladas | 2 tarjetas lado a lado |
+| Bloque 5 Noches | azul marino `#101B4A` | oro pálido | luna creciente y estrellas quietas | carrusel | 3 tarjetas en fila |
+| ¿Por dónde empezar? | degradado de marino a rosa de alba `#E8A598` | tinta | el cielo empieza a aclarar | botones apilados | 6 botones en 2 filas, resultado al lado |
+| Compartir | rosa de alba a crema | oliva | el hilo llega al final | centrado | centrado |
+| CTA final | crema `#FEFFEC` | oliva y oro | sol naciendo: semicírculo dorado en el borde superior | formulario apilado | campo y botón en una línea |
+
+El texto sobre cada fondo debe cumplir contraste AA: crema sobre los fondos oscuros, tinta sobre alba y crema.
+
+Esta sección manda. El prompt de Stitch se escribe a partir de ella y, si el resultado de Stitch se aparta, se corrige en Stitch con `edit_screens` hasta que coincida.
 
 **Secciones, en orden:**
 
-1. **Hero.** H1 «Prepárate este diciembre con JDN». Subtítulo y párrafo del brief, textuales. Fondo: cielo estrellado en canvas con las estrellas del manto. Las 13 portadas flotan en arco o cinta en movimiento lento. Botón principal «Empezar por hoy» (baja a la sección 2). Secundario «Ver los 13 podcasts».
-2. **Hoy toca.** Tarjeta que sabe qué día es: fecha, qué celebramos y los episodios exactos de hoy con botón de play. Trae un enlace corto «¿Te lo mandamos cada mañana?» que baja al CTA final. Sin JS muestra un texto fijo de arranque. Antes del 29 nov y después del 25 dic muestra un estado propio.
+1. **Hero.** H1 «Prepárate este diciembre con JDN», con «diciembre» en Alegreya itálica dorada. Subtítulo y párrafo del brief, textuales. Fondo: cielo estrellado en canvas. Las 13 portadas pasan en cinta continua (marquee CSS): una fila en móvil, dos filas en sentidos opuestos en escritorio. Estas portadas cargan sin `lazy`, a 320px. Botón principal «Empezar por hoy» (baja a la sección 2). Secundario «Ver los 13 podcasts».
+2. **Hoy toca.** Tarjeta que sabe qué día es: fecha, qué celebramos y lo de hoy con botón de play. **Tope: 1 episodio principal, hasta 2 «también hoy» y 1 «para la noche».** Nada más. Trae un botón corto «¿Te lo mandamos cada mañana?» que baja al CTA final, y un enlace «¿Llegaste tarde? Empieza por el Día 1». Sin JS muestra un texto fijo de arranque. Después del 25 dic muestra «Feliz Navidad» con los programas de todos los días.
 3. **La ruta del mes.** Línea de tiempo compacta con los hitos del brief: 29 nov, 9 dic, 12 dic, 16 al 24 dic, 24 y 25 dic, y «todos los días». Resalta el tramo actual. Resuelve la duda del brief sobre el mini calendario.
 4. **Bloques 1 a 5.** Cada bloque: número de estación, título, entrada y sus podcasts como tarjetas en carrusel deslizable (en escritorio se ven todas si son 2 o 3). Tarjeta: portada, frase en itálica, descripción, botón con el texto exacto del brief, y accesos pequeños a Spotify, Apple y web cuando existan. Botón de adelanto «▶ Escucha un adelanto» que reproduce el tráiler o primer episodio en un reproductor único. Los programas en inglés llevan insignia «EN» y `lang="en"`. En el bloque 1 el de inglés va bajo el rótulo «Si el inglés es tu primera lengua».
 5. **¿No sabes por dónde empezar?** Seis situaciones del brief como botones; al tocar una aparece el podcast recomendado con su botón. Sin JS es la tabla completa.
@@ -84,7 +104,7 @@ Encabezado y pie propios solo en la versión Vercel. En Beamly ya los pone el si
 - Portadas con inclinación 3D al pasar el cursor; entrada escalonada al aparecer.
 - Nada de librerías: CSS, SVG y canvas propios.
 
-Los textos del brief se usan tal cual. Se corrigen solo erratas evidentes («acómpañanos» → «acompáñanos», «ASRM» → «ASMR» en la descripción; el título oficial del podcast se deja como está publicado). Texto nuevo, como el del CTA final, sigue la voz de JDN. Sin rayas largas (—) en ningún texto.
+Los textos del brief se usan tal cual, incluidos los títulos de tarjeta (por ejemplo «Las Posadas +Día a día hasta Navidad+ (feat. Caballeros de Colón)», no el título del feed). Se corrige solo la errata «acómpañanos» → «acompáñanos». Los títulos de episodio con erratas de origen se muestran corregidos: el episodio de introducción de Adviento, que en el feed dice «…en esta Cuaresma», se rotula «Introducción: una peregrinación espiritual en Adviento». Texto nuevo, como el del CTA final, sigue la voz de JDN. Sin rayas largas (—) en ningún texto.
 
 ## 4. Decisiones técnicas
 
@@ -97,13 +117,27 @@ Los textos del brief se usan tal cual. Se corrigen solo erratas evidentes («ac�
 - Fuentes: el sitio ya carga Alegreya y Montserrat. El embed además las pide con `@import` dentro de `<style>` como respaldo.
 - Todo el contenido existe en el HTML sin JS. El JS solo mejora.
 - Meta de tamaño del embed: menos de 150 KB. Imágenes siempre por URL.
-- Elementos fijos (reproductor) no tapan los botones flotantes de Beamly en la esquina inferior derecha.
+- El reproductor va `position: sticky` dentro de `#jdn-dic`, no `fixed`, y no tapa los botones flotantes de Beamly en la esquina inferior derecha.
+- **El sitio sirve `<base href="/">`: un `href="#seccion"` mandaría al inicio del sitio.** Los saltos internos son `<button>` con `scrollIntoView` y `scroll-margin-top`. No hay ningún `href="#…"`. En SVG no se usa `url(#id)` (degradados, máscaras, filtros por referencia); los degradados van en CSS.
+- **Beamly es una app Angular con SSR, hidratación y router sin recarga.** El script puede ejecutarse cero, una o dos veces, y el DOM puede reemplazarse:
+  - Inicio idempotente: marca `data-jd-init` en la raíz; si ya está, no repite. Si la raíz aún no existe, reintenta en `DOMContentLoaded` y con un sondeo corto.
+  - Un solo listener delegado en `#jdn-dic`; nada colgado de `window` o `document` sin registro para quitarlo.
+  - Autodesmontaje: el bucle de animación y el audio se detienen y los listeners se quitan cuando la raíz deja de estar en el documento (`isConnected`).
+  - Rama iframe: si `window.self !== window.top`, no se usa `100vw` y los enlaces llevan `target="_top"`.
+  - Diseño adaptable con container queries sobre `#jdn-dic`, no solo media queries.
+- Playwright no puede probar el editor de Beamly. `docs/guia-beamly.md` trae una lista de comprobación para después de publicar y un plan B: `dist/beamly-iframe.html`, un iframe a la versión de Vercel con ajuste de alto por `postMessage`.
 
 **D3. Imágenes.** Decoración solo con CSS, SVG en línea y canvas: cero imágenes decorativas externas. Portadas: URL oficial de Captivate pasada por el proxy de imágenes de Beamly (`https://images.beamly.com/fetch/<url-codificada>?w=640&q=80`), con `srcset`, `loading="lazy"`, dimensiones fijas y respaldo a la URL directa en `onerror`. Verificar que el proxy sirve desde otro origen; si no, usar la URL directa. La versión Vercel usa copias locales optimizadas (WebP, 640px) en `dist/assets/covers/`.
 
-**D4. Enlaces.** Botón principal de cada tarjeta: página del podcast en juandiegonetwork.com con `utm_source=diciembre&utm_medium=landing&utm_campaign=diciembre2026`. Para los dos sin página en JDN: su página `captivate.fm/listen`. Accesos secundarios: Spotify y Apple cuando haya enlace verificado. Todo enlace se comprueba con HTTP 200 en las pruebas.
+**D4. Enlaces y medición.** Botón principal de cada tarjeta: página del podcast en juandiegonetwork.com. Los parámetros `utm_source=diciembre&utm_medium=landing&utm_campaign=diciembre2026` van solo en la versión Vercel y en los correos; dentro de Beamly no, porque entre páginas del mismo dominio borrarían la fuente real de la visita. El sitio usa GA4: si existe `window.gtag`, se envían eventos `jd_play`, `jd_click_podcast`, `jd_suscripcion` y `jd_compartir`; si no existe, no pasa nada. Para los dos sin página en JDN: su página `captivate.fm/listen`. Accesos secundarios: Spotify y Apple cuando haya enlace verificado. Todo enlace se comprueba con HTTP 200 en las pruebas.
 
-**D5. Calendario.** `scripts/build-calendar.mjs` lee `docs/research/podcasts-fuente.json` y genera `src/data/calendario.json`. Reglas para 2026:
+**D5. Calendario.** `scripts/build-calendar.mjs` lee `docs/research/podcasts-fuente.json` y genera `src/data/calendario.json`.
+
+Primero se filtran los episodios ajenos (promociones de otros programas), con una lista de exclusión por `guid` y revisando `type` y título; por ejemplo, en Secretos hay un tráiler que promociona «Demonios: El Expediente Oculto». Una prueba fija los conteos de episodios propios tras filtrar, en el orden de `podcasts-fuente.json`: 27, 27, 9, 9, 21, 6, 10, 9, 10, 9, 5, 29, 41. Si un conteo no cuadra, se revisa a mano antes de seguir.
+
+El **adelanto** de cada tarjeta es el tráiler propio del programa si existe; si no, su primer episodio. Queda en una tabla explícita dentro de `src/data/podcasts.json`.
+
+Reglas para 2026:
 
 | Programa | Regla |
 |---|---|
@@ -114,23 +148,34 @@ Los textos del brief se usan tal cual. Se corrigen solo erratas evidentes («ac�
 | Here Is Told | 9 dic: introducción y Parte 1. 10 y 11 dic: Partes 2 y 3. 12 dic: Parte 4 y oración final |
 | Secretos del Tepeyac | sin fecha fija; se sugiere el tráiler el 5 dic y la serie como «para profundizar» los fines de semana |
 | Las Posadas, Novena de Navidad, Novena de Navidad para Niños | 16 al 24 dic, Día 1 a 9. «¿Qué son las posadas?» el 15 dic |
-| Rosario del Día | según el día de la semana que dice cada episodio |
-| Oraciones de la noche, Salmozzzz | uno por noche, en orden, desde el primero |
-| 25 dic | «¡Llegó el Niño Dios!» más Adviento Día 26 |
+| Rosario del Día | según el día de la semana que dice cada episodio. La Coronilla de la Divina Misericordia no entra |
+| Oraciones de la noche, Salmozzzz | se alternan: noches impares Oraciones, noches pares Salmozzzz, cada uno en orden. Oraciones empieza en «Tú Señor» y Salmozzzz en «Salmos 1 al 4»; las introducciones no cuentan |
+| 24 dic | Día 9 de las tres novenas más Adviento Día 25 |
+| 25 dic | Adviento Día 26. «¡Llegó el Niño Dios!» es el titular de la celebración del 24 y 25, no un episodio |
 
-Cada día tiene: fecha, celebración si la hay, episodio principal (Adviento ES), su par en inglés, «también hoy» y «para la noche». Cada episodio lleva título, duración, mp3 y el mejor enlace disponible: página del episodio en JDN si responde 200; si no, la página del programa. Las fechas usan la hora local de quien visita.
+Adviento queda un día corrido respecto al calendario litúrgico de 2026: el Día 1 cae en lunes 30 nov y los episodios pensados para domingo caen en lunes. Se mantiene así a propósito, porque protege que el Día 13 caiga el 12 dic y el Día 26 el 25 dic. Va a pendientes para que el equipo lo confirme.
+
+Quién entra en «también hoy», por prioridad y hasta 2: la novena cuya fiesta está más cerca; el programa para niños que toque; lo propio de la fiesta del día. Los programas en inglés no ocupan lugar: aparecen como un enlace discreto «In English».
+
+Cada día tiene: fecha, celebración si la hay, episodio principal (Adviento ES), su par en inglés, «también hoy» y «para la noche». Cada episodio lleva título, duración, mp3 y el mejor enlace disponible: página del episodio en JDN si responde 200; si no, la página del programa. El JSON fuente no trae el slug del episodio; se deriva del título (patrón comprobado: «Día 24: Empezar otra vez» → `dia-24-empezar-otra-vez`) y se verifica con una petición. Las fechas usan la hora local de quien visita y se comparan como cadenas `AAAA-MM-DD` armadas con año, mes y día locales; nunca `new Date('2026-12-12')`, que se interpreta en UTC.
 
 Las asignaciones de Aventuras, Here Is Told y Secretos son propuesta editorial y se marcan así en la tabla de correos para que el equipo las confirme.
 
 **D6. Captura de correo sin backend.** Formulario propio, con nuestro diseño, que hace `fetch` al endpoint AJAX del formulario clásico de Acumbamail. Configuración en un solo lugar (`src/config.json`): `uuid`, `formId`, `emailField` (por defecto `email_1`), URL de privacidad.
 - `status` 0 o -2: éxito. Otro: mensaje claro y enlace a la página alojada del formulario como respaldo.
 - Honeypot propio además de los de Acumbamail. Validación de correo. Casilla de consentimiento obligatoria.
-- **Mientras `uuid` y `formId` estén vacíos, el campo de correo no se muestra** y la sección ofrece compartir por WhatsApp. La página nunca recibe correos que no llegan a ningún lado. El build avisa en consola que falta la configuración.
+- **Mientras `uuid`, `formId` o `privacyUrl` estén vacíos, el campo de correo no se muestra** y la sección ofrece compartir por WhatsApp. La página nunca recibe correos que no llegan a ningún lado. El build avisa en consola que falta la configuración.
+- `extraFields` en la configuración, para mandar campos adicionales que el formulario de Mateo exija (por ejemplo su casilla de aceptación).
+- Error de red o respuesta inesperada: mismo respaldo, enlace a la página alojada.
+- Texto de consentimiento: «Acepto recibir el correo diario de diciembre de Juan Diego Network» más el enlace de privacidad. No promete nada sobre lo que pase después del 25 dic; eso lo decide el equipo.
+- Se recomienda dejar activo el doble opt-in de la lista: el endpoint es abierto y sin él cualquiera podría inscribir correos ajenos. Con doble opt-in, el mensaje de éxito dice «Revisa tu correo y confirma».
 - Funciona igual en Beamly y en Vercel. No se usa la API con token.
 
-**D7. Envío diario.** Recomendación: 27 campañas programadas por fecha (una por día) a la lista, no una secuencia relativa a la suscripción. Así quien se suscribe el 10 dic recibe el episodio del 10 dic. `docs/correos-diarios.md` trae por día: asunto, preencabezado, episodio principal, enlaces y texto breve. Se incluye una plantilla HTML de correo simple en `email/plantilla-diaria.html`.
+**D7. Envío diario.** Recomendación: 27 campañas programadas por fecha (una por día) a la lista, no una secuencia relativa a la suscripción. Así quien se suscribe el 10 dic recibe el episodio del 10 dic. `docs/correos-diarios.md` trae por día: asunto, preencabezado, episodio principal, enlaces y texto breve, con el mismo tope que «Hoy toca». La tabla cubre del 29 nov al 25 dic, pero marca como «ya pasó» los días anteriores a la primera fecha enviable. Se incluye una plantilla HTML de correo simple en `email/plantilla-diaria.html`, con enlace de baja (etiqueta de Acumbamail) y espacio para la dirección postal. La guía explica cómo estimar el consumo: suscriptores por días restantes; el gasto es de la cuenta de JDN y lo decide el equipo.
 
 **D8. Calidad.** Un solo formateador y linter: Biome como única dependencia de desarrollo. Pruebas con `node --test` para las reglas del calendario y la lógica de «Hoy toca». Prueba de humo con Playwright, que ya viene instalado en el entorno.
+
+**D8b. Imagen para compartir.** El canal principal es WhatsApp, así que hace falta vista previa. Se genera `dist/assets/og-diciembre.jpg` (1200×630) con Playwright a partir de una plantilla HTML con el título y portadas. En Vercel va en las etiquetas Open Graph; en Beamly se sube como «SEO Image» en los ajustes de la página (lo explica la guía).
 
 **D9. Sin costos.** No se crea proyecto ni deploy en Vercel, no se compra dominio, no se toca Acumbamail. Stitch es gratuito con límite de generaciones: máximo 12 generaciones en total.
 
@@ -147,7 +192,9 @@ Cada fase termina con commit (`feat:`/`docs:`/`test:` + `MAT-77`) y push a la ra
 4. Exportar HTML y capturas a `docs/design/`, con un `README.md` que lista proyecto, pantallas y prompts usados.
 5. Anotar el ID del proyecto en `CLAUDE.md` y en Linear.
 
-Si Stitch falla por timeout, consultar `list_screens` antes de reintentar.
+Si Stitch falla por timeout, consultar `list_screens` antes de reintentar. Si tras tres intentos no hay pantallas, la fase se detiene y lo reporta; no se implementa la página sin diseño en Stitch.
+
+Las portadas reales se le dan a Stitch por URL en el prompt. Presupuesto: 12 generaciones.
 
 **Fase C. Página.** Implementar en `src/` fiel al diseño de Stitch, con las reglas D1 a D6. El movimiento de la sección 3 es la capa que Stitch no genera; se construye encima sin cambiar el diseño.
 
@@ -169,7 +216,7 @@ Si Stitch falla por timeout, consultar `list_screens` antes de reintentar.
 
 1. Crear en Acumbamail la lista y el formulario clásico, y pasar `uuid` y `formId`. Con eso se activa el campo de correo y se hace la prueba real.
 2. Confirmar la URL del aviso de privacidad para la casilla de consentimiento.
-3. Confirmar la propuesta editorial del calendario (Aventuras, Here Is Told, Secretos) y que el 29 nov sea el episodio de introducción.
+3. Confirmar la propuesta editorial del calendario (Aventuras, Here Is Told, Secretos) y que Adviento vaya alineado por fecha (Día 1 el 30 nov, Día 13 el 12 dic), aunque quede un día corrido respecto a los domingos de 2026.
 4. Compartir el brand guideline oficial, o dar permiso a Drive, para contrastarlo.
 5. Decidir si «Advent» en inglés y «Las Posadas» se dan de alta en juandiegonetwork.com, y pasar sus enlaces de Spotify.
 6. Pegar en Beamly y publicar. La URL final de la página se necesita para el mensaje de WhatsApp; mientras tanto se usa `https://juandiegonetwork.com/diciembre`.
@@ -177,4 +224,6 @@ Si Stitch falla por timeout, consultar `list_screens` antes de reintentar.
 ## 7. Notas de proceso
 
 - `CLAUDE.md` pide ramas `<ABC-123>-descripcion`. Esta sesión solo puede empujar a `claude/elegant-pasteur-d51unf`. Los commits llevan `MAT-77`.
+- `CLAUDE.md` §4 pide las herramientas `mcp__stitch__*`. En la sesión en la nube no cargan; Mateo mandó la llave de Stitch por el chat para que el diseño se genere ahí, y se usa el mismo MCP por HTTP (`scripts/stitch-mcp.mjs`). Registrado en MAT-77.
+- El plan fue revisado por un agente independiente el 30 nov; sus hallazgos están incorporados (enlaces internos con `<base href>`, robustez ante Angular/SSR, filtro de promociones, tope de «Hoy toca», medición, formulario, tabla de fondos por sección).
 - `CLAUDE.md` pide modo Plan con aprobación. Mateo pidió expresamente que el plan lo revise otro agente y que la construcción corra de noche sin esperarlo. Se registra en MAT-77.
