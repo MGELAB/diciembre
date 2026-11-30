@@ -1,0 +1,3813 @@
+{
+  "generado": "scripts/build-calendar.mjs",
+  "desde": "2026-11-29",
+  "hasta": "2026-12-25",
+  "nota": "Adviento va alineado por fecha (Día 1 el 30 nov, Día 13 el 12 dic, Día 26 el 25 dic). Las asignaciones con propuestaEditorial son propuesta y requieren confirmación del equipo.",
+  "excluidos": [
+    {
+      "podcastId": "secretos-del-tepeyac",
+      "guid": "c141e7f4-01b3-4c54-80ad-a19c917dcf22",
+      "motivo": "Tráiler de «Demonios: El Expediente Oculto», otro programa."
+    },
+    {
+      "podcastId": "here-is-told",
+      "guid": "c995be0a-3d27-4f21-812c-9259ae6fbc29",
+      "motivo": "Bonus de «Spanish Prayers for Young Believers» (Our Father), otro programa."
+    },
+    {
+      "podcastId": "here-is-told",
+      "guid": "a539f2bc-4c03-4ed1-99ec-b74574a2d3d4",
+      "motivo": "Bonus que repite el Día 1 de «Advent: Following the Path», otro programa."
+    },
+    {
+      "podcastId": "salmozzzz",
+      "guid": "75b73940-351a-4b5a-a66e-b8f4d970748c",
+      "motivo": "Bonus de «Descifrando a León», otro programa."
+    }
+  ],
+  "dias": [
+    {
+      "fecha": "2026-11-29",
+      "diaSemana": "domingo",
+      "celebracion": "Empieza el Adviento",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Introducción: una peregrinación espiritual en Adviento",
+        "duracion": "06:38",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ed881697-764d-40a6-a42c-1e2268f952d5.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/una-peregrinacion-espiritual-en-adviento-con-el-nican-mopohua-en-esta-cuaresma",
+        "enlaceTipo": "episodio",
+        "guid": "ed881697-764d-40a6-a42c-1e2268f952d5",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Preparing the Way with Our Lady of Guadalupe",
+        "duracion": "06:30",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/fd5f4f6a-3fad-4378-be31-dd088c9a5089.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "fd5f4f6a-3fad-4378-be31-dd088c9a5089",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Tú Señor",
+        "duracion": "06:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f6b4246c-eb8f-4cc3-a1f7-f50305419997/ON-Ep1-MASTERv3.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/tu-senor",
+        "enlaceTipo": "episodio",
+        "guid": "d4cb6d2b-65ac-44e1-9d73-cca491772e07",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Introducción: una peregrinación espiritual en Adviento",
+          "duracion": "06:38",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ed881697-764d-40a6-a42c-1e2268f952d5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/una-peregrinacion-espiritual-en-adviento-con-el-nican-mopohua-en-esta-cuaresma",
+          "enlaceTipo": "episodio",
+          "guid": "ed881697-764d-40a6-a42c-1e2268f952d5",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Preparing the Way with Our Lady of Guadalupe",
+          "duracion": "06:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/fd5f4f6a-3fad-4378-be31-dd088c9a5089.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "fd5f4f6a-3fad-4378-be31-dd088c9a5089",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Tú Señor",
+          "duracion": "06:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f6b4246c-eb8f-4cc3-a1f7-f50305419997/ON-Ep1-MASTERv3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/tu-senor",
+          "enlaceTipo": "episodio",
+          "guid": "d4cb6d2b-65ac-44e1-9d73-cca491772e07",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-30",
+      "diaSemana": "lunes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 1: ¿Cuál es el Tepeyac de tu vida?",
+        "duracion": "13:15",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/f9975a3e-2af8-4428-8099-e385d0e31bd8.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-1-cual-es-el-tepeyac-de-tu-vida",
+        "enlaceTipo": "episodio",
+        "guid": "f9975a3e-2af8-4428-8099-e385d0e31bd8",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 1: Finding Heaven in Your Desolate Places",
+        "duracion": "12:32",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/a539f2bc-4c03-4ed1-99ec-b74574a2d3d4.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-1-finding-heaven-in-your-desolate-places",
+        "enlaceTipo": "episodio",
+        "guid": "a539f2bc-4c03-4ed1-99ec-b74574a2d3d4",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 1 al 4",
+        "duracion": "10:14",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9b3f014d-fe54-4153-a831-e12176c1ea03/salmozzz-ep1-salmos-1-2-3-y-4.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-1-al-4",
+        "enlaceTipo": "episodio",
+        "guid": "67fe0629-2101-4395-b684-b0bc60f6be58",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 1: ¿Cuál es el Tepeyac de tu vida?",
+          "duracion": "13:15",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/f9975a3e-2af8-4428-8099-e385d0e31bd8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-1-cual-es-el-tepeyac-de-tu-vida",
+          "enlaceTipo": "episodio",
+          "guid": "f9975a3e-2af8-4428-8099-e385d0e31bd8",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 1: Finding Heaven in Your Desolate Places",
+          "duracion": "12:32",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/a539f2bc-4c03-4ed1-99ec-b74574a2d3d4.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-1-finding-heaven-in-your-desolate-places",
+          "enlaceTipo": "episodio",
+          "guid": "a539f2bc-4c03-4ed1-99ec-b74574a2d3d4",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 1 al 4",
+          "duracion": "10:14",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9b3f014d-fe54-4153-a831-e12176c1ea03/salmozzz-ep1-salmos-1-2-3-y-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-1-al-4",
+          "enlaceTipo": "episodio",
+          "guid": "67fe0629-2101-4395-b684-b0bc60f6be58",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "diaSemana": "martes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 2: La fe de tus antepasados como tierra fértil",
+        "duracion": "07:30",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1939e2e6-5edf-4b0b-8d86-d1076d8446c2.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-2-la-fe-de-tus-antepasados-como-tierra-fertil",
+        "enlaceTipo": "episodio",
+        "guid": "1939e2e6-5edf-4b0b-8d86-d1076d8446c2",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 2: The Faith of Our Ancestors",
+        "duracion": "07:22",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/3f1c6d75-d911-4487-b8f2-999df784272a.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "3f1c6d75-d911-4487-b8f2-999df784272a",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 1",
+          "duracion": "03:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/01bd8ce8-d86f-4339-b628-b35199198607/novena-sjd-1-v2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-1",
+          "enlaceTipo": "episodio",
+          "guid": "8e3c5e99-b640-4a53-8c95-f50821e8ad37",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Dios mío Jesucristo",
+        "duracion": "06:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0ed6b79d-a80f-4793-adcc-6a33163f2f02/ON-Ep2-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/dios-mio-jesucristo",
+        "enlaceTipo": "episodio",
+        "guid": "9c758d17-4170-48e3-810b-dc7fb1c8146b",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 2: La fe de tus antepasados como tierra fértil",
+          "duracion": "07:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1939e2e6-5edf-4b0b-8d86-d1076d8446c2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-2-la-fe-de-tus-antepasados-como-tierra-fertil",
+          "enlaceTipo": "episodio",
+          "guid": "1939e2e6-5edf-4b0b-8d86-d1076d8446c2",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 2: The Faith of Our Ancestors",
+          "duracion": "07:22",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/3f1c6d75-d911-4487-b8f2-999df784272a.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "3f1c6d75-d911-4487-b8f2-999df784272a",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 1",
+          "duracion": "03:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/01bd8ce8-d86f-4339-b628-b35199198607/novena-sjd-1-v2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-1",
+          "enlaceTipo": "episodio",
+          "guid": "8e3c5e99-b640-4a53-8c95-f50821e8ad37",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Dios mío Jesucristo",
+          "duracion": "06:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0ed6b79d-a80f-4793-adcc-6a33163f2f02/ON-Ep2-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/dios-mio-jesucristo",
+          "enlaceTipo": "episodio",
+          "guid": "9c758d17-4170-48e3-810b-dc7fb1c8146b",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "diaSemana": "miércoles",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 3: El miedo a un llamado",
+        "duracion": "06:45",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/11d0996a-26c5-4bc9-8b68-8d91580c2abf.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-3-el-miedo-a-un-llamado",
+        "enlaceTipo": "episodio",
+        "guid": "11d0996a-26c5-4bc9-8b68-8d91580c2abf",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 3: Fear From the Call",
+        "duracion": "05:16",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/caa9a7ab-22b1-47ec-bee9-aa7b319df7d8.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-3-fear-from-the-call",
+        "enlaceTipo": "episodio",
+        "guid": "caa9a7ab-22b1-47ec-bee9-aa7b319df7d8",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 2",
+          "duracion": "04:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/28e5bd63-3645-4173-be48-da4dc6ca900e/novena-sjd-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-2",
+          "enlaceTipo": "episodio",
+          "guid": "7983a140-0160-4193-9f4e-4e500d92cb79",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 5 al 7",
+        "duracion": "10:13",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/bd4b8814-cab4-4e33-90af-744586e823b7/salmozzz-ep2-salmos-5-6-y-7.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-5-al-7",
+        "enlaceTipo": "episodio",
+        "guid": "24802c73-9fc7-444d-9c69-164dd103d762",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 3: El miedo a un llamado",
+          "duracion": "06:45",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/11d0996a-26c5-4bc9-8b68-8d91580c2abf.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-3-el-miedo-a-un-llamado",
+          "enlaceTipo": "episodio",
+          "guid": "11d0996a-26c5-4bc9-8b68-8d91580c2abf",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 3: Fear From the Call",
+          "duracion": "05:16",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/caa9a7ab-22b1-47ec-bee9-aa7b319df7d8.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-3-fear-from-the-call",
+          "enlaceTipo": "episodio",
+          "guid": "caa9a7ab-22b1-47ec-bee9-aa7b319df7d8",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 2",
+          "duracion": "04:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/28e5bd63-3645-4173-be48-da4dc6ca900e/novena-sjd-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-2",
+          "enlaceTipo": "episodio",
+          "guid": "7983a140-0160-4193-9f4e-4e500d92cb79",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 5 al 7",
+          "duracion": "10:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/bd4b8814-cab4-4e33-90af-744586e823b7/salmozzz-ep2-salmos-5-6-y-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-5-al-7",
+          "enlaceTipo": "episodio",
+          "guid": "24802c73-9fc7-444d-9c69-164dd103d762",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "diaSemana": "jueves",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 4: ¿Sabes a dónde te diriges? El rumbo de la conversión",
+        "duracion": "06:59",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9178ace7-93e8-4a27-b32f-e341781ad815.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-4-sabes-a-donde-te-diriges-el-rumbo-de-la-conversion",
+        "enlaceTipo": "episodio",
+        "guid": "9178ace7-93e8-4a27-b32f-e341781ad815",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 4: Where Are You Going?",
+        "duracion": "05:55",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/165bac98-6933-48ce-9983-e8891f4c2f0e.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/dia-4-where-are-you-going",
+        "enlaceTipo": "episodio",
+        "guid": "165bac98-6933-48ce-9983-e8891f4c2f0e",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 3",
+          "duracion": "03:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/962f7958-f9a8-46cb-a7e3-bc7ab127812b/novena-sjd-oracion3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-3",
+          "enlaceTipo": "episodio",
+          "guid": "2490e0c6-705d-4c08-bdfd-1da437f3cecd",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "La aventura que cambió el destino de una nación",
+          "duracion": "01:42",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/4d6f2264-4040-46f1-ad40-19caacf58e27.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/la-aventura-que-cambio-el-destino-de-una-nacion",
+          "enlaceTipo": "episodio",
+          "guid": "4d6f2264-4040-46f1-ad40-19caacf58e27",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Te suplicamos Señor",
+        "duracion": "07:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/8919000b-184c-414f-a382-a45771d88871/ON-Ep3-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-suplicamos-senor",
+        "enlaceTipo": "episodio",
+        "guid": "a72fc69b-cac6-446b-8d61-15d7e46894a0",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 4: ¿Sabes a dónde te diriges? El rumbo de la conversión",
+          "duracion": "06:59",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9178ace7-93e8-4a27-b32f-e341781ad815.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-4-sabes-a-donde-te-diriges-el-rumbo-de-la-conversion",
+          "enlaceTipo": "episodio",
+          "guid": "9178ace7-93e8-4a27-b32f-e341781ad815",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 4: Where Are You Going?",
+          "duracion": "05:55",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/165bac98-6933-48ce-9983-e8891f4c2f0e.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/dia-4-where-are-you-going",
+          "enlaceTipo": "episodio",
+          "guid": "165bac98-6933-48ce-9983-e8891f4c2f0e",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 3",
+          "duracion": "03:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/962f7958-f9a8-46cb-a7e3-bc7ab127812b/novena-sjd-oracion3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-3",
+          "enlaceTipo": "episodio",
+          "guid": "2490e0c6-705d-4c08-bdfd-1da437f3cecd",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "La aventura que cambió el destino de una nación",
+          "duracion": "01:42",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/4d6f2264-4040-46f1-ad40-19caacf58e27.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/la-aventura-que-cambio-el-destino-de-una-nacion",
+          "enlaceTipo": "episodio",
+          "guid": "4d6f2264-4040-46f1-ad40-19caacf58e27",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Te suplicamos Señor",
+          "duracion": "07:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/8919000b-184c-414f-a382-a45771d88871/ON-Ep3-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-suplicamos-senor",
+          "enlaceTipo": "episodio",
+          "guid": "a72fc69b-cac6-446b-8d61-15d7e46894a0",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "diaSemana": "viernes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 5: Obediencia recetada, la clave de la conversión",
+        "duracion": "09:29",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/f4260043-3847-4c5a-8159-3da0cdfa1bcd.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-5-obediencia-recetada-la-clave-de-la-conversion",
+        "enlaceTipo": "episodio",
+        "guid": "f4260043-3847-4c5a-8159-3da0cdfa1bcd",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 5: What Do You Desire?",
+        "duracion": "08:06",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/d0549fa3-af71-44fa-b8ea-287b6af8ff71.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-5-what-do-you-desire",
+        "enlaceTipo": "episodio",
+        "guid": "d0549fa3-af71-44fa-b8ea-287b6af8ff71",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 4",
+          "duracion": "03:09",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9a11de7b-e77a-414a-aa4e-ad6fbe46272c/novena-sjd-oracion4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-4",
+          "enlaceTipo": "episodio",
+          "guid": "8dbb0e3a-43a4-49c1-ab1d-e9e388978a0e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 1. El Prisionero",
+          "duracion": "24:21",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9bd44cec-6711-4ad0-83c2-fc427944f684.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-1-el-prisionero",
+          "enlaceTipo": "episodio",
+          "guid": "9bd44cec-6711-4ad0-83c2-fc427944f684",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 8 y 9",
+        "duracion": "10:39",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/a1c8a408-7780-4584-90c3-678ad810999e/salmozzz-ep3-salmos-8-y-9.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-8-y-9",
+        "enlaceTipo": "episodio",
+        "guid": "c035fef3-f154-418c-bc74-645f34bfbc34",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 5: Obediencia recetada, la clave de la conversión",
+          "duracion": "09:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/f4260043-3847-4c5a-8159-3da0cdfa1bcd.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-5-obediencia-recetada-la-clave-de-la-conversion",
+          "enlaceTipo": "episodio",
+          "guid": "f4260043-3847-4c5a-8159-3da0cdfa1bcd",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 5: What Do You Desire?",
+          "duracion": "08:06",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/d0549fa3-af71-44fa-b8ea-287b6af8ff71.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-5-what-do-you-desire",
+          "enlaceTipo": "episodio",
+          "guid": "d0549fa3-af71-44fa-b8ea-287b6af8ff71",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 4",
+          "duracion": "03:09",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9a11de7b-e77a-414a-aa4e-ad6fbe46272c/novena-sjd-oracion4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-4",
+          "enlaceTipo": "episodio",
+          "guid": "8dbb0e3a-43a4-49c1-ab1d-e9e388978a0e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 1",
+          "duracion": "02:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/5ee13aed-f38d-43d0-9159-34eb6e90be61/novena-virgen-de-guadalupe-or.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "e232199c-a212-49ad-92c4-04524caee45e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 1. El Prisionero",
+          "duracion": "24:21",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9bd44cec-6711-4ad0-83c2-fc427944f684.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-1-el-prisionero",
+          "enlaceTipo": "episodio",
+          "guid": "9bd44cec-6711-4ad0-83c2-fc427944f684",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 8 y 9",
+          "duracion": "10:39",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/a1c8a408-7780-4584-90c3-678ad810999e/salmozzz-ep3-salmos-8-y-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-8-y-9",
+          "enlaceTipo": "episodio",
+          "guid": "c035fef3-f154-418c-bc74-645f34bfbc34",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-05",
+      "diaSemana": "sábado",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 6: Obediencias chiquitas para misiones grandes",
+        "duracion": "07:16",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/2de92e69-ef5e-4fb4-937f-0b9a5f72456b.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-6-obediencias-chiquitas-para-misiones-grandes",
+        "enlaceTipo": "episodio",
+        "guid": "2de92e69-ef5e-4fb4-937f-0b9a5f72456b",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 6: Commission and Commitment",
+        "duracion": "06:27",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/962a20d8-329a-4b05-91dd-92e9e8848ab3.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "962a20d8-329a-4b05-91dd-92e9e8848ab3",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 5",
+          "duracion": "03:32",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1b47a907-9f87-437c-bf9e-8c63093c64f4/novena-sjd-oracion5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-5",
+          "enlaceTipo": "episodio",
+          "guid": "d7bd1709-e22e-426a-9125-9e05b8f4b2c9",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 2. El Fuego y El Agua",
+          "duracion": "15:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c619460a-2a9e-4c63-9361-352f83789e5c.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-2-el-fuego-y-el-agua",
+          "enlaceTipo": "episodio",
+          "guid": "c619460a-2a9e-4c63-9361-352f83789e5c",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "¡Ángel de mi guarda!",
+        "duracion": "05:20",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0544d610-6243-4492-977c-daf9e156a19e/ON-Ep4-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/angel-de-mi-guarda",
+        "enlaceTipo": "episodio",
+        "guid": "fab93aee-79e4-466c-b4df-4eb3c1958c23",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 6: Obediencias chiquitas para misiones grandes",
+          "duracion": "07:16",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/2de92e69-ef5e-4fb4-937f-0b9a5f72456b.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-6-obediencias-chiquitas-para-misiones-grandes",
+          "enlaceTipo": "episodio",
+          "guid": "2de92e69-ef5e-4fb4-937f-0b9a5f72456b",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 6: Commission and Commitment",
+          "duracion": "06:27",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/962a20d8-329a-4b05-91dd-92e9e8848ab3.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "962a20d8-329a-4b05-91dd-92e9e8848ab3",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 5",
+          "duracion": "03:32",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1b47a907-9f87-437c-bf9e-8c63093c64f4/novena-sjd-oracion5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-5",
+          "enlaceTipo": "episodio",
+          "guid": "d7bd1709-e22e-426a-9125-9e05b8f4b2c9",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 2",
+          "duracion": "02:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d937574e-afcc-4d88-bbe3-719e8602aee6/novena-virgen-de-guadalupe-or-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "3c2557b7-122e-44ae-9904-da431960feec",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 2. El Fuego y El Agua",
+          "duracion": "15:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c619460a-2a9e-4c63-9361-352f83789e5c.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-2-el-fuego-y-el-agua",
+          "enlaceTipo": "episodio",
+          "guid": "c619460a-2a9e-4c63-9361-352f83789e5c",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "La verdad detrás de la Virgen de Guadalupe y Juan Diego. ¿Mito o realidad?",
+          "duracion": "02:17",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2cca7d91-3912-4254-a50b-b68af3243d75/Tepeyac-Trailer-1-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/la-verdad-detras-de-la-virgen-de-guadalupe-y-juan-diego-mito-o-realidad",
+          "enlaceTipo": "episodio",
+          "guid": "cbb8f310-942b-4d4a-93a8-f6a650b053cf",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "¡Ángel de mi guarda!",
+          "duracion": "05:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0544d610-6243-4492-977c-daf9e156a19e/ON-Ep4-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/angel-de-mi-guarda",
+          "enlaceTipo": "episodio",
+          "guid": "fab93aee-79e4-466c-b4df-4eb3c1958c23",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "diaSemana": "domingo",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 7: Atrévete a creer: las barreras de la fe",
+        "duracion": "07:44",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1f761388-a71e-4d97-8e96-0ed32a735b0d.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-7-atrevete-a-creer-las-barreras-de-la-fe",
+        "enlaceTipo": "episodio",
+        "guid": "1f761388-a71e-4d97-8e96-0ed32a735b0d",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 7: Facing Trials in Our Mission",
+        "duracion": "06:37",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7ac4388a-261f-4cd2-b970-7a07d979835d.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "7ac4388a-261f-4cd2-b970-7a07d979835d",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 6",
+          "duracion": "03:22",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7aa4c064-3772-48aa-8080-ba14d0ff4267/novena-sjd-oracion6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-6",
+          "enlaceTipo": "episodio",
+          "guid": "24bf65e9-33d1-402c-81f8-6702cf807dc4",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 3. La Pérdida",
+          "duracion": "15:45",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c423c5c6-5eda-4e9e-bd74-1b1cc627f6f5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-3-la-perdida",
+          "enlaceTipo": "episodio",
+          "guid": "c423c5c6-5eda-4e9e-bd74-1b1cc627f6f5",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 10 al 13",
+        "duracion": "10:01",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2ec2d166-69bf-453d-a1f3-f603603abc4d/salmozzz-ep4-salmos-10-11-12-y-13.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-10-al-13",
+        "enlaceTipo": "episodio",
+        "guid": "b78dafd4-3f72-4a00-a273-706cffcac7b3",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 7: Atrévete a creer: las barreras de la fe",
+          "duracion": "07:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1f761388-a71e-4d97-8e96-0ed32a735b0d.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-7-atrevete-a-creer-las-barreras-de-la-fe",
+          "enlaceTipo": "episodio",
+          "guid": "1f761388-a71e-4d97-8e96-0ed32a735b0d",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 7: Facing Trials in Our Mission",
+          "duracion": "06:37",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7ac4388a-261f-4cd2-b970-7a07d979835d.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "7ac4388a-261f-4cd2-b970-7a07d979835d",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 6",
+          "duracion": "03:22",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7aa4c064-3772-48aa-8080-ba14d0ff4267/novena-sjd-oracion6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-6",
+          "enlaceTipo": "episodio",
+          "guid": "24bf65e9-33d1-402c-81f8-6702cf807dc4",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 3",
+          "duracion": "02:28",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/24d2f23a-ccde-4985-92cf-13b6ba9f5207/novena-virgen-de-guadalupe-or-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "b1f50b44-6b89-4c69-a5d1-0ae19c7989f6",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 3. La Pérdida",
+          "duracion": "15:45",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c423c5c6-5eda-4e9e-bd74-1b1cc627f6f5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-3-la-perdida",
+          "enlaceTipo": "episodio",
+          "guid": "c423c5c6-5eda-4e9e-bd74-1b1cc627f6f5",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "Antes de empezar: ¿Quién es Eduardo Chávez?",
+          "duracion": "21:48",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/ae18d400-6915-4070-8e3f-56e084a02783/Episodio-0-VERSION-2-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/antes-de-empezar-quien-es-eduardo-chavez",
+          "enlaceTipo": "episodio",
+          "guid": "fb1c3909-0bb4-4572-ac38-56303ecd2a46",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 10 al 13",
+          "duracion": "10:01",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2ec2d166-69bf-453d-a1f3-f603603abc4d/salmozzz-ep4-salmos-10-11-12-y-13.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-10-al-13",
+          "enlaceTipo": "episodio",
+          "guid": "b78dafd4-3f72-4a00-a273-706cffcac7b3",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-07",
+      "diaSemana": "lunes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 8: Segunda semana: La humildad de Juan Diego y la esperanza en la misión",
+        "duracion": "12:25",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1754e4fc-223a-4fac-a5c0-8ef25679941a.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-8-segunda-semana-la-humildad-de-juan-diego-y-la-esperanza-en-la-mision",
+        "enlaceTipo": "episodio",
+        "guid": "1754e4fc-223a-4fac-a5c0-8ef25679941a",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 8: Who Walks With Us",
+        "duracion": "12:04",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/d476e540-8575-494b-8ca4-79652db3bdb6.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-8-who-walks-with-us",
+        "enlaceTipo": "episodio",
+        "guid": "d476e540-8575-494b-8ca4-79652db3bdb6",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 7",
+          "duracion": "03:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7e128220-357c-4460-b9e3-4ed638449797/novena-sjd-oracion7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-7",
+          "enlaceTipo": "episodio",
+          "guid": "2efcfc36-69e0-4f8e-95f5-7b6f09689385",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 4. Revelaciones",
+          "duracion": "15:38",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/61c47812-c351-4892-bbcd-aa78a01fa346.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-4-revelaciones",
+          "enlaceTipo": "episodio",
+          "guid": "61c47812-c351-4892-bbcd-aa78a01fa346",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Feliz noche",
+        "duracion": "06:24",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/601775da-43dc-4c10-97f9-a127deb9fbfb/ON-Feliz-noche-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/feliz-noche",
+        "enlaceTipo": "episodio",
+        "guid": "d9273f64-29cd-4d82-b0d1-34c0a365d2bd",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 8: Segunda semana: La humildad de Juan Diego y la esperanza en la misión",
+          "duracion": "12:25",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1754e4fc-223a-4fac-a5c0-8ef25679941a.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-8-segunda-semana-la-humildad-de-juan-diego-y-la-esperanza-en-la-mision",
+          "enlaceTipo": "episodio",
+          "guid": "1754e4fc-223a-4fac-a5c0-8ef25679941a",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 8: Who Walks With Us",
+          "duracion": "12:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/d476e540-8575-494b-8ca4-79652db3bdb6.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-8-who-walks-with-us",
+          "enlaceTipo": "episodio",
+          "guid": "d476e540-8575-494b-8ca4-79652db3bdb6",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 7",
+          "duracion": "03:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7e128220-357c-4460-b9e3-4ed638449797/novena-sjd-oracion7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-7",
+          "enlaceTipo": "episodio",
+          "guid": "2efcfc36-69e0-4f8e-95f5-7b6f09689385",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 4",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9fa1703d-acc8-441c-b702-a02bb26e83ab/novena-virgen-de-guadalupe-or-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "72d5a8d9-a5ba-4e34-92a5-58c7df1617c7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 4. Revelaciones",
+          "duracion": "15:38",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/61c47812-c351-4892-bbcd-aa78a01fa346.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-4-revelaciones",
+          "enlaceTipo": "episodio",
+          "guid": "61c47812-c351-4892-bbcd-aa78a01fa346",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Feliz noche",
+          "duracion": "06:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/601775da-43dc-4c10-97f9-a127deb9fbfb/ON-Feliz-noche-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/feliz-noche",
+          "enlaceTipo": "episodio",
+          "guid": "d9273f64-29cd-4d82-b0d1-34c0a365d2bd",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-08",
+      "diaSemana": "martes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 9: Tu indignidad confrontada con la dignidad de ser hijo de Dios",
+        "duracion": "08:28",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/34902211-337f-4969-8eef-7c2555b73d92.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-9-tu-indignidad-confrontada-con-la-dignidad-de-ser-hijo-de-dios",
+        "enlaceTipo": "episodio",
+        "guid": "34902211-337f-4969-8eef-7c2555b73d92",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 9: Unworthiness vs. Humility",
+        "duracion": "08:17",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/19db8283-ecf4-4194-9031-c6309f916ece.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-9-unworthiness-vs-humilty",
+        "enlaceTipo": "episodio",
+        "guid": "19db8283-ecf4-4194-9031-c6309f916ece",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 8",
+          "duracion": "02:58",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/22dc0e40-f40e-4d04-91cc-b2fc076ebd9c/novena-sjd-oracion8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-8",
+          "enlaceTipo": "episodio",
+          "guid": "10fbd3a2-da3e-4530-acae-f90ece811ad7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 5. El Niño a Quien la Virgen Eligió",
+          "duracion": "21:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/8335fcfd-df90-49ce-8d62-17f26374b836.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-5-el-nino-a-quien-la-virgen-eligio",
+          "enlaceTipo": "episodio",
+          "guid": "8335fcfd-df90-49ce-8d62-17f26374b836",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 14 al 16",
+        "duracion": "09:50",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/aa6183fc-c735-4010-8c2b-9e832a291320/salmos-14-al-16.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-14-al-16",
+        "enlaceTipo": "episodio",
+        "guid": "e967b2df-04d8-4670-b19c-427564fc7b4e",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 9: Tu indignidad confrontada con la dignidad de ser hijo de Dios",
+          "duracion": "08:28",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/34902211-337f-4969-8eef-7c2555b73d92.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-9-tu-indignidad-confrontada-con-la-dignidad-de-ser-hijo-de-dios",
+          "enlaceTipo": "episodio",
+          "guid": "34902211-337f-4969-8eef-7c2555b73d92",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 9: Unworthiness vs. Humility",
+          "duracion": "08:17",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/19db8283-ecf4-4194-9031-c6309f916ece.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-9-unworthiness-vs-humilty",
+          "enlaceTipo": "episodio",
+          "guid": "19db8283-ecf4-4194-9031-c6309f916ece",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 8",
+          "duracion": "02:58",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/22dc0e40-f40e-4d04-91cc-b2fc076ebd9c/novena-sjd-oracion8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-8",
+          "enlaceTipo": "episodio",
+          "guid": "10fbd3a2-da3e-4530-acae-f90ece811ad7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 5",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1d0cc0bc-6e22-430a-9ad5-bb23ff6330d2/novena-virgen-de-guadalupe-or-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "a0c4bdf8-ca4d-4b9a-9bb6-a6e815656818",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 5. El Niño a Quien la Virgen Eligió",
+          "duracion": "21:30",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/8335fcfd-df90-49ce-8d62-17f26374b836.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-5-el-nino-a-quien-la-virgen-eligio",
+          "enlaceTipo": "episodio",
+          "guid": "8335fcfd-df90-49ce-8d62-17f26374b836",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 14 al 16",
+          "duracion": "09:50",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/aa6183fc-c735-4010-8c2b-9e832a291320/salmos-14-al-16.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-14-al-16",
+          "enlaceTipo": "episodio",
+          "guid": "e967b2df-04d8-4670-b19c-427564fc7b4e",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-09",
+      "diaSemana": "miércoles",
+      "celebracion": "Fiesta de San Juan Diego",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 10: Es necesario que tú personalmente vayas: La esperanza en la vocación",
+        "duracion": "07:08",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/3efce82e-3659-45a8-ab52-8bb177aa60aa.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-10-es-necesario-que-tu-personalmente-vayas-la-esperanza-en-la-vocacion",
+        "enlaceTipo": "episodio",
+        "guid": "3efce82e-3659-45a8-ab52-8bb177aa60aa",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 10: Hope Begins with God",
+        "duracion": "05:13",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/afaa4b51-99f7-45c7-b82e-da732d03b611.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "afaa4b51-99f7-45c7-b82e-da732d03b611",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [
+        {
+          "podcastId": "here-is-told",
+          "titulo": "The Nican Mopohua: The original text of Our Lady of Guadalupe's apparitions",
+          "duracion": "06:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d2dcc442-e27b-4d74-b995-3b8325371daf/Shared-Audio-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/the-nican-mopohua-the-original-text-of-our-lady-of-guadalupes-apparitions",
+          "enlaceTipo": "episodio",
+          "guid": "bb1dea31-d934-4b60-8add-3c2b9e37e6fe",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 1: Juan Diego is called by Our Lady of Guadalupe",
+          "duracion": "07:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7041159d-5f4b-4d90-b073-ab5878be316b/NM-E1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-1-juan-diego-is-called-by-our-lady-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "89a15d27-faf9-4d25-baf4-965b40d648d1",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        }
+      ],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 9",
+          "duracion": "03:18",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/ebd6fb37-409a-4c45-98f6-119ff6964fd2/novena-sjd-oracion9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-9",
+          "enlaceTipo": "episodio",
+          "guid": "91b9dc41-b581-44a9-9b24-4f43c1c97eab",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 6: El Dilema de Juan Diego",
+          "duracion": "11:02",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/dfecb902-d455-4cb1-af53-9c9ded6b997c.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-6-el-dilema-de-juan-diego",
+          "enlaceTipo": "episodio",
+          "guid": "dfecb902-d455-4cb1-af53-9c9ded6b997c",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Oh, Jesús, que vives en María",
+        "duracion": "05:29",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/600ccc2c-c285-4ab7-bf12-99a52acc3e97/ON-Oh-Jes-s-que-vives-en-Mar-a-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/oh-jesus-que-vives-en-maria",
+        "enlaceTipo": "episodio",
+        "guid": "758f0005-49be-452f-a4cd-12396bbb04b5",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 10: Es necesario que tú personalmente vayas: La esperanza en la vocación",
+          "duracion": "07:08",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/3efce82e-3659-45a8-ab52-8bb177aa60aa.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-10-es-necesario-que-tu-personalmente-vayas-la-esperanza-en-la-vocacion",
+          "enlaceTipo": "episodio",
+          "guid": "3efce82e-3659-45a8-ab52-8bb177aa60aa",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 10: Hope Begins with God",
+          "duracion": "05:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/afaa4b51-99f7-45c7-b82e-da732d03b611.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "afaa4b51-99f7-45c7-b82e-da732d03b611",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-san-juan-diego",
+          "titulo": "Novena a San Juan Diego - Oración 9",
+          "duracion": "03:18",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/ebd6fb37-409a-4c45-98f6-119ff6964fd2/novena-sjd-oracion9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-9",
+          "enlaceTipo": "episodio",
+          "guid": "91b9dc41-b581-44a9-9b24-4f43c1c97eab",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 6",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b9761d84-2c60-42db-8a63-da038cb133e3/novena-virgen-de-guadalupe-or-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "0597b2a8-27ed-499f-a85e-cb91b4cd77d6",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 6: El Dilema de Juan Diego",
+          "duracion": "11:02",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/dfecb902-d455-4cb1-af53-9c9ded6b997c.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-6-el-dilema-de-juan-diego",
+          "enlaceTipo": "episodio",
+          "guid": "dfecb902-d455-4cb1-af53-9c9ded6b997c",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "The Nican Mopohua: The original text of Our Lady of Guadalupe's apparitions",
+          "duracion": "06:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d2dcc442-e27b-4d74-b995-3b8325371daf/Shared-Audio-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/the-nican-mopohua-the-original-text-of-our-lady-of-guadalupes-apparitions",
+          "enlaceTipo": "episodio",
+          "guid": "bb1dea31-d934-4b60-8add-3c2b9e37e6fe",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 1: Juan Diego is called by Our Lady of Guadalupe",
+          "duracion": "07:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7041159d-5f4b-4d90-b073-ab5878be316b/NM-E1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-1-juan-diego-is-called-by-our-lady-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "89a15d27-faf9-4d25-baf4-965b40d648d1",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Oh, Jesús, que vives en María",
+          "duracion": "05:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/600ccc2c-c285-4ab7-bf12-99a52acc3e97/ON-Oh-Jes-s-que-vives-en-Mar-a-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/oh-jesus-que-vives-en-maria",
+          "enlaceTipo": "episodio",
+          "guid": "758f0005-49be-452f-a4cd-12396bbb04b5",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-10",
+      "diaSemana": "jueves",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 11: Fidelidad en lo cotidiano: El valor de la puntualidad",
+        "duracion": "08:25",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/bb03fbad-e972-4149-a28d-22d19b9ce35c.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-11-fidelidad-en-lo-cotidiano-el-valor-de-la-puntualidad",
+        "enlaceTipo": "episodio",
+        "guid": "bb03fbad-e972-4149-a28d-22d19b9ce35c",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 11: Showing up on time",
+        "duracion": "05:12",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/42f4c6a5-bda8-4e96-8924-4d33aea05a03.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-11-showing-up-on-time",
+        "enlaceTipo": "episodio",
+        "guid": "42f4c6a5-bda8-4e96-8924-4d33aea05a03",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 2: Bishop Fray Juan de Zumárraga asks for a sign",
+          "duracion": "04:51",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1156554a-ac35-4edd-bc9f-49b762a38232/NicanMopua-ep2-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-2-bishop-fray-juan-de-zumarraga-asks-for-a-sign",
+          "enlaceTipo": "episodio",
+          "guid": "02d68e8b-7fe7-4f3b-b701-4357c51d4166",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        }
+      ],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 7",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d401136b-c1e2-40bf-bb8e-615e0c04b32e/novena-virgen-de-guadalupe-or-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "38a934e4-0c47-44b3-8a03-cebfbead5c10",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 7: La Señal",
+          "duracion": "15:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1ce90ef2-d4c2-4fe2-a98e-02d773766cb4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-7-la-senal",
+          "enlaceTipo": "episodio",
+          "guid": "1ce90ef2-d4c2-4fe2-a98e-02d773766cb4",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos 17 y 18",
+        "duracion": "11:55",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/3b9eda2b-a44c-4e4f-9f78-6e30e540cd46/salmozzz-ep6-salmos-17-y-18.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-17-y-18",
+        "enlaceTipo": "episodio",
+        "guid": "0dff3ef4-f846-4515-a7d4-e6c63ceb49a3",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 11: Fidelidad en lo cotidiano: El valor de la puntualidad",
+          "duracion": "08:25",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/bb03fbad-e972-4149-a28d-22d19b9ce35c.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-11-fidelidad-en-lo-cotidiano-el-valor-de-la-puntualidad",
+          "enlaceTipo": "episodio",
+          "guid": "bb03fbad-e972-4149-a28d-22d19b9ce35c",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 11: Showing up on time",
+          "duracion": "05:12",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/42f4c6a5-bda8-4e96-8924-4d33aea05a03.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-11-showing-up-on-time",
+          "enlaceTipo": "episodio",
+          "guid": "42f4c6a5-bda8-4e96-8924-4d33aea05a03",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 7",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d401136b-c1e2-40bf-bb8e-615e0c04b32e/novena-virgen-de-guadalupe-or-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "38a934e4-0c47-44b3-8a03-cebfbead5c10",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 7: La Señal",
+          "duracion": "15:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1ce90ef2-d4c2-4fe2-a98e-02d773766cb4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-7-la-senal",
+          "enlaceTipo": "episodio",
+          "guid": "1ce90ef2-d4c2-4fe2-a98e-02d773766cb4",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 2: Bishop Fray Juan de Zumárraga asks for a sign",
+          "duracion": "04:51",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1156554a-ac35-4edd-bc9f-49b762a38232/NicanMopua-ep2-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-2-bishop-fray-juan-de-zumarraga-asks-for-a-sign",
+          "enlaceTipo": "episodio",
+          "guid": "02d68e8b-7fe7-4f3b-b701-4357c51d4166",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 17 y 18",
+          "duracion": "11:55",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/3b9eda2b-a44c-4e4f-9f78-6e30e540cd46/salmozzz-ep6-salmos-17-y-18.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-17-y-18",
+          "enlaceTipo": "episodio",
+          "guid": "0dff3ef4-f846-4515-a7d4-e6c63ceb49a3",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-11",
+      "diaSemana": "viernes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 12: La señal que necesitamos y la confianza en Dios",
+        "duracion": "05:58",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7e96630a-69bd-4ff0-969e-7e0441bb632d.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-12-la-senal-que-necesitamos-y-la-confianza-en-dios",
+        "enlaceTipo": "episodio",
+        "guid": "7e96630a-69bd-4ff0-969e-7e0441bb632d",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 12: Trusting God alone",
+        "duracion": "04:29",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1aa0a9fe-0a63-40d5-b930-9fb088627044.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-12-trusting-god-alone",
+        "enlaceTipo": "episodio",
+        "guid": "1aa0a9fe-0a63-40d5-b930-9fb088627044",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 3: Juan Diego avoids meeting Our Lady",
+          "duracion": "05:27",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9075eeac-5898-4dd6-8c09-dc6cd0990e76/NicanMopua-ep3-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-3-juan-diego-avoids-meeting-our-lady",
+          "enlaceTipo": "episodio",
+          "guid": "27651892-55d9-45f3-854d-7e52cd68d715",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        }
+      ],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 8",
+          "duracion": "02:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9e3dd627-fa83-4ffc-99f3-a6c1cab3f528/novena-virgen-de-guadalupe-or-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "fe02a385-b95f-4243-8f4e-c1ab40f1904d",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 8: El Grito De Guerra",
+          "duracion": "11:27",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ed46338f-3f4d-43e4-a991-3ca20ca4d2c3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-8-el-grito-de-guerra",
+          "enlaceTipo": "episodio",
+          "guid": "ed46338f-3f4d-43e4-a991-3ca20ca4d2c3",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Salmo 91",
+        "duracion": "07:07",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/e5af5dcf-b7d7-4dfe-a0bf-3c84b0b4f437/ON-Salmo-91-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/salmo-91",
+        "enlaceTipo": "episodio",
+        "guid": "fdc4df4a-b379-47d0-a190-fa50fc046f5a",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 12: La señal que necesitamos y la confianza en Dios",
+          "duracion": "05:58",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7e96630a-69bd-4ff0-969e-7e0441bb632d.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-12-la-senal-que-necesitamos-y-la-confianza-en-dios",
+          "enlaceTipo": "episodio",
+          "guid": "7e96630a-69bd-4ff0-969e-7e0441bb632d",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 12: Trusting God alone",
+          "duracion": "04:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1aa0a9fe-0a63-40d5-b930-9fb088627044.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-12-trusting-god-alone",
+          "enlaceTipo": "episodio",
+          "guid": "1aa0a9fe-0a63-40d5-b930-9fb088627044",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 8",
+          "duracion": "02:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9e3dd627-fa83-4ffc-99f3-a6c1cab3f528/novena-virgen-de-guadalupe-or-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "fe02a385-b95f-4243-8f4e-c1ab40f1904d",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 8: El Grito De Guerra",
+          "duracion": "11:27",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ed46338f-3f4d-43e4-a991-3ca20ca4d2c3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-8-el-grito-de-guerra",
+          "enlaceTipo": "episodio",
+          "guid": "ed46338f-3f4d-43e4-a991-3ca20ca4d2c3",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 3: Juan Diego avoids meeting Our Lady",
+          "duracion": "05:27",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9075eeac-5898-4dd6-8c09-dc6cd0990e76/NicanMopua-ep3-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-3-juan-diego-avoids-meeting-our-lady",
+          "enlaceTipo": "episodio",
+          "guid": "27651892-55d9-45f3-854d-7e52cd68d715",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Salmo 91",
+          "duracion": "07:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/e5af5dcf-b7d7-4dfe-a0bf-3c84b0b4f437/ON-Salmo-91-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/salmo-91",
+          "enlaceTipo": "episodio",
+          "guid": "fdc4df4a-b379-47d0-a190-fa50fc046f5a",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-12",
+      "diaSemana": "sábado",
+      "celebracion": "Fiesta de la Virgen de Guadalupe",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 13: Día de la Virgen de Guadalupe",
+        "duracion": "05:51",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7e21903a-761b-4cfb-a85e-787cfeecdf12.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-13-dia-de-la-virgen-de-guadalupe",
+        "enlaceTipo": "episodio",
+        "guid": "7e21903a-761b-4cfb-a85e-787cfeecdf12",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 13: Evil will not prevail",
+        "duracion": "05:29",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/11038b9b-d753-459b-b8e7-8936ff60ca0a.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-13-evil-will-not-prevail",
+        "enlaceTipo": "episodio",
+        "guid": "11038b9b-d753-459b-b8e7-8936ff60ca0a",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 4: The Miracle of Guadalupe",
+          "duracion": "05:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b906eab2-9f77-4a46-805a-848568cb89c0/NicanMopua-ep4-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-4-the-miracle-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "4d044f9f-9b04-436e-a616-2f518c1b1fe6",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Final prayer: St. John Paul II's prayer before Our Lady of Guadalupe",
+          "duracion": "03:47",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/af2cde04-c9ef-42f5-80c4-06b428772638/NM-E5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/final-prayer-st-john-paul-iis-prayer-before-our-lady-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "400c979d-c7ef-4a5d-ae62-b345e22c000b",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        }
+      ],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 9",
+          "duracion": "02:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d093a91a-f357-426a-b807-7b8ed31ad981/novena-virgen-de-guadalupe-or-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "932d9a43-7eee-4d22-a847-70314c372cac",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 9: La Luna Bajo Sus Pies",
+          "duracion": "14:01",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/902b11f0-c87a-4604-8a0d-f9f84099a4e5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-9-la-luna-bajo-sus-pies",
+          "enlaceTipo": "episodio",
+          "guid": "902b11f0-c87a-4604-8a0d-f9f84099a4e5",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos del 19 al 21",
+        "duracion": "13:04",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/e37bb798-6800-474a-9dbf-b86d73d619e0/ep-7-salmozzz-19-al-21.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-19-al-21",
+        "enlaceTipo": "episodio",
+        "guid": "74effabb-665a-41da-8186-84548282cccc",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 13: Día de la Virgen de Guadalupe",
+          "duracion": "05:51",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7e21903a-761b-4cfb-a85e-787cfeecdf12.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-13-dia-de-la-virgen-de-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "7e21903a-761b-4cfb-a85e-787cfeecdf12",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 13: Evil will not prevail",
+          "duracion": "05:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/11038b9b-d753-459b-b8e7-8936ff60ca0a.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-13-evil-will-not-prevail",
+          "enlaceTipo": "episodio",
+          "guid": "11038b9b-d753-459b-b8e7-8936ff60ca0a",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 9",
+          "duracion": "02:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d093a91a-f357-426a-b807-7b8ed31ad981/novena-virgen-de-guadalupe-or-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "932d9a43-7eee-4d22-a847-70314c372cac",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "aventuras-juan-diego",
+          "titulo": "Episodio 9: La Luna Bajo Sus Pies",
+          "duracion": "14:01",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/902b11f0-c87a-4604-8a0d-f9f84099a4e5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-9-la-luna-bajo-sus-pies",
+          "enlaceTipo": "episodio",
+          "guid": "902b11f0-c87a-4604-8a0d-f9f84099a4e5",
+          "idioma": "es",
+          "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Part 4: The Miracle of Guadalupe",
+          "duracion": "05:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b906eab2-9f77-4a46-805a-848568cb89c0/NicanMopua-ep4-efectosIntro-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-4-the-miracle-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "4d044f9f-9b04-436e-a616-2f518c1b1fe6",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "here-is-told",
+          "titulo": "Final prayer: St. John Paul II's prayer before Our Lady of Guadalupe",
+          "duracion": "03:47",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/af2cde04-c9ef-42f5-80c4-06b428772638/NM-E5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/final-prayer-st-john-paul-iis-prayer-before-our-lady-of-guadalupe",
+          "enlaceTipo": "episodio",
+          "guid": "400c979d-c7ef-4a5d-ae62-b345e22c000b",
+          "idioma": "en",
+          "rol": "enIngles",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "Inicio de la investigación sobre Juan Diego",
+          "duracion": "14:56",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7cc885cc-7aa7-4aab-899c-a1bde16ddd49/SECRETOS-DEL-TEPEYAC-EP-01-10.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/inicio-de-la-investigacion-sobre-juan-diego",
+          "enlaceTipo": "episodio",
+          "guid": "c62df2b9-796c-4134-90a1-3990fc0e018a",
+          "idioma": "es",
+          "rol": "fiesta",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos del 19 al 21",
+          "duracion": "13:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/e37bb798-6800-474a-9dbf-b86d73d619e0/ep-7-salmozzz-19-al-21.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-19-al-21",
+          "enlaceTipo": "episodio",
+          "guid": "74effabb-665a-41da-8186-84548282cccc",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "diaSemana": "domingo",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 14: Memento Mori - Acuérdate de que Morirás y Prepárate",
+        "duracion": "06:36",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/98713a4c-12f4-4440-9cd0-fd9411aef2c9.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-14-memento-mori-acuerdate-de-que-moriras-y-preparate",
+        "enlaceTipo": "episodio",
+        "guid": "98713a4c-12f4-4440-9cd0-fd9411aef2c9",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 14: Memento Mori",
+        "duracion": "05:38",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/82098472-f483-4ba2-a5b0-d83b103ea460.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-14-memento-mori",
+        "enlaceTipo": "episodio",
+        "guid": "82098472-f483-4ba2-a5b0-d83b103ea460",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "¿Qué es la FUENTE PRIMIGENIA?",
+          "duracion": "14:55",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7f553faf-53b4-47ff-8b72-e33e4e99e3f9/Episodio-2-1-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/que-es-la-fuente-primigenia",
+          "enlaceTipo": "episodio",
+          "guid": "b6829dbd-cf24-491a-85c8-9a9ae448cc01",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Te adoro Dios mío",
+        "duracion": "06:14",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/569d5345-655a-4aa5-bfbd-5661a48a06f3/ON-Te-adoro-Dios-m-o-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-adoro-dios-mio",
+        "enlaceTipo": "episodio",
+        "guid": "a249688d-507f-4a09-8d1c-dea27ca79924",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 14: Memento Mori - Acuérdate de que Morirás y Prepárate",
+          "duracion": "06:36",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/98713a4c-12f4-4440-9cd0-fd9411aef2c9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-14-memento-mori-acuerdate-de-que-moriras-y-preparate",
+          "enlaceTipo": "episodio",
+          "guid": "98713a4c-12f4-4440-9cd0-fd9411aef2c9",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 14: Memento Mori",
+          "duracion": "05:38",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/82098472-f483-4ba2-a5b0-d83b103ea460.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-14-memento-mori",
+          "enlaceTipo": "episodio",
+          "guid": "82098472-f483-4ba2-a5b0-d83b103ea460",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "¿Qué es la FUENTE PRIMIGENIA?",
+          "duracion": "14:55",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7f553faf-53b4-47ff-8b72-e33e4e99e3f9/Episodio-2-1-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/que-es-la-fuente-primigenia",
+          "enlaceTipo": "episodio",
+          "guid": "b6829dbd-cf24-491a-85c8-9a9ae448cc01",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Te adoro Dios mío",
+          "duracion": "06:14",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/569d5345-655a-4aa5-bfbd-5661a48a06f3/ON-Te-adoro-Dios-m-o-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-adoro-dios-mio",
+          "enlaceTipo": "episodio",
+          "guid": "a249688d-507f-4a09-8d1c-dea27ca79924",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-14",
+      "diaSemana": "lunes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 15: La Caridad de Dios que Sana y Envía",
+        "duracion": "10:39",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/a1168b3c-23f9-4c95-8c51-c729e1c9c128.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-15-la-caridad-de-dios-que-sana-y-envia",
+        "enlaceTipo": "episodio",
+        "guid": "a1168b3c-23f9-4c95-8c51-c729e1c9c128",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 15: Love that transforms our hearts",
+        "duracion": "09:38",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/e3cef87b-4171-4356-9c4d-fc43ad8e6f9c.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "e3cef87b-4171-4356-9c4d-fc43ad8e6f9c",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "salmozzzz",
+        "titulo": "Salmos del 22 al 24",
+        "duracion": "10:10",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/74826f0d-77dd-41ce-8b34-46bdc97936d2/Salmozzz-Ep-8-salmos-22-23-y-24.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-22-al-24",
+        "enlaceTipo": "episodio",
+        "guid": "d07c6d7b-6853-477b-b649-507c3a27b308",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 15: La Caridad de Dios que Sana y Envía",
+          "duracion": "10:39",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/a1168b3c-23f9-4c95-8c51-c729e1c9c128.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-15-la-caridad-de-dios-que-sana-y-envia",
+          "enlaceTipo": "episodio",
+          "guid": "a1168b3c-23f9-4c95-8c51-c729e1c9c128",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 15: Love that transforms our hearts",
+          "duracion": "09:38",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/e3cef87b-4171-4356-9c4d-fc43ad8e6f9c.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "e3cef87b-4171-4356-9c4d-fc43ad8e6f9c",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos del 22 al 24",
+          "duracion": "10:10",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/74826f0d-77dd-41ce-8b34-46bdc97936d2/Salmozzz-Ep-8-salmos-22-23-y-24.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-22-al-24",
+          "enlaceTipo": "episodio",
+          "guid": "d07c6d7b-6853-477b-b649-507c3a27b308",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-15",
+      "diaSemana": "martes",
+      "celebracion": null,
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 16: La mirada con la que Dios te ve",
+        "duracion": "06:55",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b1c3bfcd-471d-46c6-af5a-d7e0bf9a3f35.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-16-la-mirada-con-la-que-dios-te-ve",
+        "enlaceTipo": "episodio",
+        "guid": "b1c3bfcd-471d-46c6-af5a-d7e0bf9a3f35",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 16: Being seen by God",
+        "duracion": "06:40",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/4034e11b-0b90-40e2-aaf5-da2a40cd132e.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-16-being-seen-by-god",
+        "enlaceTipo": "episodio",
+        "guid": "4034e11b-0b90-40e2-aaf5-da2a40cd132e",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "las-posadas",
+          "titulo": "¿Qué son las posadas? ¿Cuál es su origen?",
+          "duracion": "01:42",
+          "mp3": "https://podcasts.captivate.fm/media/dcd95e81-637c-4d93-acdd-9d482140be7d/Posadas-KofC.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/que-son-las-posadas-cual-es-su-origen",
+          "enlaceTipo": "episodio",
+          "guid": "b88a6d91-11af-4955-a092-d1e44e1d381c",
+          "idioma": "es",
+          "rol": "fiesta"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Gracias, Señor, por un día exitoso",
+        "duracion": "06:32",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f5427cf8-ab51-47c2-8948-5e22e5ef5a6d/ON-Gracias-Se-or-por-un-dia-exitoso-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-senor-por-un-dia-exitoso",
+        "enlaceTipo": "episodio",
+        "guid": "19e5a442-a1dd-45d6-97a5-fdaac7f60f87",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 16: La mirada con la que Dios te ve",
+          "duracion": "06:55",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b1c3bfcd-471d-46c6-af5a-d7e0bf9a3f35.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-16-la-mirada-con-la-que-dios-te-ve",
+          "enlaceTipo": "episodio",
+          "guid": "b1c3bfcd-471d-46c6-af5a-d7e0bf9a3f35",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 16: Being seen by God",
+          "duracion": "06:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/4034e11b-0b90-40e2-aaf5-da2a40cd132e.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-16-being-seen-by-god",
+          "enlaceTipo": "episodio",
+          "guid": "4034e11b-0b90-40e2-aaf5-da2a40cd132e",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "¿Qué son las posadas? ¿Cuál es su origen?",
+          "duracion": "01:42",
+          "mp3": "https://podcasts.captivate.fm/media/dcd95e81-637c-4d93-acdd-9d482140be7d/Posadas-KofC.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/que-son-las-posadas-cual-es-su-origen",
+          "enlaceTipo": "episodio",
+          "guid": "b88a6d91-11af-4955-a092-d1e44e1d381c",
+          "idioma": "es",
+          "rol": "fiesta"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Gracias, Señor, por un día exitoso",
+          "duracion": "06:32",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f5427cf8-ab51-47c2-8948-5e22e5ef5a6d/ON-Gracias-Se-or-por-un-dia-exitoso-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-senor-por-un-dia-exitoso",
+          "enlaceTipo": "episodio",
+          "guid": "19e5a442-a1dd-45d6-97a5-fdaac7f60f87",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-16",
+      "diaSemana": "miércoles",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 17: Nacimos para el amor",
+        "duracion": "06:59",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7b0ddc27-6817-4a03-a514-f8922092f9c1.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-17-nacimos-para-el-amor",
+        "enlaceTipo": "episodio",
+        "guid": "7b0ddc27-6817-4a03-a514-f8922092f9c1",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 17: Where are you going?",
+        "duracion": "06:10",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/71fa181f-d82f-4db0-9e02-0458f6c21ee0.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-17-where-are-you-going",
+        "enlaceTipo": "episodio",
+        "guid": "71fa181f-d82f-4db0-9e02-0458f6c21ee0",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 1",
+          "duracion": "08:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6c00cb5b-73da-4af4-892a-52e28504197b/novena-navidad-d-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "a3f2cfb1-fbd4-49d3-bef8-fb891d058ee2",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 1",
+          "duracion": "04:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6a15efdb-ae64-474e-94b9-6cc3feb6a75d/novena-navidad-ni-os-d-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "e2fabc74-7145-4040-81c5-a77384acf3a6",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 1: La Sagrada Familia",
+        "duracion": "01:28",
+        "mp3": "https://podcasts.captivate.fm/media/65dd73d5-a399-4a7b-bcbc-2ef67c23f258/E1-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-1-la-sagrada-familia",
+        "enlaceTipo": "episodio",
+        "guid": "25ab07f5-8d14-45e8-bd06-40ce2c00d91f",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 17: Nacimos para el amor",
+          "duracion": "06:59",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7b0ddc27-6817-4a03-a514-f8922092f9c1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-17-nacimos-para-el-amor",
+          "enlaceTipo": "episodio",
+          "guid": "7b0ddc27-6817-4a03-a514-f8922092f9c1",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 17: Where are you going?",
+          "duracion": "06:10",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/71fa181f-d82f-4db0-9e02-0458f6c21ee0.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-17-where-are-you-going",
+          "enlaceTipo": "episodio",
+          "guid": "71fa181f-d82f-4db0-9e02-0458f6c21ee0",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 1",
+          "duracion": "08:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6c00cb5b-73da-4af4-892a-52e28504197b/novena-navidad-d-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "a3f2cfb1-fbd4-49d3-bef8-fb891d058ee2",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 1",
+          "duracion": "04:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6a15efdb-ae64-474e-94b9-6cc3feb6a75d/novena-navidad-ni-os-d-1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "e2fabc74-7145-4040-81c5-a77384acf3a6",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 1: La Sagrada Familia",
+          "duracion": "01:28",
+          "mp3": "https://podcasts.captivate.fm/media/65dd73d5-a399-4a7b-bcbc-2ef67c23f258/E1-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-1-la-sagrada-familia",
+          "enlaceTipo": "episodio",
+          "guid": "25ab07f5-8d14-45e8-bd06-40ce2c00d91f",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos del 25 al 27",
+          "duracion": "11:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d004f4a1-d92e-432a-830a-b0ee8401ad52/Salmozzz-20Ep9-20-salmos-2025-2026-20y-2027.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-25-al-27",
+          "enlaceTipo": "episodio",
+          "guid": "39cee059-3bb4-427b-b2e0-5b8c401af4ac",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-17",
+      "diaSemana": "jueves",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 18: ¿No Estoy Yo Aquí que Soy Tu Fuente de Alegría?",
+        "duracion": "06:17",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b3929900-3da1-42a3-b747-09fc2f57452a.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-18-no-estoy-yo-aqui-que-soy-tu-fuente-de-alegria",
+        "enlaceTipo": "episodio",
+        "guid": "b3929900-3da1-42a3-b747-09fc2f57452a",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 18: Am I not here?",
+        "duracion": "05:47",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c67cb3f2-792e-4825-aa1a-c920379ed54a.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/episode/day-18-am-i-not-here",
+        "enlaceTipo": "episodio",
+        "guid": "c67cb3f2-792e-4825-aa1a-c920379ed54a",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 2",
+          "duracion": "08:45",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f3acd260-ad40-4652-97ae-0f480fef0454/novena-navidad-d-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "14998ab9-23f2-4934-9831-459564159e83",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 2",
+          "duracion": "04:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/101f4824-f9ea-46d6-9556-2567e1c7f909/novena-navidad-ni-os-d-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "231432b7-811d-4687-9570-04315a4392a7",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 2: La maternidad de María",
+        "duracion": "01:35",
+        "mp3": "https://podcasts.captivate.fm/media/fa3aa02b-0168-4c43-92ef-8434d3fd0434/E2-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "6e794604-9e1e-4d48-8a7d-f87d693f7f9d",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 18: ¿No Estoy Yo Aquí que Soy Tu Fuente de Alegría?",
+          "duracion": "06:17",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b3929900-3da1-42a3-b747-09fc2f57452a.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-18-no-estoy-yo-aqui-que-soy-tu-fuente-de-alegria",
+          "enlaceTipo": "episodio",
+          "guid": "b3929900-3da1-42a3-b747-09fc2f57452a",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 18: Am I not here?",
+          "duracion": "05:47",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/c67cb3f2-792e-4825-aa1a-c920379ed54a.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/episode/day-18-am-i-not-here",
+          "enlaceTipo": "episodio",
+          "guid": "c67cb3f2-792e-4825-aa1a-c920379ed54a",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 2",
+          "duracion": "08:45",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f3acd260-ad40-4652-97ae-0f480fef0454/novena-navidad-d-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "14998ab9-23f2-4934-9831-459564159e83",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 2",
+          "duracion": "04:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/101f4824-f9ea-46d6-9556-2567e1c7f909/novena-navidad-ni-os-d-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "231432b7-811d-4687-9570-04315a4392a7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 2: La maternidad de María",
+          "duracion": "01:35",
+          "mp3": "https://podcasts.captivate.fm/media/fa3aa02b-0168-4c43-92ef-8434d3fd0434/E2-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "6e794604-9e1e-4d48-8a7d-f87d693f7f9d",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Plegaria para la noche",
+          "duracion": "07:10",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/21e1d990-0238-4083-af14-5e3d04d2028f/ON-Plegaria-para-dormir-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/plegaria-para-la-noche",
+          "enlaceTipo": "episodio",
+          "guid": "9f1840e4-0626-4055-a808-23e6c806d6b0",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-18",
+      "diaSemana": "viernes",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 19: Sube a la cumbre",
+        "duracion": "04:44",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/416a39f4-7947-4bbe-ba80-bbdd069bb38b.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-19-sube-a-la-cumbre",
+        "enlaceTipo": "episodio",
+        "guid": "416a39f4-7947-4bbe-ba80-bbdd069bb38b",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 19: The call to climb",
+        "duracion": "04:53",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ea6ad270-d72b-4995-bccf-535fc58433a3.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "ea6ad270-d72b-4995-bccf-535fc58433a3",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 3",
+          "duracion": "08:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1cb9ce0f-dcb2-43dc-8dfe-b401a802380a/novena-navidad-d-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "9ede214a-27bd-4233-a673-856b436fb1cc",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 3",
+          "duracion": "04:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/20f16613-9e9b-4c5f-966b-efeaf902e2a6/novena-navidad-ni-os-d-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "3e5d45a7-470e-4038-97e6-0b91daed72cb",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 3: José, el modelo de obediencia",
+        "duracion": "01:37",
+        "mp3": "https://podcasts.captivate.fm/media/d6eae54a-603b-4f04-a501-e81ce8a93311/E3-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-3-jose-el-modelo-de-obediencia",
+        "enlaceTipo": "episodio",
+        "guid": "5788ab01-6a80-4a62-add8-9c210d6e26f7",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 19: Sube a la cumbre",
+          "duracion": "04:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/416a39f4-7947-4bbe-ba80-bbdd069bb38b.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-19-sube-a-la-cumbre",
+          "enlaceTipo": "episodio",
+          "guid": "416a39f4-7947-4bbe-ba80-bbdd069bb38b",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 19: The call to climb",
+          "duracion": "04:53",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ea6ad270-d72b-4995-bccf-535fc58433a3.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "ea6ad270-d72b-4995-bccf-535fc58433a3",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 3",
+          "duracion": "08:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1cb9ce0f-dcb2-43dc-8dfe-b401a802380a/novena-navidad-d-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "9ede214a-27bd-4233-a673-856b436fb1cc",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 3",
+          "duracion": "04:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/20f16613-9e9b-4c5f-966b-efeaf902e2a6/novena-navidad-ni-os-d-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "3e5d45a7-470e-4038-97e6-0b91daed72cb",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 3: José, el modelo de obediencia",
+          "duracion": "01:37",
+          "mp3": "https://podcasts.captivate.fm/media/d6eae54a-603b-4f04-a501-e81ce8a93311/E3-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-3-jose-el-modelo-de-obediencia",
+          "enlaceTipo": "episodio",
+          "guid": "5788ab01-6a80-4a62-add8-9c210d6e26f7",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos del 28 al 30",
+          "duracion": "11:54",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b9265a6e-c7d8-428d-b673-6567461a5e74/Episodio-2010-20-salmos-2028-2029-20y-2030.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-28-al-30",
+          "enlaceTipo": "episodio",
+          "guid": "0a5ca40e-60fd-410f-bcdc-d76c00b8b3ff",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "diaSemana": "sábado",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 20: El florecer de lo imposible en el invierno del alma",
+        "duracion": "06:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ce0d36c1-70ea-4a9e-b6ae-275ceb7b4b58.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-20-el-florecer-de-lo-imposible-en-el-invierno-del-alma",
+        "enlaceTipo": "episodio",
+        "guid": "ce0d36c1-70ea-4a9e-b6ae-275ceb7b4b58",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 20: A proof of love",
+        "duracion": "05:49",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7f8d0888-a5fa-4473-b62f-95a86c9211e4.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "7f8d0888-a5fa-4473-b62f-95a86c9211e4",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 4",
+          "duracion": "08:51",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/4b2d294a-80af-4d72-a16f-9ac2e0ae0788/novena-navidad-d-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "f0886d78-9ad5-494f-8566-b6c38e96e760",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 4",
+          "duracion": "04:09",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/a8da5ec0-22c9-4271-b7b4-31a009f5f056/novena-navidad-ni-os-d-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "5e39a2df-4aac-4ac3-bbc8-891fa0b37078",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 4: El Magníficat",
+        "duracion": "01:35",
+        "mp3": "https://podcasts.captivate.fm/media/e0f74636-7fa4-43d2-9b0c-5aef7acc6677/E4-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-4-el-magnificat",
+        "enlaceTipo": "episodio",
+        "guid": "cbbaf15c-45d6-4c57-8452-14505722b3d6",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 20: El florecer de lo imposible en el invierno del alma",
+          "duracion": "06:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ce0d36c1-70ea-4a9e-b6ae-275ceb7b4b58.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-20-el-florecer-de-lo-imposible-en-el-invierno-del-alma",
+          "enlaceTipo": "episodio",
+          "guid": "ce0d36c1-70ea-4a9e-b6ae-275ceb7b4b58",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 20: A proof of love",
+          "duracion": "05:49",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/7f8d0888-a5fa-4473-b62f-95a86c9211e4.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "7f8d0888-a5fa-4473-b62f-95a86c9211e4",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "Contrastando algunas FUENTES HISTÓRICAS",
+          "duracion": "15:03",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b160d755-63b9-46a6-af08-53fad72e8aa9/Episodio-3-2-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/contrastando-algunas-fuentes-historicas",
+          "enlaceTipo": "episodio",
+          "guid": "242c23b7-e72e-462b-bc83-984686a5be11",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 4",
+          "duracion": "08:51",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/4b2d294a-80af-4d72-a16f-9ac2e0ae0788/novena-navidad-d-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "f0886d78-9ad5-494f-8566-b6c38e96e760",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 4",
+          "duracion": "04:09",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/a8da5ec0-22c9-4271-b7b4-31a009f5f056/novena-navidad-ni-os-d-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "5e39a2df-4aac-4ac3-bbc8-891fa0b37078",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 4: El Magníficat",
+          "duracion": "01:35",
+          "mp3": "https://podcasts.captivate.fm/media/e0f74636-7fa4-43d2-9b0c-5aef7acc6677/E4-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-4-el-magnificat",
+          "enlaceTipo": "episodio",
+          "guid": "cbbaf15c-45d6-4c57-8452-14505722b3d6",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Gracias por todas las bendiciones",
+          "duracion": "05:42",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/98049323-12bd-48fc-9d3a-0f637665e9a9/ON-Gracias-por-todas-las-bendiciones-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-por-todas-las-bendiciones",
+          "enlaceTipo": "episodio",
+          "guid": "d24ac7a0-6ab3-4da2-bb73-e08bfce31e6a",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "diaSemana": "domingo",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 21: El amor todo lo puede",
+        "duracion": "05:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/5359e18f-31c5-4515-98f9-8a04c007090a.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-21-el-amor-todo-lo-puede",
+        "enlaceTipo": "episodio",
+        "guid": "5359e18f-31c5-4515-98f9-8a04c007090a",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 21: Love changes everything",
+        "duracion": "05:39",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/8271dd28-4f6f-4e7b-80cd-b5f801f3397a.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "8271dd28-4f6f-4e7b-80cd-b5f801f3397a",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 5",
+          "duracion": "08:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f4991d35-1f16-4d93-84e1-5ab81ccae2b0/novena-navidad-d-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "f14fbc10-d71e-45b6-9c4b-c22ad45a1e21",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 5",
+          "duracion": "04:43",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/dcf07eb9-4878-47a0-9e5d-fbae8451f0ca/novena-navidad-ni-os-d-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "63ef583e-dfff-41aa-807b-baea3823fa5a",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 5: La familia siempre en marcha",
+        "duracion": "01:40",
+        "mp3": "https://podcasts.captivate.fm/media/eb6e2f5e-dbf4-41b6-8f8f-f7de2b1d7101/E5-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-5-la-familia-siempre-en-marcha",
+        "enlaceTipo": "episodio",
+        "guid": "e38849b8-bb1b-457b-86dd-83347ee71ad4",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 21: El amor todo lo puede",
+          "duracion": "05:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/5359e18f-31c5-4515-98f9-8a04c007090a.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-21-el-amor-todo-lo-puede",
+          "enlaceTipo": "episodio",
+          "guid": "5359e18f-31c5-4515-98f9-8a04c007090a",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 21: Love changes everything",
+          "duracion": "05:39",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/8271dd28-4f6f-4e7b-80cd-b5f801f3397a.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "8271dd28-4f6f-4e7b-80cd-b5f801f3397a",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "P. Miguél Sánchez, el presunto autor del mito guadalupano",
+          "duracion": "13:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/168946e1-2436-4974-b672-dcd5afea66eb/Episodio-4-2-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/p-miguel-sanchez-el-presunto-autor-del-mito-guadalupano",
+          "enlaceTipo": "episodio",
+          "guid": "0b3883ba-51c7-422d-9834-1b67777005a6",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 5",
+          "duracion": "08:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f4991d35-1f16-4d93-84e1-5ab81ccae2b0/novena-navidad-d-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "f14fbc10-d71e-45b6-9c4b-c22ad45a1e21",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 5",
+          "duracion": "04:43",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/dcf07eb9-4878-47a0-9e5d-fbae8451f0ca/novena-navidad-ni-os-d-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "63ef583e-dfff-41aa-807b-baea3823fa5a",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 5: La familia siempre en marcha",
+          "duracion": "01:40",
+          "mp3": "https://podcasts.captivate.fm/media/eb6e2f5e-dbf4-41b6-8f8f-f7de2b1d7101/E5-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-5-la-familia-siempre-en-marcha",
+          "enlaceTipo": "episodio",
+          "guid": "e38849b8-bb1b-457b-86dd-83347ee71ad4",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos del 31 al 33",
+          "duracion": "11:54",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6094f8b3-bc6f-4922-916d-5a4efa5106d4/31-2032-20y-2033.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-31-al-33",
+          "enlaceTipo": "episodio",
+          "guid": "2fcba01a-e6aa-452d-8476-864c0ba48742",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "diaSemana": "lunes",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 22: El signo de la conversión",
+        "duracion": "08:59",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/205d4f1e-e7aa-4428-a585-d202e9eeeb7e.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-22-el-signo-de-la-conversion",
+        "enlaceTipo": "episodio",
+        "guid": "205d4f1e-e7aa-4428-a585-d202e9eeeb7e",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 22: Her beloved image appears",
+        "duracion": "08:01",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1ec0ebb9-270d-4c25-9a13-88cb78e8c96b.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "1ec0ebb9-270d-4c25-9a13-88cb78e8c96b",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 6",
+          "duracion": "08:57",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b60a3798-2893-435a-967f-7c2586833d9f/novena-navidad-d-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "dcc5de2c-77ff-410d-92bf-f752c0a77aae",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 6",
+          "duracion": "04:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/fdc4b7df-b1bb-4d5f-bea8-bc344d09b701/novena-navidad-ni-os-d-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "a4777895-0bbb-456c-baa1-7b5823dd48d3",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 6: Mensajeros de la Navidad",
+        "duracion": "01:25",
+        "mp3": "https://podcasts.captivate.fm/media/9524df2d-a324-4546-aa0a-e4085a61e7f7/E6-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "d791617f-5799-40c0-90e3-bb7c6217b542",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 22: El signo de la conversión",
+          "duracion": "08:59",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/205d4f1e-e7aa-4428-a585-d202e9eeeb7e.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-22-el-signo-de-la-conversion",
+          "enlaceTipo": "episodio",
+          "guid": "205d4f1e-e7aa-4428-a585-d202e9eeeb7e",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 22: Her beloved image appears",
+          "duracion": "08:01",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/1ec0ebb9-270d-4c25-9a13-88cb78e8c96b.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "1ec0ebb9-270d-4c25-9a13-88cb78e8c96b",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 6",
+          "duracion": "08:57",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b60a3798-2893-435a-967f-7c2586833d9f/novena-navidad-d-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "dcc5de2c-77ff-410d-92bf-f752c0a77aae",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 6",
+          "duracion": "04:29",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/fdc4b7df-b1bb-4d5f-bea8-bc344d09b701/novena-navidad-ni-os-d-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "a4777895-0bbb-456c-baa1-7b5823dd48d3",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 6: Mensajeros de la Navidad",
+          "duracion": "01:25",
+          "mp3": "https://podcasts.captivate.fm/media/9524df2d-a324-4546-aa0a-e4085a61e7f7/E6-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "d791617f-5799-40c0-90e3-bb7c6217b542",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Antífona final a la Virgen María",
+          "duracion": "05:42",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/fdcb26b3-3b17-469d-8af8-81caa88fe49e/ON-Antifona-final-a-la-Virgen-Maria-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/antifona-final-a-la-virgen-maria",
+          "enlaceTipo": "episodio",
+          "guid": "c185a54e-9596-4bd9-bdc6-b605f46e1db0",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "diaSemana": "martes",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 23: Examina tu corazón",
+        "duracion": "07:12",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9fdee705-e2b6-4fca-8bf2-204921789a9a.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-23-examina-tu-corazon",
+        "enlaceTipo": "episodio",
+        "guid": "9fdee705-e2b6-4fca-8bf2-204921789a9a",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 23: Examine your Heart",
+        "duracion": "07:56",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/68f84353-306c-41c4-aada-c071f4851d20.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "68f84353-306c-41c4-aada-c071f4851d20",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 7",
+          "duracion": "09:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/84a7887d-1457-4bcc-8673-b23d3e9c1dd9/novena-navidad-d-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "f8787d59-5bab-4d31-ae9c-9d9594dc2625",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 7",
+          "duracion": "04:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2a9212b8-c1d5-4ead-abe0-f65ac24e066c/novena-navidad-ni-os-d-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "451854c2-ed68-4227-a2ed-eaf799b5d7c4",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 7: Confianza en Dios",
+        "duracion": "01:35",
+        "mp3": "https://podcasts.captivate.fm/media/8837b292-7539-4c99-93ba-c2826ebafb2f/E7-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "bea697b2-62b4-456a-84ed-73a3a290da7f",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 23: Examina tu corazón",
+          "duracion": "07:12",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/9fdee705-e2b6-4fca-8bf2-204921789a9a.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-23-examina-tu-corazon",
+          "enlaceTipo": "episodio",
+          "guid": "9fdee705-e2b6-4fca-8bf2-204921789a9a",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 23: Examine your Heart",
+          "duracion": "07:56",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/68f84353-306c-41c4-aada-c071f4851d20.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "68f84353-306c-41c4-aada-c071f4851d20",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 7",
+          "duracion": "09:05",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/84a7887d-1457-4bcc-8673-b23d3e9c1dd9/novena-navidad-d-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "f8787d59-5bab-4d31-ae9c-9d9594dc2625",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 7",
+          "duracion": "04:40",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2a9212b8-c1d5-4ead-abe0-f65ac24e066c/novena-navidad-ni-os-d-7.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-7",
+          "enlaceTipo": "episodio",
+          "guid": "451854c2-ed68-4227-a2ed-eaf799b5d7c4",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 7: Confianza en Dios",
+          "duracion": "01:35",
+          "mp3": "https://podcasts.captivate.fm/media/8837b292-7539-4c99-93ba-c2826ebafb2f/E7-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "bea697b2-62b4-456a-84ed-73a3a290da7f",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 34 y 35",
+          "duracion": "10:19",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/f7f028c2-9693-4fe4-b606-445a22964307/Salmos-2034-20y-2035.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-34-y-35",
+          "enlaceTipo": "episodio",
+          "guid": "02360a56-f781-463c-bc9f-3c0822bad7cb",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "diaSemana": "miércoles",
+      "celebracion": "Posadas y novena de Navidad",
+      "titular": null,
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 24: Empezar otra vez",
+        "duracion": "07:03",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/31b99103-734b-4007-9a6f-dfa57fefa481.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-24-empezar-otra-vez",
+        "enlaceTipo": "episodio",
+        "guid": "31b99103-734b-4007-9a6f-dfa57fefa481",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 24: Once more",
+        "duracion": "07:52",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/075074f7-793e-4451-941e-23e247f90720.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "075074f7-793e-4451-941e-23e247f90720",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 8",
+          "duracion": "08:48",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/41aa77f1-c801-4e48-ab1b-aa77376310be/novena-navidad-d-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "12b575ac-3fe6-440b-adb8-154f24b8092e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 8",
+          "duracion": "04:37",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/5d57c5de-eb76-43e5-a631-7a2a8d9fdafd/novena-navidad-ni-os-d-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "fc90ecfb-3323-4ed9-b33e-7b6492189cb9",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 8: Nos ha nacido el Salvador y no hay posada para recibirlo",
+        "duracion": "01:40",
+        "mp3": "https://podcasts.captivate.fm/media/a45ee763-458c-4316-97bc-d497c64688b0/E8-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-8-nos-ha-nacido-el-salvador-y-no-hay-posada-para-recibirlo",
+        "enlaceTipo": "episodio",
+        "guid": "9134c23b-745c-44f4-a987-77c46576a46f",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 24: Empezar otra vez",
+          "duracion": "07:03",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/31b99103-734b-4007-9a6f-dfa57fefa481.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-24-empezar-otra-vez",
+          "enlaceTipo": "episodio",
+          "guid": "31b99103-734b-4007-9a6f-dfa57fefa481",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 24: Once more",
+          "duracion": "07:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/075074f7-793e-4451-941e-23e247f90720.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "075074f7-793e-4451-941e-23e247f90720",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 8",
+          "duracion": "08:48",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/41aa77f1-c801-4e48-ab1b-aa77376310be/novena-navidad-d-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "12b575ac-3fe6-440b-adb8-154f24b8092e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 8",
+          "duracion": "04:37",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/5d57c5de-eb76-43e5-a631-7a2a8d9fdafd/novena-navidad-ni-os-d-8.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-8",
+          "enlaceTipo": "episodio",
+          "guid": "fc90ecfb-3323-4ed9-b33e-7b6492189cb9",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 8: Nos ha nacido el Salvador y no hay posada para recibirlo",
+          "duracion": "01:40",
+          "mp3": "https://podcasts.captivate.fm/media/a45ee763-458c-4316-97bc-d497c64688b0/E8-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-8-nos-ha-nacido-el-salvador-y-no-hay-posada-para-recibirlo",
+          "enlaceTipo": "episodio",
+          "guid": "9134c23b-745c-44f4-a987-77c46576a46f",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Buenas noches a Jesús sacramentado",
+          "duracion": "06:12",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1673f52d-1ec9-40d1-83c4-05b7d4a4d617/ON-Buenas-noches-a-Jes-s-sacramentado-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/buenas-noches-a-jesus-sacramentado",
+          "enlaceTipo": "episodio",
+          "guid": "77b8bccf-55ac-4aa1-a37c-409d49176936",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "diaSemana": "jueves",
+      "celebracion": "Nochebuena",
+      "titular": "¡Llegó el Niño Dios!",
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 25: El despliegue de la imagen y el fruto de la reparación",
+        "duracion": "05:48",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/53111edd-319e-461c-a962-db4119cfe450.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-25-el-despliegue-de-la-imagen-y-el-fruto-de-la-reparacion",
+        "enlaceTipo": "episodio",
+        "guid": "53111edd-319e-461c-a962-db4119cfe450",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 25: Conversion into action",
+        "duracion": "07:35",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/48048145-d08b-4e20-a26a-2670a010906b.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "48048145-d08b-4e20-a26a-2670a010906b",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 9",
+          "duracion": "09:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/589244bc-6a6d-45eb-bf9c-899e357afa48/novena-navidad-d-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "dda462c4-f4da-47c4-ab7f-c37a4048f867",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 9",
+          "duracion": "04:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/45e99605-0b61-4dda-8b9a-c91af585ac70/novena-navidad-ni-os-d-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "a0d22123-97b7-4d4e-b947-0bf3a7c4637e",
+          "idioma": "es",
+          "rol": "novena"
+        }
+      ],
+      "noche": {
+        "podcastId": "las-posadas",
+        "titulo": "Día 9: Gloria a Dios en el cielo",
+        "duracion": "01:34",
+        "mp3": "https://podcasts.captivate.fm/media/2d778d9a-aed0-4f4e-abd6-147186652095/E9-V1.mp3",
+        "enlace": "https://posadas.captivate.fm/episode/dia-9-gloria-a-dios-en-el-cielo",
+        "enlaceTipo": "episodio",
+        "guid": "8b9fca5c-d6e0-403b-9263-14036bec0b9a",
+        "idioma": "es",
+        "rol": "posada"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 25: El despliegue de la imagen y el fruto de la reparación",
+          "duracion": "05:48",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/53111edd-319e-461c-a962-db4119cfe450.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-25-el-despliegue-de-la-imagen-y-el-fruto-de-la-reparacion",
+          "enlaceTipo": "episodio",
+          "guid": "53111edd-319e-461c-a962-db4119cfe450",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 25: Conversion into action",
+          "duracion": "07:35",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/48048145-d08b-4e20-a26a-2670a010906b.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "48048145-d08b-4e20-a26a-2670a010906b",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "novena-navidad",
+          "titulo": "Novena de Navidad - Día 9",
+          "duracion": "09:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/589244bc-6a6d-45eb-bf9c-899e357afa48/novena-navidad-d-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "dda462c4-f4da-47c4-ab7f-c37a4048f867",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-navidad-ninos",
+          "titulo": "Novena de Navidad para Niños - Día 9",
+          "duracion": "04:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/45e99605-0b61-4dda-8b9a-c91af585ac70/novena-navidad-ni-os-d-9.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-9",
+          "enlaceTipo": "episodio",
+          "guid": "a0d22123-97b7-4d4e-b947-0bf3a7c4637e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "las-posadas",
+          "titulo": "Día 9: Gloria a Dios en el cielo",
+          "duracion": "01:34",
+          "mp3": "https://podcasts.captivate.fm/media/2d778d9a-aed0-4f4e-abd6-147186652095/E9-V1.mp3",
+          "enlace": "https://posadas.captivate.fm/episode/dia-9-gloria-a-dios-en-el-cielo",
+          "enlaceTipo": "episodio",
+          "guid": "8b9fca5c-d6e0-403b-9263-14036bec0b9a",
+          "idioma": "es",
+          "rol": "posada"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "salmozzzz",
+          "titulo": "Salmos 36 y 37",
+          "duracion": "11:56",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/09ba0cb3-2c46-432d-b8eb-0f6a154a987a/Salmozzz-20-salmos-2036-20y-2037.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-36-y-37",
+          "enlaceTipo": "episodio",
+          "guid": "9e49f615-6fe5-4eaf-b963-aa43a71f60de",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "diaSemana": "viernes",
+      "celebracion": "Navidad",
+      "titular": "¡Llegó el Niño Dios!",
+      "principal": {
+        "podcastId": "adviento-guadalupano",
+        "titulo": "Día 26: La Virgen de Guadalupe te acompaña",
+        "duracion": "06:00",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/6e7ab443-e93a-4a35-9589-2ccd2abf2c65.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-26-la-virgen-de-guadalupe-te-acompana",
+        "enlaceTipo": "episodio",
+        "guid": "6e7ab443-e93a-4a35-9589-2ccd2abf2c65",
+        "idioma": "es",
+        "rol": "principal"
+      },
+      "enIngles": {
+        "podcastId": "advent-english",
+        "titulo": "Day 26: The love of the Blessed Mother",
+        "duracion": "07:52",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b3a706b1-9ed6-4ae5-96ce-6fbdf8b87186.mp3",
+        "enlace": "https://adventguadalupe.captivate.fm/listen",
+        "enlaceTipo": "programa",
+        "guid": "b3a706b1-9ed6-4ae5-96ce-6fbdf8b87186",
+        "idioma": "en",
+        "rol": "enIngles"
+      },
+      "masEnIngles": [],
+      "tambienHoy": [
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        }
+      ],
+      "noche": {
+        "podcastId": "oraciones-de-la-noche",
+        "titulo": "Cántico de Simeón",
+        "duracion": "05:20",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0ba1c3c2-8d73-4be0-827c-860f8fb9f33e/ON-Canto-de-Sime-n-MASTER.mp3",
+        "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/cantico-de-simeon",
+        "enlaceTipo": "episodio",
+        "guid": "8f392625-7af7-4ddc-aeb1-fd5ad448014c",
+        "idioma": "es",
+        "rol": "noche"
+      },
+      "todos": [
+        {
+          "podcastId": "adviento-guadalupano",
+          "titulo": "Día 26: La Virgen de Guadalupe te acompaña",
+          "duracion": "06:00",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/6e7ab443-e93a-4a35-9589-2ccd2abf2c65.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-26-la-virgen-de-guadalupe-te-acompana",
+          "enlaceTipo": "episodio",
+          "guid": "6e7ab443-e93a-4a35-9589-2ccd2abf2c65",
+          "idioma": "es",
+          "rol": "principal"
+        },
+        {
+          "podcastId": "advent-english",
+          "titulo": "Day 26: The love of the Blessed Mother",
+          "duracion": "07:52",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/b3a706b1-9ed6-4ae5-96ce-6fbdf8b87186.mp3",
+          "enlace": "https://adventguadalupe.captivate.fm/listen",
+          "enlaceTipo": "programa",
+          "guid": "b3a706b1-9ed6-4ae5-96ce-6fbdf8b87186",
+          "idioma": "en",
+          "rol": "enIngles"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
+        },
+        {
+          "podcastId": "oraciones-de-la-noche",
+          "titulo": "Cántico de Simeón",
+          "duracion": "05:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/0ba1c3c2-8d73-4be0-827c-860f8fb9f33e/ON-Canto-de-Sime-n-MASTER.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/cantico-de-simeon",
+          "enlaceTipo": "episodio",
+          "guid": "8f392625-7af7-4ddc-aeb1-fd5ad448014c",
+          "idioma": "es",
+          "rol": "noche"
+        }
+      ]
+    }
+  ]
+}

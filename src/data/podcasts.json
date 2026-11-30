@@ -1,0 +1,392 @@
+{
+  "podcasts": [
+    {
+      "id": "adviento-guadalupano",
+      "bloque": 1,
+      "titulo": "Adviento Caminando con la Virgen de Guadalupe y San Juan Diego",
+      "tituloFeed": "Adviento Caminando con la Virgen de Guadalupe y San Juan Diego",
+      "idioma": "es",
+      "frase": "Un Adviento de la mano de la Morenita.",
+      "descripcion": "Cada día, un pedacito del Nican Mopohua, una reflexión y un reto práctico. El relato de las apariciones en el Tepeyac se vuelve tu camino hacia la Navidad.",
+      "boton": "Empezar el camino",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/advientoguadalupano",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/advientoguadalupano",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/0kN04bxEpPtNuAOkpi2yxj",
+        "apple": "https://podcasts.apple.com/podcast/id1856412979",
+        "web": "https://juandiegonetwork.com/podcast/advientoguadalupano"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/f84078f2-3459-4c9b-a253-f691e3898c00/Cover-Adviento-Guadalupano.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Ff84078f2-3459-4c9b-a253-f691e3898c00%2FCover-Adviento-Guadalupano.jpg?w=640&q=80",
+        "local": "assets/covers/adviento-guadalupano.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "ed881697-764d-40a6-a42c-1e2268f952d5",
+        "titulo": "Introducción: una peregrinación espiritual en Adviento",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/ed881697-764d-40a6-a42c-1e2268f952d5.mp3",
+        "duracion": "06:38"
+      },
+      "feed": "https://feeds.captivate.fm/advientoguadalupe/"
+    },
+    {
+      "id": "advent-english",
+      "bloque": 1,
+      "titulo": "Advent: Following the Path of Guadalupe and St. Juan Diego",
+      "tituloFeed": "Advent: Following the Path of Guadalupe and St. Juan Diego",
+      "idioma": "en",
+      "frase": "Advent with Our Lady of Guadalupe, now in English.",
+      "descripcion": "A daily Advent pilgrimage through the Nican Mopohua, the original account of the apparitions. Short reflections and practical challenges to escape the holiday rush and make room for Christ.",
+      "boton": "Start listening",
+      "enlacePrincipal": "https://adventguadalupe.captivate.fm/listen",
+      "paginaJDN": null,
+      "enlaces": {
+        "apple": "https://podcasts.apple.com/podcast/id1856683058",
+        "web": "https://adventguadalupe.captivate.fm/listen"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/a6d01d3b-f6eb-4ba3-b3ce-ed556ec6b515/Adviento-Ingle-s.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Fa6d01d3b-f6eb-4ba3-b3ce-ed556ec6b515%2FAdviento-Ingle-s.jpg?w=640&q=80",
+        "local": "assets/covers/advent-english.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "fd5f4f6a-3fad-4378-be31-dd088c9a5089",
+        "titulo": "Preparing the Way with Our Lady of Guadalupe",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/fd5f4f6a-3fad-4378-be31-dd088c9a5089.mp3",
+        "duracion": "06:30"
+      },
+      "feed": "https://feeds.captivate.fm/adventguadalupe/"
+    },
+    {
+      "id": "novena-san-juan-diego",
+      "bloque": 2,
+      "titulo": "Novena a San Juan Diego",
+      "tituloFeed": "Novena a San Juan Diego",
+      "idioma": "es",
+      "frase": "Prepárate para la fiesta del mensajero del Tepeyac.",
+      "descripcion": "Nueve días de oración junto a San Juan Diego Cuauhtlatoatzin, el indígena humilde que la Virgen eligió como su mensajero. Los católicos latinos nos unimos rumbo a su fiesta.",
+      "boton": "Rezar la novena",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenasanjuandiego",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/novenasanjuandiego",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/5S3rozbUIZghFtMO4MTnkZ",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1598056728?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/novenasanjuandiego"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/b0c659a7-6d0e-4e01-9d86-d9435d9f33f4/FLYPj04NFMXeQmB7N9_74BF0.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Fb0c659a7-6d0e-4e01-9d86-d9435d9f33f4%2FFLYPj04NFMXeQmB7N9_74BF0.jpg?w=640&q=80",
+        "local": "assets/covers/novena-san-juan-diego.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "8e3c5e99-b640-4a53-8c95-f50821e8ad37",
+        "titulo": "Novena a San Juan Diego - Oración 1",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/01bd8ce8-d86f-4339-b628-b35199198607/novena-sjd-1-v2.mp3",
+        "duracion": "03:30"
+      },
+      "feed": "https://feeds.captivate.fm/novenasjd/"
+    },
+    {
+      "id": "novena-guadalupe",
+      "bloque": 2,
+      "titulo": "Novena a la Virgen de Guadalupe",
+      "tituloFeed": "Novena a la Virgen de Guadalupe",
+      "idioma": "es",
+      "frase": "Llega al 12 de diciembre con el corazón listo.",
+      "descripcion": "Los católicos latinos nos unimos a nuestra Madre, Santa María de Guadalupe, en los días previos a su fiesta. Reza con nosotros, estés donde estés.",
+      "boton": "Rezar la novena",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenaguadalupe",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/novenaguadalupe",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/3uAHzBpeZYKNMzI9mB3r2e",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1598731005?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/novenaguadalupe"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/72bc2aed-14e6-44d9-b62b-4d5a27162557/dJkVTCT8oPVBvpLykzzwPizH.jpeg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F72bc2aed-14e6-44d9-b62b-4d5a27162557%2FdJkVTCT8oPVBvpLykzzwPizH.jpeg?w=640&q=80",
+        "local": "assets/covers/novena-guadalupe.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "e232199c-a212-49ad-92c4-04524caee45e",
+        "titulo": "Novena a la Virgen de Guadalupe - Día 1",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/5ee13aed-f38d-43d0-9159-34eb6e90be61/novena-virgen-de-guadalupe-or.mp3",
+        "duracion": "02:31"
+      },
+      "feed": "https://feeds.captivate.fm/novenaguadalupe/"
+    },
+    {
+      "id": "secretos-del-tepeyac",
+      "bloque": 2,
+      "titulo": "Secretos del Tepeyac",
+      "tituloFeed": "Secretos del Tepeyac > La verdad de Juan Diego y la Virgen de Guadalupe",
+      "idioma": "es",
+      "frase": "¿Existió Juan Diego? ¿Y qué hay de Tonantzin?",
+      "descripcion": "Con Monseñor Eduardo Chávez como guía, explora las preguntas incómodas, las teorías polémicas y los enigmas del Tepeyac. Una producción de JDN y el Instituto Superior de Estudios Guadalupanos.",
+      "boton": "Descubrir los secretos",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/2BOZbzhBBk51gR7QzdUgVp",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1720253897?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/fda9f2aa-26c0-479a-84da-f20ba55d50de/z0sZOFmqVrqa_PVOo7n4pXDn.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Ffda9f2aa-26c0-479a-84da-f20ba55d50de%2Fz0sZOFmqVrqa_PVOo7n4pXDn.jpg?w=640&q=80",
+        "local": "assets/covers/secretos-del-tepeyac.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "cbb8f310-942b-4d4a-93a8-f6a650b053cf",
+        "titulo": "La verdad detrás de la Virgen de Guadalupe y Juan Diego. ¿Mito o realidad?",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/2cca7d91-3912-4254-a50b-b68af3243d75/Tepeyac-Trailer-1-4.mp3",
+        "duracion": "02:17"
+      },
+      "feed": "https://feeds.captivate.fm/secretos/"
+    },
+    {
+      "id": "here-is-told",
+      "bloque": 2,
+      "titulo": "Here Is Told «The Story of Our Lady of Guadalupe» The Nican Mopohua",
+      "tituloFeed": "Here Is Told <<The Story of Our Lady Of Guadalupe>> The Nican Mopohua",
+      "idioma": "en",
+      "frase": "The story of Guadalupe, as it was first told.",
+      "descripcion": "The English version of the Nican Mopohua (“Here is told” in Nahuatl), the text that preserves the encounter between the Mother of God and St. Juan Diego on Tepeyac hill in December 1531.",
+      "boton": "Listen now",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish",
+      "enlaces": {
+        "apple": "https://podcasts.apple.com/podcast/id1784572277",
+        "web": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/19248a2d-2318-46a6-a095-10a316cfbe51/zhMj5gyvn8iTBkxrt204fZ_x.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F19248a2d-2318-46a6-a095-10a316cfbe51%2FzhMj5gyvn8iTBkxrt204fZ_x.jpg?w=640&q=80",
+        "local": "assets/covers/here-is-told.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "bb1dea31-d934-4b60-8add-3c2b9e37e6fe",
+        "titulo": "The Nican Mopohua: The original text of Our Lady of Guadalupe's apparitions",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d2dcc442-e27b-4d74-b995-3b8325371daf/Shared-Audio-1.mp3",
+        "duracion": "06:31"
+      },
+      "feed": "https://feeds.captivate.fm/nicanmopohua/"
+    },
+    {
+      "id": "aventuras-juan-diego",
+      "bloque": 3,
+      "titulo": "Las Aventuras de Juan Diego",
+      "tituloFeed": "Las Aventuras de Juan Diego",
+      "idioma": "es",
+      "frase": "Acción, misterio y una misión del Cielo.",
+      "descripcion": "Acompaña a Juan Diego y a su amiga Jade desde las pirámides de Tenochtitlán hasta el Cerro del Tepeyac, donde la Señora del Cielo le confía una misión que cambiará la historia.",
+      "boton": "Escuchar la aventura",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/aventurasjd",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/aventurasjd",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/2liBg0OzGsOFWsQEa9JUbZ",
+        "apple": "https://podcasts.apple.com/us/podcast/las-aventuras-de-juan-diego/id1856413822",
+        "amazon": "https://music.amazon.com/podcasts/bfdca0af-8579-45a9-a486-e94497c3b292/las-aventuras-de-juan-diego",
+        "web": "https://juandiegonetwork.com/podcast/aventurasjd"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/c3554863-a40a-4997-9dc8-4c673ccdd5d6/CoverArt-Final.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Fc3554863-a40a-4997-9dc8-4c673ccdd5d6%2FCoverArt-Final.jpg?w=640&q=80",
+        "local": "assets/covers/aventuras-juan-diego.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "4d6f2264-4040-46f1-ad40-19caacf58e27",
+        "titulo": "La aventura que cambió el destino de una nación",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/episodes.captivate.fm/episode/4d6f2264-4040-46f1-ad40-19caacf58e27.mp3",
+        "duracion": "01:42"
+      },
+      "feed": "https://feeds.captivate.fm/aventurasjd/"
+    },
+    {
+      "id": "novena-navidad-ninos",
+      "bloque": 3,
+      "titulo": "Novena de Navidad para Niños",
+      "tituloFeed": "Novena de Navidad para Niños",
+      "idioma": "es",
+      "frase": "¡En familia, rumbo a la Navidad!",
+      "descripcion": "Una novena pensada para que los más pequeños se preparen para recibir al Niño Jesús. Para rezarla juntos, en casa o en el camino.",
+      "boton": "Rezar con los niños",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenanavidadninos",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/novenanavidadninos",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/26SwfmloozMiqJO0yexVG3",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1600742479?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/novenanavidadninos"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/74a0ceb4-8c32-4b58-9f20-03d068410d0c/_wV1qtxOyO8T1y4fP068zoWy.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F74a0ceb4-8c32-4b58-9f20-03d068410d0c%2F_wV1qtxOyO8T1y4fP068zoWy.jpg?w=640&q=80",
+        "local": "assets/covers/novena-navidad-ninos.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "e2fabc74-7145-4040-81c5-a77384acf3a6",
+        "titulo": "Novena de Navidad para Niños - Día 1",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6a15efdb-ae64-474e-94b9-6cc3feb6a75d/novena-navidad-ni-os-d-1.mp3",
+        "duracion": "04:05"
+      },
+      "feed": "https://feeds.captivate.fm/navidadninos/"
+    },
+    {
+      "id": "las-posadas",
+      "bloque": 4,
+      "titulo": "Las Posadas +Día a día hasta Navidad+ (feat. Caballeros de Colón)",
+      "tituloFeed": "Las Posadas +Día a día hasta Navidad+",
+      "idioma": "es",
+      "frase": "Pidamos posada, noche a noche, hasta Navidad.",
+      "descripcion": "Junto con los Caballeros de Colón, acompaña a María y José en su camino a Belén, una noche a la vez. Para vivir la tradición en casa, en tu parroquia o con tu comunidad.",
+      "boton": "Ir a la posada",
+      "enlacePrincipal": "https://posadas.captivate.fm/listen",
+      "paginaJDN": null,
+      "enlaces": {
+        "apple": "https://podcasts.apple.com/podcast/id1785559920",
+        "web": "https://posadas.captivate.fm/listen"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/a918cee2-10ab-40a6-97d6-09e9821be676/YpPKevO9qHPMdHxsPLPY20Fo.jpeg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2Fa918cee2-10ab-40a6-97d6-09e9821be676%2FYpPKevO9qHPMdHxsPLPY20Fo.jpeg?w=640&q=80",
+        "local": "assets/covers/las-posadas.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "b88a6d91-11af-4955-a092-d1e44e1d381c",
+        "titulo": "¿Qué son las posadas? ¿Cuál es su origen?",
+        "mp3": "https://podcasts.captivate.fm/media/dcd95e81-637c-4d93-acdd-9d482140be7d/Posadas-KofC.mp3",
+        "duracion": "01:42"
+      },
+      "feed": "https://feeds.captivate.fm/posadas/"
+    },
+    {
+      "id": "novena-navidad",
+      "bloque": 4,
+      "titulo": "Novena de Navidad",
+      "tituloFeed": "Novena de Navidad",
+      "idioma": "es",
+      "frase": "Hagamos espacio para Jesús.",
+      "descripcion": "Nos preparamos en este Adviento para darle la bienvenida a Jesús en nuestro corazón, rezando juntos esta novena de Navidad.",
+      "boton": "Rezar la novena",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenanavidad",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/novenanavidad",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/5AdLn8vnd07cJSOfGK2s96",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1600745431?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/novenanavidad"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/30b0f2ce-28c8-4a43-8666-6568c82a1d2a/hvvM3E2lm25OmH7T-puORtfc.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F30b0f2ce-28c8-4a43-8666-6568c82a1d2a%2FhvvM3E2lm25OmH7T-puORtfc.jpg?w=640&q=80",
+        "local": "assets/covers/novena-navidad.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "a3f2cfb1-fbd4-49d3-bef8-fb891d058ee2",
+        "titulo": "Novena de Navidad - Día 1",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/6c00cb5b-73da-4af4-892a-52e28504197b/novena-navidad-d-1.mp3",
+        "duracion": "08:44"
+      },
+      "feed": "https://feeds.captivate.fm/novenanavidad/"
+    },
+    {
+      "id": "rosario-del-dia",
+      "bloque": 5,
+      "titulo": "Rosario del Día",
+      "tituloFeed": "Rosario del Día",
+      "idioma": "es",
+      "frase": "El Rosario de cada día, en tu bolsillo.",
+      "descripcion": "Reza el Rosario con los misterios que tocan cada día. En el trayecto, mientras cocinas o con la familia reunida.",
+      "boton": "Rezar el Rosario",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/rosario-del-dia",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/rosario-del-dia",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/1FrPINSqACfF47qlxMHbaG",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1505368875?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/rosario-del-dia"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/2a137b9b-fa64-4707-be21-957ef6f79da0/_fFdLESGEwrdJvRGeBN39EmO.jpg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F2a137b9b-fa64-4707-be21-957ef6f79da0%2F_fFdLESGEwrdJvRGeBN39EmO.jpg?w=640&q=80",
+        "local": "assets/covers/rosario-del-dia.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+        "titulo": "Misterios Gloriosos (miércoles y domingos)",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+        "duracion": "25:41"
+      },
+      "feed": "https://feeds.captivate.fm/rosariodeldia/"
+    },
+    {
+      "id": "oraciones-de-la-noche",
+      "bloque": 5,
+      "titulo": "Oraciones de la noche",
+      "tituloFeed": "Oraciones de la noche",
+      "idioma": "es",
+      "frase": "Antes de dormir, un momento para Dios.",
+      "descripcion": "Oraciones nocturnas acompañadas de una breve preparación física para meditar. Un buen primer paso para una vida de oración, aunque el día haya sido de locos.",
+      "boton": "Orar esta noche",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/oracionesnoche",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/oracionesnoche",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/2JuKGS3JhTUmw0MdXMh7v9",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1666333461?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/oracionesnoche"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/34024716-c421-4bf8-9b33-2b6909545549/BBF1l-l613CVkAyZ7SHBbm2c.jpeg",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F34024716-c421-4bf8-9b33-2b6909545549%2FBBF1l-l613CVkAyZ7SHBbm2c.jpeg?w=640&q=80",
+        "local": "assets/covers/oraciones-de-la-noche.webp"
+      },
+      "adelanto": {
+        "tipo": "primer-episodio",
+        "guid": "523fd9e2-7a85-42ee-9ef7-f1d958acfd3b",
+        "titulo": "Oraciones de la noche, ¿de qué se trata?",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/74bb5194-f1c3-4e0a-bff8-f2a297bddb21/ON-Ep0-MASTER.mp3",
+        "duracion": "03:12"
+      },
+      "feed": "https://feeds.captivate.fm/oracionesdelanoche/"
+    },
+    {
+      "id": "salmozzzz",
+      "bloque": 5,
+      "titulo": "Salmozzzz +Descansa con la Palabra de Dios+",
+      "tituloFeed": "Salmozzzz +Descansa con la Palabra de Dios+ (*No es ASRM para dormir)",
+      "idioma": "es",
+      "frase": "Diciembre cansa. Descansa con la Palabra.",
+      "descripcion": "Vete a dormir rumiando la Palabra del Señor con los Salmos. Con Su Palabra, el ASMR sale sobrando.",
+      "boton": "Descansar con los Salmos",
+      "enlacePrincipal": "https://juandiegonetwork.com/podcast/salmozzzz",
+      "paginaJDN": "https://juandiegonetwork.com/podcast/salmozzzz",
+      "enlaces": {
+        "spotify": "https://open.spotify.com/show/7nCHDLIrLdhzeMSH8nddva",
+        "apple": "https://podcasts.apple.com/us/podcast/feed/id1609080631?ls=1",
+        "web": "https://juandiegonetwork.com/podcast/salmozzzz"
+      },
+      "portada": {
+        "original": "https://artwork.captivate.fm/5f538742-7b4d-4f23-a3cf-48bee8d128a0/WouHuZNn1jH88ocNG-zzerxA.png",
+        "proxy": "https://images.beamly.com/fetch/https%3A%2F%2Fartwork.captivate.fm%2F5f538742-7b4d-4f23-a3cf-48bee8d128a0%2FWouHuZNn1jH88ocNG-zzerxA.png?w=640&q=80",
+        "local": "assets/covers/salmozzzz.webp"
+      },
+      "adelanto": {
+        "tipo": "trailer",
+        "guid": "80b60c4c-00cb-42fb-9a50-1261d11911b2",
+        "titulo": "Salmozzzz +Descansa con los salmos+",
+        "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/220eeaa5-cb8f-4c4a-9cb6-24e226e8c6f0/salmozzz-ep0.mp3",
+        "duracion": "01:29"
+      },
+      "feed": "https://feeds.captivate.fm/salmoz/"
+    }
+  ]
+}

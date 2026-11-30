@@ -1,0 +1,1229 @@
+{
+  "generado": "2026-11-30T05:14:49.549Z",
+  "enlaces": {
+    "02360a56-f781-463c-bc9f-3c0822bad7cb": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 34 y 35",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-34-y-35",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-34-y-35",
+      "tipo": "episodio"
+    },
+    "02d68e8b-7fe7-4f3b-b701-4357c51d4166": {
+      "podcastId": "here-is-told",
+      "titulo": "Part 2: Bishop Fray Juan de Zumárraga asks for a sign",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-2-bishop-fray-juan-de-zumarraga-asks-for-a-sign",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-2-bishop-fray-juan-de-zumarraga-asks-for-a-sign",
+      "tipo": "episodio"
+    },
+    "0597b2a8-27ed-499f-a85e-cb91b4cd77d6": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 6",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-6",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-6",
+      "tipo": "episodio"
+    },
+    "075074f7-793e-4451-941e-23e247f90720": {
+      "podcastId": "advent-english",
+      "titulo": "Day 24: Once more",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-24-once-more",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "0a5ca40e-60fd-410f-bcdc-d76c00b8b3ff": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos del 28 al 30",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-28-al-30",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-28-al-30",
+      "tipo": "episodio"
+    },
+    "0b3883ba-51c7-422d-9834-1b67777005a6": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "P. Miguél Sánchez, el presunto autor del mito guadalupano",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/p-miguel-sanchez-el-presunto-autor-del-mito-guadalupano",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/p-miguel-sanchez-el-presunto-autor-del-mito-guadalupano",
+      "tipo": "episodio"
+    },
+    "0dff3ef4-f846-4515-a7d4-e6c63ceb49a3": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 17 y 18",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-17-y-18",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-17-y-18",
+      "tipo": "episodio"
+    },
+    "10fbd3a2-da3e-4530-acae-f90ece811ad7": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 8",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-8",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-8",
+      "tipo": "episodio"
+    },
+    "11038b9b-d753-459b-b8e7-8936ff60ca0a": {
+      "podcastId": "advent-english",
+      "titulo": "Day 13: Evil will not prevail",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-13-evil-will-not-prevail",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-13-evil-will-not-prevail",
+      "tipo": "episodio"
+    },
+    "11d0996a-26c5-4bc9-8b68-8d91580c2abf": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 3: El miedo a un llamado",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-3-el-miedo-a-un-llamado",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-3-el-miedo-a-un-llamado",
+      "tipo": "episodio"
+    },
+    "12b575ac-3fe6-440b-adb8-154f24b8092e": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 8",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-8",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-8",
+      "tipo": "episodio"
+    },
+    "14998ab9-23f2-4934-9831-459564159e83": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 2",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-2",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-2",
+      "tipo": "episodio"
+    },
+    "165bac98-6933-48ce-9983-e8891f4c2f0e": {
+      "podcastId": "advent-english",
+      "titulo": "DÍA 4: Where Are You Going?",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/dia-4-where-are-you-going",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/dia-4-where-are-you-going",
+      "tipo": "episodio"
+    },
+    "1754e4fc-223a-4fac-a5c0-8ef25679941a": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 8: Segunda semana: La humildad de Juan Diego y la esperanza en la misión",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-8-segunda-semana-la-humildad-de-juan-diego-y-la-esperanza-en-la-mision",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-8-segunda-semana-la-humildad-de-juan-diego-y-la-esperanza-en-la-mision",
+      "tipo": "episodio"
+    },
+    "1939e2e6-5edf-4b0b-8d86-d1076d8446c2": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 2: La fe de tus antepasados como tierra fértil",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-2-la-fe-de-tus-antepasados-como-tierra-fertil",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-2-la-fe-de-tus-antepasados-como-tierra-fertil",
+      "tipo": "episodio"
+    },
+    "19db8283-ecf4-4194-9031-c6309f916ece": {
+      "podcastId": "advent-english",
+      "titulo": "Day 9: Unworthiness vs. Humilty",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-9-unworthiness-vs-humilty",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-9-unworthiness-vs-humilty",
+      "tipo": "episodio"
+    },
+    "19e5a442-a1dd-45d6-97a5-fdaac7f60f87": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Gracias, Señor, por un día exitoso",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-senor-por-un-dia-exitoso",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-senor-por-un-dia-exitoso",
+      "tipo": "episodio"
+    },
+    "1aa0a9fe-0a63-40d5-b930-9fb088627044": {
+      "podcastId": "advent-english",
+      "titulo": "Day 12: Trusting God alone",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-12-trusting-god-alone",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-12-trusting-god-alone",
+      "tipo": "episodio"
+    },
+    "1ce90ef2-d4c2-4fe2-a98e-02d773766cb4": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 7: La Señal",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-7-la-senal",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-7-la-senal",
+      "tipo": "episodio"
+    },
+    "1ec0ebb9-270d-4c25-9a13-88cb78e8c96b": {
+      "podcastId": "advent-english",
+      "titulo": "Day 22: Her beloved image appears",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-22-her-beloved-image-appears",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "1f761388-a71e-4d97-8e96-0ed32a735b0d": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 7: Atrévete a creer: las barreras de la fe",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-7-atrevete-a-creer-las-barreras-de-la-fe",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-7-atrevete-a-creer-las-barreras-de-la-fe",
+      "tipo": "episodio"
+    },
+    "205d4f1e-e7aa-4428-a585-d202e9eeeb7e": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 22: El signo de la conversión",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-22-el-signo-de-la-conversion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-22-el-signo-de-la-conversion",
+      "tipo": "episodio"
+    },
+    "22550bfd-b615-43fd-99f1-a827aa83f020": {
+      "podcastId": "rosario-del-dia",
+      "titulo": "Misterios Dolorosos (martes y viernes)",
+      "candidata": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+      "tipo": "episodio"
+    },
+    "231432b7-811d-4687-9570-04315a4392a7": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 2",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-2",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-2",
+      "tipo": "episodio"
+    },
+    "242c23b7-e72e-462b-bc83-984686a5be11": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "Contrastando algunas FUENTES HISTÓRICAS",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/contrastando-algunas-fuentes-historicas",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/contrastando-algunas-fuentes-historicas",
+      "tipo": "episodio"
+    },
+    "24802c73-9fc7-444d-9c69-164dd103d762": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 5 al 7",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-5-al-7",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-5-al-7",
+      "tipo": "episodio"
+    },
+    "2490e0c6-705d-4c08-bdfd-1da437f3cecd": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 3",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-3",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-3",
+      "tipo": "episodio"
+    },
+    "24bf65e9-33d1-402c-81f8-6702cf807dc4": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 6",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-6",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-6",
+      "tipo": "episodio"
+    },
+    "25ab07f5-8d14-45e8-bd06-40ce2c00d91f": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 1: La Sagrada Familia",
+      "candidata": "https://posadas.captivate.fm/episode/dia-1-la-sagrada-familia",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-1-la-sagrada-familia",
+      "tipo": "episodio"
+    },
+    "27651892-55d9-45f3-854d-7e52cd68d715": {
+      "podcastId": "here-is-told",
+      "titulo": "Part 3: Juan Diego avoids meeting Our Lady",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-3-juan-diego-avoids-meeting-our-lady",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-3-juan-diego-avoids-meeting-our-lady",
+      "tipo": "episodio"
+    },
+    "2de92e69-ef5e-4fb4-937f-0b9a5f72456b": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 6: Obediencias chiquitas para misiones grandes",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-6-obediencias-chiquitas-para-misiones-grandes",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-6-obediencias-chiquitas-para-misiones-grandes",
+      "tipo": "episodio"
+    },
+    "2efcfc36-69e0-4f8e-95f5-7b6f09689385": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 7",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-7",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-7",
+      "tipo": "episodio"
+    },
+    "2fcba01a-e6aa-452d-8476-864c0ba48742": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos del 31 al 33",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-31-al-33",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-31-al-33",
+      "tipo": "episodio"
+    },
+    "31b99103-734b-4007-9a6f-dfa57fefa481": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 24: Empezar otra vez",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-24-empezar-otra-vez",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-24-empezar-otra-vez",
+      "tipo": "episodio"
+    },
+    "34902211-337f-4969-8eef-7c2555b73d92": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 9: Tu indignidad confrontada con la dignidad de ser hijo de Dios",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-9-tu-indignidad-confrontada-con-la-dignidad-de-ser-hijo-de-dios",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-9-tu-indignidad-confrontada-con-la-dignidad-de-ser-hijo-de-dios",
+      "tipo": "episodio"
+    },
+    "38a934e4-0c47-44b3-8a03-cebfbead5c10": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 7",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-7",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-7",
+      "tipo": "episodio"
+    },
+    "39cee059-3bb4-427b-b2e0-5b8c401af4ac": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos del 25 al 27",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-25-al-27",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-25-al-27",
+      "tipo": "episodio"
+    },
+    "3c2557b7-122e-44ae-9904-da431960feec": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 2",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-2",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-2",
+      "tipo": "episodio"
+    },
+    "3e5d45a7-470e-4038-97e6-0b91daed72cb": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 3",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-3",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-3",
+      "tipo": "episodio"
+    },
+    "3efce82e-3659-45a8-ab52-8bb177aa60aa": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 10: Es necesario que tú personalmente vayas: La esperanza en la vocación",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-10-es-necesario-que-tu-personalmente-vayas-la-esperanza-en-la-vocacion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-10-es-necesario-que-tu-personalmente-vayas-la-esperanza-en-la-vocacion",
+      "tipo": "episodio"
+    },
+    "3f1c6d75-d911-4487-b8f2-999df784272a": {
+      "podcastId": "advent-english",
+      "titulo": "Day 2: The Faith of Our Ancestors",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-2-the-faith-of-our-ancestors",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "400c979d-c7ef-4a5d-ae62-b345e22c000b": {
+      "podcastId": "here-is-told",
+      "titulo": "Final prayer: St. John Paul II's prayer before Our Lady of Guadalupe",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/final-prayer-st-john-paul-iis-prayer-before-our-lady-of-guadalupe",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/final-prayer-st-john-paul-iis-prayer-before-our-lady-of-guadalupe",
+      "tipo": "episodio"
+    },
+    "4034e11b-0b90-40e2-aaf5-da2a40cd132e": {
+      "podcastId": "advent-english",
+      "titulo": "Day 16: Being seen by God",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-16-being-seen-by-god",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-16-being-seen-by-god",
+      "tipo": "episodio"
+    },
+    "416a39f4-7947-4bbe-ba80-bbdd069bb38b": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 19: Sube a la cumbre",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-19-sube-a-la-cumbre",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-19-sube-a-la-cumbre",
+      "tipo": "episodio"
+    },
+    "42f4c6a5-bda8-4e96-8924-4d33aea05a03": {
+      "podcastId": "advent-english",
+      "titulo": "Day 11: Showing up on time",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-11-showing-up-on-time",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-11-showing-up-on-time",
+      "tipo": "episodio"
+    },
+    "451854c2-ed68-4227-a2ed-eaf799b5d7c4": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 7",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-7",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-7",
+      "tipo": "episodio"
+    },
+    "48048145-d08b-4e20-a26a-2670a010906b": {
+      "podcastId": "advent-english",
+      "titulo": "Day 25: Conversion into action",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-25-conversion-into-action",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "4d044f9f-9b04-436e-a616-2f518c1b1fe6": {
+      "podcastId": "here-is-told",
+      "titulo": "Part 4: The Miracle of Guadalupe",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-4-the-miracle-of-guadalupe",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-4-the-miracle-of-guadalupe",
+      "tipo": "episodio"
+    },
+    "4d6f2264-4040-46f1-ad40-19caacf58e27": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "La aventura que cambió el destino de una nación",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/la-aventura-que-cambio-el-destino-de-una-nacion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/la-aventura-que-cambio-el-destino-de-una-nacion",
+      "tipo": "episodio"
+    },
+    "53111edd-319e-461c-a962-db4119cfe450": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 25: El despliegue de la imagen y el fruto de la reparación",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-25-el-despliegue-de-la-imagen-y-el-fruto-de-la-reparacion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-25-el-despliegue-de-la-imagen-y-el-fruto-de-la-reparacion",
+      "tipo": "episodio"
+    },
+    "5359e18f-31c5-4515-98f9-8a04c007090a": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 21: El amor todo lo puede",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-21-el-amor-todo-lo-puede",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-21-el-amor-todo-lo-puede",
+      "tipo": "episodio"
+    },
+    "5788ab01-6a80-4a62-add8-9c210d6e26f7": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 3: José, el modelo de obediencia",
+      "candidata": "https://posadas.captivate.fm/episode/dia-3-jose-el-modelo-de-obediencia",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-3-jose-el-modelo-de-obediencia",
+      "tipo": "episodio"
+    },
+    "5e39a2df-4aac-4ac3-bbc8-891fa0b37078": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 4",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-4",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-4",
+      "tipo": "episodio"
+    },
+    "61c47812-c351-4892-bbcd-aa78a01fa346": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 4. Revelaciones",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-4-revelaciones",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-4-revelaciones",
+      "tipo": "episodio"
+    },
+    "63ef583e-dfff-41aa-807b-baea3823fa5a": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 5",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-5",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-5",
+      "tipo": "episodio"
+    },
+    "67fe0629-2101-4395-b684-b0bc60f6be58": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 1 al 4",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-1-al-4",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-1-al-4",
+      "tipo": "episodio"
+    },
+    "68f84353-306c-41c4-aada-c071f4851d20": {
+      "podcastId": "advent-english",
+      "titulo": "Day 23: Examine your Heart",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-23-examine-your-heart",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "6e794604-9e1e-4d48-8a7d-f87d693f7f9d": {
+      "podcastId": "las-posadas",
+      "titulo": "Dia 2: La maternidad de María",
+      "candidata": "https://posadas.captivate.fm/episode/dia-2-la-maternidad-de-maria",
+      "estado": 404,
+      "enlace": "https://posadas.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "6e7ab443-e93a-4a35-9589-2ccd2abf2c65": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 26: La Virgen de Guadalupe te acompaña",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-26-la-virgen-de-guadalupe-te-acompana",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-26-la-virgen-de-guadalupe-te-acompana",
+      "tipo": "episodio"
+    },
+    "71fa181f-d82f-4db0-9e02-0458f6c21ee0": {
+      "podcastId": "advent-english",
+      "titulo": "Day 17: Where are you going?",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-17-where-are-you-going",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-17-where-are-you-going",
+      "tipo": "episodio"
+    },
+    "72d5a8d9-a5ba-4e34-92a5-58c7df1617c7": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 4",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-4",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-4",
+      "tipo": "episodio"
+    },
+    "74effabb-665a-41da-8186-84548282cccc": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos del 19 al 21",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-19-al-21",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-19-al-21",
+      "tipo": "episodio"
+    },
+    "758f0005-49be-452f-a4cd-12396bbb04b5": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Oh, Jesús, que vives en María",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/oh-jesus-que-vives-en-maria",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/oh-jesus-que-vives-en-maria",
+      "tipo": "episodio"
+    },
+    "77b8bccf-55ac-4aa1-a37c-409d49176936": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Buenas noches a Jesús sacramentado",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/buenas-noches-a-jesus-sacramentado",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/buenas-noches-a-jesus-sacramentado",
+      "tipo": "episodio"
+    },
+    "7983a140-0160-4193-9f4e-4e500d92cb79": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 2",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-2",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-2",
+      "tipo": "episodio"
+    },
+    "7ac4388a-261f-4cd2-b970-7a07d979835d": {
+      "podcastId": "advent-english",
+      "titulo": "Day 7: Facing Trials in Our Mission",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-7-facing-trials-in-our-mission",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "7b0ddc27-6817-4a03-a514-f8922092f9c1": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 17: Nacimos para el amor",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-17-nacimos-para-el-amor",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-17-nacimos-para-el-amor",
+      "tipo": "episodio"
+    },
+    "7e21903a-761b-4cfb-a85e-787cfeecdf12": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 13: Día de la Virgen de Guadalupe",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-13-dia-de-la-virgen-de-guadalupe",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-13-dia-de-la-virgen-de-guadalupe",
+      "tipo": "episodio"
+    },
+    "7e96630a-69bd-4ff0-969e-7e0441bb632d": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 12: La señal que necesitamos y la confianza en Dios",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-12-la-senal-que-necesitamos-y-la-confianza-en-dios",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-12-la-senal-que-necesitamos-y-la-confianza-en-dios",
+      "tipo": "episodio"
+    },
+    "7f8d0888-a5fa-4473-b62f-95a86c9211e4": {
+      "podcastId": "advent-english",
+      "titulo": "Day 20: A proof of love",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-20-a-proof-of-love",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "82098472-f483-4ba2-a5b0-d83b103ea460": {
+      "podcastId": "advent-english",
+      "titulo": "Day 14: Memento Mori",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-14-memento-mori",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-14-memento-mori",
+      "tipo": "episodio"
+    },
+    "8271dd28-4f6f-4e7b-80cd-b5f801f3397a": {
+      "podcastId": "advent-english",
+      "titulo": "Day 21: Love changes everything",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-21-love-changes-everything",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "8335fcfd-df90-49ce-8d62-17f26374b836": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 5. El Niño a Quien la Virgen Eligió",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-5-el-nino-a-quien-la-virgen-eligio",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-5-el-nino-a-quien-la-virgen-eligio",
+      "tipo": "episodio"
+    },
+    "89a15d27-faf9-4d25-baf4-965b40d648d1": {
+      "podcastId": "here-is-told",
+      "titulo": "Part 1: Juan Diego is called by Our Lady of Guadalupe",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-1-juan-diego-is-called-by-our-lady-of-guadalupe",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/part-1-juan-diego-is-called-by-our-lady-of-guadalupe",
+      "tipo": "episodio"
+    },
+    "8b9fca5c-d6e0-403b-9263-14036bec0b9a": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 9: Gloria a Dios en el cielo",
+      "candidata": "https://posadas.captivate.fm/episode/dia-9-gloria-a-dios-en-el-cielo",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-9-gloria-a-dios-en-el-cielo",
+      "tipo": "episodio"
+    },
+    "8dbb0e3a-43a4-49c1-ab1d-e9e388978a0e": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 4",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-4",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-4",
+      "tipo": "episodio"
+    },
+    "8e3c5e99-b640-4a53-8c95-f50821e8ad37": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 1",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-1",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-1",
+      "tipo": "episodio"
+    },
+    "8f392625-7af7-4ddc-aeb1-fd5ad448014c": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Cántico de Simeón",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/cantico-de-simeon",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/cantico-de-simeon",
+      "tipo": "episodio"
+    },
+    "902b11f0-c87a-4604-8a0d-f9f84099a4e5": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 9: La Luna Bajo Sus Pies",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-9-la-luna-bajo-sus-pies",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-9-la-luna-bajo-sus-pies",
+      "tipo": "episodio"
+    },
+    "9134c23b-745c-44f4-a987-77c46576a46f": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 8: Nos ha nacido el Salvador y no hay posada para recibirlo",
+      "candidata": "https://posadas.captivate.fm/episode/dia-8-nos-ha-nacido-el-salvador-y-no-hay-posada-para-recibirlo",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-8-nos-ha-nacido-el-salvador-y-no-hay-posada-para-recibirlo",
+      "tipo": "episodio"
+    },
+    "9178ace7-93e8-4a27-b32f-e341781ad815": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 4: ¿Sabes a dónde te diriges? El rumbo de la conversión",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-4-sabes-a-donde-te-diriges-el-rumbo-de-la-conversion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-4-sabes-a-donde-te-diriges-el-rumbo-de-la-conversion",
+      "tipo": "episodio"
+    },
+    "91b9dc41-b581-44a9-9b24-4f43c1c97eab": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 9",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-9",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-9",
+      "tipo": "episodio"
+    },
+    "932d9a43-7eee-4d22-a847-70314c372cac": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 9",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-9",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-9",
+      "tipo": "episodio"
+    },
+    "962a20d8-329a-4b05-91dd-92e9e8848ab3": {
+      "podcastId": "advent-english",
+      "titulo": "Day 6: Comission and Commitment",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-6-comission-and-commitment",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "98713a4c-12f4-4440-9cd0-fd9411aef2c9": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 14: Memento Mori - Acuérdate de que Morirás y Prepárate",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-14-memento-mori-acuerdate-de-que-moriras-y-preparate",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-14-memento-mori-acuerdate-de-que-moriras-y-preparate",
+      "tipo": "episodio"
+    },
+    "9bd44cec-6711-4ad0-83c2-fc427944f684": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 1. El Prisionero",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-1-el-prisionero",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-1-el-prisionero",
+      "tipo": "episodio"
+    },
+    "9c758d17-4170-48e3-810b-dc7fb1c8146b": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Dios mío Jesucristo",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/dios-mio-jesucristo",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/dios-mio-jesucristo",
+      "tipo": "episodio"
+    },
+    "9e49f615-6fe5-4eaf-b963-aa43a71f60de": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 36 y 37",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-36-y-37",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-36-y-37",
+      "tipo": "episodio"
+    },
+    "9ede214a-27bd-4233-a673-856b436fb1cc": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 3",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-3",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-3",
+      "tipo": "episodio"
+    },
+    "9f1840e4-0626-4055-a808-23e6c806d6b0": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Plegaria para la noche",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/plegaria-para-la-noche",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/plegaria-para-la-noche",
+      "tipo": "episodio"
+    },
+    "9fdee705-e2b6-4fca-8bf2-204921789a9a": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 23: Examina tu corazón",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-23-examina-tu-corazon",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-23-examina-tu-corazon",
+      "tipo": "episodio"
+    },
+    "a0c4bdf8-ca4d-4b9a-9bb6-a6e815656818": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 5",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-5",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-5",
+      "tipo": "episodio"
+    },
+    "a0d22123-97b7-4d4e-b947-0bf3a7c4637e": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 9",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-9",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-9",
+      "tipo": "episodio"
+    },
+    "a1168b3c-23f9-4c95-8c51-c729e1c9c128": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 15: La Caridad de Dios que Sana y Envía",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-15-la-caridad-de-dios-que-sana-y-envia",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-15-la-caridad-de-dios-que-sana-y-envia",
+      "tipo": "episodio"
+    },
+    "a249688d-507f-4a09-8d1c-dea27ca79924": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Te adoro Dios mío",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-adoro-dios-mio",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-adoro-dios-mio",
+      "tipo": "episodio"
+    },
+    "a24a608e-9aae-42fd-85bb-c55829d60763": {
+      "podcastId": "rosario-del-dia",
+      "titulo": "Misterios Luminosos (jueves)",
+      "candidata": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+      "tipo": "episodio"
+    },
+    "a3f2cfb1-fbd4-49d3-bef8-fb891d058ee2": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 1",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-1",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-1",
+      "tipo": "episodio"
+    },
+    "a4777895-0bbb-456c-baa1-7b5823dd48d3": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 6",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-6",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-6",
+      "tipo": "episodio"
+    },
+    "a539f2bc-4c03-4ed1-99ec-b74574a2d3d4": {
+      "podcastId": "advent-english",
+      "titulo": "Day 1: Finding Heaven in Your Desolate Places",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-1-finding-heaven-in-your-desolate-places",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-1-finding-heaven-in-your-desolate-places",
+      "tipo": "episodio"
+    },
+    "a72fc69b-cac6-446b-8d61-15d7e46894a0": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Te suplicamos Señor",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-suplicamos-senor",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/te-suplicamos-senor",
+      "tipo": "episodio"
+    },
+    "afaa4b51-99f7-45c7-b82e-da732d03b611": {
+      "podcastId": "advent-english",
+      "titulo": "Day 10: Hope Begins with God",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-10-hope-begins-with-god",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "b1c3bfcd-471d-46c6-af5a-d7e0bf9a3f35": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 16: La mirada con la que Dios te ve",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-16-la-mirada-con-la-que-dios-te-ve",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-16-la-mirada-con-la-que-dios-te-ve",
+      "tipo": "episodio"
+    },
+    "b1f50b44-6b89-4c69-a5d1-0ae19c7989f6": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 3",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-3",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-3",
+      "tipo": "episodio"
+    },
+    "b3929900-3da1-42a3-b747-09fc2f57452a": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 18: ¿No Estoy Yo Aquí que Soy Tu Fuente de Alegría?",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-18-no-estoy-yo-aqui-que-soy-tu-fuente-de-alegria",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-18-no-estoy-yo-aqui-que-soy-tu-fuente-de-alegria",
+      "tipo": "episodio"
+    },
+    "b3a706b1-9ed6-4ae5-96ce-6fbdf8b87186": {
+      "podcastId": "advent-english",
+      "titulo": "Day 26: The love of the Blessed Mother",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-26-the-love-of-the-blessed-mother",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "b6829dbd-cf24-491a-85c8-9a9ae448cc01": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "¿Qué es la FUENTE PRIMIGENIA?",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/que-es-la-fuente-primigenia",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/que-es-la-fuente-primigenia",
+      "tipo": "episodio"
+    },
+    "b78dafd4-3f72-4a00-a273-706cffcac7b3": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 10 al 13",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-10-al-13",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-10-al-13",
+      "tipo": "episodio"
+    },
+    "b88a6d91-11af-4955-a092-d1e44e1d381c": {
+      "podcastId": "las-posadas",
+      "titulo": "¿Qué son las posadas? ¿Cuál es su origen?",
+      "candidata": "https://posadas.captivate.fm/episode/que-son-las-posadas-cual-es-su-origen",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/que-son-las-posadas-cual-es-su-origen",
+      "tipo": "episodio"
+    },
+    "bb03fbad-e972-4149-a28d-22d19b9ce35c": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 11: Fidelidad en lo cotidiano: El valor de la puntualidad",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-11-fidelidad-en-lo-cotidiano-el-valor-de-la-puntualidad",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-11-fidelidad-en-lo-cotidiano-el-valor-de-la-puntualidad",
+      "tipo": "episodio"
+    },
+    "bb1dea31-d934-4b60-8add-3c2b9e37e6fe": {
+      "podcastId": "here-is-told",
+      "titulo": "The Nican Mopohua: The original text of Our Lady of Guadalupe's apparitions",
+      "candidata": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/the-nican-mopohua-the-original-text-of-our-lady-of-guadalupes-apparitions",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/nicanmopohuaenglish/episode/the-nican-mopohua-the-original-text-of-our-lady-of-guadalupes-apparitions",
+      "tipo": "episodio"
+    },
+    "bea697b2-62b4-456a-84ed-73a3a290da7f": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 7: Confianza en Dios",
+      "candidata": "https://posadas.captivate.fm/episode/dia-7-confianza-en-dios",
+      "estado": 404,
+      "enlace": "https://posadas.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "c035fef3-f154-418c-bc74-645f34bfbc34": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 8 y 9",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-8-y-9",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-8-y-9",
+      "tipo": "episodio"
+    },
+    "c185a54e-9596-4bd9-bdc6-b605f46e1db0": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Antífona final a la Virgen María",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/antifona-final-a-la-virgen-maria",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/antifona-final-a-la-virgen-maria",
+      "tipo": "episodio"
+    },
+    "c423c5c6-5eda-4e9e-bd74-1b1cc627f6f5": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 3. La Pérdida",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-3-la-perdida",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-3-la-perdida",
+      "tipo": "episodio"
+    },
+    "c619460a-2a9e-4c63-9361-352f83789e5c": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 2. El Fuego y El Agua",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-2-el-fuego-y-el-agua",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-2-el-fuego-y-el-agua",
+      "tipo": "episodio"
+    },
+    "c62df2b9-796c-4134-90a1-3990fc0e018a": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "Inicio de la investigación sobre Juan Diego",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/inicio-de-la-investigacion-sobre-juan-diego",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/inicio-de-la-investigacion-sobre-juan-diego",
+      "tipo": "episodio"
+    },
+    "c67cb3f2-792e-4825-aa1a-c920379ed54a": {
+      "podcastId": "advent-english",
+      "titulo": "Day 18: Am I not here?",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-18-am-i-not-here",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-18-am-i-not-here",
+      "tipo": "episodio"
+    },
+    "caa9a7ab-22b1-47ec-bee9-aa7b319df7d8": {
+      "podcastId": "advent-english",
+      "titulo": "Day 3: Fear From the Call",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-3-fear-from-the-call",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-3-fear-from-the-call",
+      "tipo": "episodio"
+    },
+    "cbb8f310-942b-4d4a-93a8-f6a650b053cf": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "La verdad detrás de la Virgen de Guadalupe y Juan Diego. ¿Mito o realidad?",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/la-verdad-detras-de-la-virgen-de-guadalupe-y-juan-diego-mito-o-realidad",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/la-verdad-detras-de-la-virgen-de-guadalupe-y-juan-diego-mito-o-realidad",
+      "tipo": "episodio"
+    },
+    "cbbaf15c-45d6-4c57-8452-14505722b3d6": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 4: El Magníficat",
+      "candidata": "https://posadas.captivate.fm/episode/dia-4-el-magnificat",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-4-el-magnificat",
+      "tipo": "episodio"
+    },
+    "ce0d36c1-70ea-4a9e-b6ae-275ceb7b4b58": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 20: El florecer de lo imposible en el invierno del alma",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-20-el-florecer-de-lo-imposible-en-el-invierno-del-alma",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-20-el-florecer-de-lo-imposible-en-el-invierno-del-alma",
+      "tipo": "episodio"
+    },
+    "d0549fa3-af71-44fa-b8ea-287b6af8ff71": {
+      "podcastId": "advent-english",
+      "titulo": "Day 5: What Do You Desire?",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-5-what-do-you-desire",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-5-what-do-you-desire",
+      "tipo": "episodio"
+    },
+    "d07c6d7b-6853-477b-b649-507c3a27b308": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos del 22 al 24",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-22-al-24",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-del-22-al-24",
+      "tipo": "episodio"
+    },
+    "d24ac7a0-6ab3-4da2-bb73-e08bfce31e6a": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Gracias por todas las bendiciones",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-por-todas-las-bendiciones",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/gracias-por-todas-las-bendiciones",
+      "tipo": "episodio"
+    },
+    "d476e540-8575-494b-8ca4-79652db3bdb6": {
+      "podcastId": "advent-english",
+      "titulo": "Day 8: Who Walks With Us",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-8-who-walks-with-us",
+      "estado": 200,
+      "enlace": "https://adventguadalupe.captivate.fm/episode/day-8-who-walks-with-us",
+      "tipo": "episodio"
+    },
+    "d4cb6d2b-65ac-44e1-9d73-cca491772e07": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Tú Señor",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/tu-senor",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/tu-senor",
+      "tipo": "episodio"
+    },
+    "d791617f-5799-40c0-90e3-bb7c6217b542": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 6: Mensajeros de la Navidad",
+      "candidata": "https://posadas.captivate.fm/episode/dia-6-mensajeros-de-la-navidad",
+      "estado": 404,
+      "enlace": "https://posadas.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "d7bd1709-e22e-426a-9125-9e05b8f4b2c9": {
+      "podcastId": "novena-san-juan-diego",
+      "titulo": "Novena a San Juan Diego - Oración 5",
+      "candidata": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-5",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-5",
+      "tipo": "episodio"
+    },
+    "d9273f64-29cd-4d82-b0d1-34c0a365d2bd": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Feliz noche",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/feliz-noche",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/feliz-noche",
+      "tipo": "episodio"
+    },
+    "dcc5de2c-77ff-410d-92bf-f752c0a77aae": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 6",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-6",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-6",
+      "tipo": "episodio"
+    },
+    "dda462c4-f4da-47c4-ab7f-c37a4048f867": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 9",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-9",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-9",
+      "tipo": "episodio"
+    },
+    "dfecb902-d455-4cb1-af53-9c9ded6b997c": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 6: El Dilema de Juan Diego",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-6-el-dilema-de-juan-diego",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-6-el-dilema-de-juan-diego",
+      "tipo": "episodio"
+    },
+    "e232199c-a212-49ad-92c4-04524caee45e": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 1",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-1",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-1",
+      "tipo": "episodio"
+    },
+    "e2fabc74-7145-4040-81c5-a77384acf3a6": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 1",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-1",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-1",
+      "tipo": "episodio"
+    },
+    "e38849b8-bb1b-457b-86dd-83347ee71ad4": {
+      "podcastId": "las-posadas",
+      "titulo": "Día 5: La familia siempre en marcha",
+      "candidata": "https://posadas.captivate.fm/episode/dia-5-la-familia-siempre-en-marcha",
+      "estado": 200,
+      "enlace": "https://posadas.captivate.fm/episode/dia-5-la-familia-siempre-en-marcha",
+      "tipo": "episodio"
+    },
+    "e3cef87b-4171-4356-9c4d-fc43ad8e6f9c": {
+      "podcastId": "advent-english",
+      "titulo": "Day 15: Love that transforms our hearts",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-15-love-that-transforms-our-hearts",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "e80a0da6-f09c-4408-a276-b30a29b33288": {
+      "podcastId": "rosario-del-dia",
+      "titulo": "Misterios Gloriosos (miércoles y domingos)",
+      "candidata": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+      "tipo": "episodio"
+    },
+    "e967b2df-04d8-4670-b19c-427564fc7b4e": {
+      "podcastId": "salmozzzz",
+      "titulo": "Salmos 14 al 16",
+      "candidata": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-14-al-16",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/salmozzzz/episode/salmos-14-al-16",
+      "tipo": "episodio"
+    },
+    "ea6ad270-d72b-4995-bccf-535fc58433a3": {
+      "podcastId": "advent-english",
+      "titulo": "Day 19: The call to climb",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/day-19-the-call-to-climb",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "ed46338f-3f4d-43e4-a991-3ca20ca4d2c3": {
+      "podcastId": "aventuras-juan-diego",
+      "titulo": "Episodio 8: El Grito De Guerra",
+      "candidata": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-8-el-grito-de-guerra",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/aventurasjd/episode/episodio-8-el-grito-de-guerra",
+      "tipo": "episodio"
+    },
+    "ed881697-764d-40a6-a42c-1e2268f952d5": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Una peregrinación espiritual en Adviento con el Nican Mopohua en esta Cuaresma",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/una-peregrinacion-espiritual-en-adviento-con-el-nican-mopohua-en-esta-cuaresma",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/una-peregrinacion-espiritual-en-adviento-con-el-nican-mopohua-en-esta-cuaresma",
+      "tipo": "episodio"
+    },
+    "f0886d78-9ad5-494f-8566-b6c38e96e760": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 4",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-4",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-4",
+      "tipo": "episodio"
+    },
+    "f14fbc10-d71e-45b6-9c4b-c22ad45a1e21": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 5",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-5",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-5",
+      "tipo": "episodio"
+    },
+    "f4260043-3847-4c5a-8159-3da0cdfa1bcd": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 5: Obediencia recetada, la clave de la conversión",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-5-obediencia-recetada-la-clave-de-la-conversion",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-5-obediencia-recetada-la-clave-de-la-conversion",
+      "tipo": "episodio"
+    },
+    "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0": {
+      "podcastId": "rosario-del-dia",
+      "titulo": "Misterios Gozosos (lunes y sábados)",
+      "candidata": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+      "tipo": "episodio"
+    },
+    "f8787d59-5bab-4d31-ae9c-9d9594dc2625": {
+      "podcastId": "novena-navidad",
+      "titulo": "Novena de Navidad - Día 7",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-7",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidad/episode/novena-de-navidad-dia-7",
+      "tipo": "episodio"
+    },
+    "f9975a3e-2af8-4428-8099-e385d0e31bd8": {
+      "podcastId": "adviento-guadalupano",
+      "titulo": "Día 1: ¿Cuál es el Tepeyac de tu vida?",
+      "candidata": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-1-cual-es-el-tepeyac-de-tu-vida",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/advientoguadalupano/episode/dia-1-cual-es-el-tepeyac-de-tu-vida",
+      "tipo": "episodio"
+    },
+    "fab93aee-79e4-466c-b4df-4eb3c1958c23": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "¡Ángel de mi guarda!",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/angel-de-mi-guarda",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/angel-de-mi-guarda",
+      "tipo": "episodio"
+    },
+    "fb1c3909-0bb4-4572-ac38-56303ecd2a46": {
+      "podcastId": "secretos-del-tepeyac",
+      "titulo": "Antes de empezar: ¿Quién es Eduardo Chávez?",
+      "candidata": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/antes-de-empezar-quien-es-eduardo-chavez",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/antes-de-empezar-quien-es-eduardo-chavez",
+      "tipo": "episodio"
+    },
+    "fc90ecfb-3323-4ed9-b33e-7b6492189cb9": {
+      "podcastId": "novena-navidad-ninos",
+      "titulo": "Novena de Navidad para Niños - Día 8",
+      "candidata": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-8",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenanavidadninos/episode/novena-de-navidad-para-ninos-dia-8",
+      "tipo": "episodio"
+    },
+    "fd5f4f6a-3fad-4378-be31-dd088c9a5089": {
+      "podcastId": "advent-english",
+      "titulo": "Preparing the Way with Our Lady of Guadalupe",
+      "candidata": "https://adventguadalupe.captivate.fm/episode/preparing-the-way-with-our-lady-of-guadalupe",
+      "estado": 404,
+      "enlace": "https://adventguadalupe.captivate.fm/listen",
+      "tipo": "programa"
+    },
+    "fdc4df4a-b379-47d0-a190-fa50fc046f5a": {
+      "podcastId": "oraciones-de-la-noche",
+      "titulo": "Salmo 91",
+      "candidata": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/salmo-91",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/oracionesnoche/episode/salmo-91",
+      "tipo": "episodio"
+    },
+    "fe02a385-b95f-4243-8f4e-c1ab40f1904d": {
+      "podcastId": "novena-guadalupe",
+      "titulo": "Novena a la Virgen de Guadalupe - Día 8",
+      "candidata": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-8",
+      "estado": 200,
+      "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-8",
+      "tipo": "episodio"
+    }
+  }
+}

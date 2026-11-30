@@ -1,0 +1,160 @@
+{
+  "fuente": "Brief «LANDING PAGE ADVIENTO» (8 páginas). Textos tal cual; única corrección: la tilde de «acompáñanos», que en el brief venía mal acentuada.",
+  "urlPagina": "https://juandiegonetwork.com/diciembre",
+  "ideaGeneral": "Diciembre llega lleno de prisas, y JDN propone una ruta de escucha para todo el mes, del primer día de Adviento a la Nochebuena, pasando por San Juan Diego y la Virgen de Guadalupe.",
+  "hero": {
+    "titulo": "Prepárate este diciembre con JDN",
+    "tituloResaltado": "diciembre",
+    "subtitulo": "13 podcasts para vivir el Adviento, celebrar a la Virgen de Guadalupe y llegar a Navidad con el corazón listo.",
+    "parrafo": "Diciembre se llena de compras, posadas, tráfico y pendientes. Nos consta. Este año te proponemos algo distinto: una selección de podcasts para rezar, aprender y disfrutar en familia, desde el primer día de Adviento hasta la Nochebuena. Elige uno o acompáñanos con todos. Un podcast a la vez.",
+    "botonPrincipal": "Empezar por hoy",
+    "botonSecundario": "Ver los 13 podcasts"
+  },
+  "bloques": [
+    {
+      "numero": 1,
+      "titulo": "Camina el Adviento",
+      "entrada": "Cuatro semanas para preparar el corazón, de la mano de la Virgen de Guadalupe.",
+      "podcasts": ["adviento-guadalupano", "advent-english"],
+      "rotuloIngles": "Si el inglés es tu primera lengua"
+    },
+    {
+      "numero": 2,
+      "titulo": "Con la Guadalupana y San Juan Diego",
+      "entrada": "Rezar, conocer y entender el acontecimiento que cambió la historia de un continente.",
+      "podcasts": [
+        "novena-san-juan-diego",
+        "novena-guadalupe",
+        "secretos-del-tepeyac",
+        "here-is-told"
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Para los peques",
+      "entrada": "Para que los niños también vivan diciembre con fe (y con aventura).",
+      "podcasts": ["aventuras-juan-diego", "novena-navidad-ninos"]
+    },
+    {
+      "numero": 4,
+      "titulo": "Rumbo a Navidad",
+      "entrada": "Las últimas noches antes de recibir al Niño Dios.",
+      "podcasts": ["las-posadas", "novena-navidad"]
+    },
+    {
+      "numero": 5,
+      "titulo": "Todos los días y todas las noches",
+      "entrada": "Para que el ajetreo de diciembre no te gane la paz.",
+      "podcasts": ["rosario-del-dia", "oraciones-de-la-noche", "salmozzzz"]
+    }
+  ],
+  "ruta": {
+    "titulo": "La ruta del mes",
+    "columnas": ["Fecha", "Qué celebramos", "Qué escuchar"],
+    "hitos": [
+      {
+        "id": "adviento",
+        "fecha": "Domingo 29 de noviembre",
+        "celebracion": "Empieza el Adviento",
+        "escuchar": "Adviento Caminando con la Virgen de Guadalupe y San Juan Diego · Advent: Following the Path",
+        "podcasts": ["adviento-guadalupano", "advent-english"],
+        "desde": "2026-11-29",
+        "hasta": "2026-12-08"
+      },
+      {
+        "id": "san-juan-diego",
+        "fecha": "9 de diciembre",
+        "celebracion": "Fiesta de San Juan Diego",
+        "escuchar": "Novena a San Juan Diego · Las aventuras de Juan Diego",
+        "podcasts": ["novena-san-juan-diego", "aventuras-juan-diego"],
+        "desde": "2026-12-09",
+        "hasta": "2026-12-11"
+      },
+      {
+        "id": "guadalupe",
+        "fecha": "12 de diciembre",
+        "celebracion": "Fiesta de la Virgen de Guadalupe",
+        "escuchar": "Novena a la Virgen de Guadalupe · Secretos del Tepeyac · Las Aventuras de Juan Diego · Here Is Told",
+        "podcasts": [
+          "novena-guadalupe",
+          "secretos-del-tepeyac",
+          "aventuras-juan-diego",
+          "here-is-told"
+        ],
+        "desde": "2026-12-12",
+        "hasta": "2026-12-15"
+      },
+      {
+        "id": "posadas",
+        "fecha": "Del 16 al 24 de diciembre",
+        "celebracion": "Posadas y novena de Navidad",
+        "escuchar": "Las Posadas · Novena de Navidad · Novena de Navidad para Niños",
+        "podcasts": ["las-posadas", "novena-navidad", "novena-navidad-ninos"],
+        "desde": "2026-12-16",
+        "hasta": "2026-12-24"
+      },
+      {
+        "id": "navidad",
+        "fecha": "24 y 25 de diciembre",
+        "celebracion": "Nochebuena y Navidad",
+        "escuchar": "¡Llegó el Niño Dios!",
+        "podcasts": [],
+        "desde": "2026-12-24",
+        "hasta": "2026-12-25"
+      },
+      {
+        "id": "todos-los-dias",
+        "fecha": "Todos los días",
+        "celebracion": "Oración diaria y descanso",
+        "escuchar": "Rosario del Día · Oraciones de la noche · Salmozzzz",
+        "podcasts": ["rosario-del-dia", "oraciones-de-la-noche", "salmozzzz"],
+        "siempre": true
+      }
+    ]
+  },
+  "dondeEmpezar": {
+    "titulo": "¿No sabes por dónde empezar?",
+    "columnas": ["Si…", "Escucha"],
+    "filas": [
+      {
+        "si": "Tienes 10 minutos al día",
+        "escucha": "Adviento Caminando con la Virgen de Guadalupe y San Juan Diego",
+        "podcasts": ["adviento-guadalupano"]
+      },
+      {
+        "si": "Vas en el coche con los niños",
+        "escucha": "Las Aventuras de Juan Diego",
+        "podcasts": ["aventuras-juan-diego"]
+      },
+      {
+        "si": "Te preguntan si lo de Guadalupe es cierto",
+        "escucha": "Secretos del Tepeyac",
+        "podcasts": ["secretos-del-tepeyac"]
+      },
+      {
+        "si": "Organizas la posada de tu familia o parroquia",
+        "escucha": "Las Posadas",
+        "podcasts": ["las-posadas"]
+      },
+      {
+        "si": "No puedes dormir de tanto pendiente y evento navideño",
+        "escucha": "Salmozzzz u Oraciones de la noche",
+        "podcasts": ["salmozzzz", "oraciones-de-la-noche"]
+      },
+      {
+        "si": "Tienes familia que habla inglés",
+        "escucha": "Advent: Following the Path · Here Is Told",
+        "podcasts": ["advent-english", "here-is-told"]
+      }
+    ]
+  },
+  "compartir": {
+    "titulo": "Este diciembre, no camines solo.",
+    "texto": "Comparte esta página con tu familia, tu grupo de la parroquia o ese amigo que siempre llega corriendo a Navidad. Prepárense juntos.",
+    "boton": "Compartir por WhatsApp",
+    "mensajeWhatsApp": "Encontré esta selección de podcasts de Juan Diego Network para vivir el Adviento, la fiesta de la Virgen de Guadalupe y la Navidad. Hay novenas, posadas, historias para niños y hasta Salmos para dormir. ¡Echémosle ganas juntos! {link}",
+    "redes": "Síguenos en Instagram, Facebook y YouTube como @juandiegonetwork y cuéntanos con #DiciembreConJDN qué estás escuchando.",
+    "usuario": "@juandiegonetwork",
+    "hashtag": "#DiciembreConJDN"
+  }
+}

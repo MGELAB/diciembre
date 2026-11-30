@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>{{asunto}}</title>
+<!--
+  Plantilla del correo diario de diciembre (Juan Diego Network).
+  Rellena cada {{hueco}} con la fila del día en docs/correos-diarios.csv.
+  Si un día no tiene «también hoy» 2 o 3 o «In English», borra esa fila de la tabla completa.
+  Enlace de baja: *|UNSUBSCRIBE_URL|* es la etiqueta más común; VERIFICAR EN ACUMBAMAIL cuál usa
+  su editor antes de enviar. La dirección postal es obligatoria en correos masivos.
+-->
+</head>
+<body style="margin:0;padding:0;background-color:#FEFFEC;">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#FEFFEC;">{{preencabezado}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FEFFEC;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#FFFFFF;border-radius:12px;overflow:hidden;">
+        <!-- Encabezado: noche del Tepeyac -->
+        <tr>
+          <td align="center" style="background-color:#0B2A33;padding:28px 24px 20px 24px;">
+            <img src="{{logo_url}}" width="120" alt="Juan Diego Network" style="display:block;border:0;width:120px;height:auto;">
+            <p style="margin:16px 0 0 0;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#F2C43D;">{{fecha_larga}}</p>
+            <p style="margin:6px 0 0 0;font-family:Alegreya,Georgia,serif;font-size:26px;line-height:32px;font-weight:bold;color:#FEFFEC;">{{encabezado}}</p>
+          </td>
+        </tr>
+        <!-- Episodio principal -->
+        <tr>
+          <td style="padding:28px 28px 8px 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;color:#333A43;">
+            <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#989606;font-weight:bold;">Hoy toca</p>
+            <p style="margin:0 0 4px 0;font-family:Alegreya,Georgia,serif;font-size:22px;line-height:28px;font-weight:bold;color:#232322;">{{principal_titulo}}</p>
+            <p style="margin:0 0 16px 0;font-size:14px;line-height:20px;color:#333A43;">{{principal_podcast}} · {{principal_duracion}}</p>
+            <p style="margin:0 0 20px 0;font-size:15px;line-height:23px;color:#333A43;">{{preencabezado}}</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#989606" style="border-radius:50px;">
+                  <a href="{{principal_enlace}}" style="display:inline-block;padding:14px 28px;font-family:Alegreya,Georgia,serif;font-size:17px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:50px;">&#9654; Escuchar ahora</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- También hoy (hasta 3) -->
+        <tr>
+          <td style="padding:20px 28px 0 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;color:#333A43;">
+            <p style="margin:0 0 8px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#989606;font-weight:bold;">También hoy</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding:10px 0;border-top:1px solid #F1F5B3;font-size:15px;line-height:21px;">
+                  <a href="{{tambien_1_enlace}}" style="color:#232322;font-weight:bold;text-decoration:none;">{{tambien_1_titulo}}</a><br>
+                  <span style="font-size:13px;color:#333A43;">{{tambien_1_podcast}} · {{tambien_1_duracion}}</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-top:1px solid #F1F5B3;font-size:15px;line-height:21px;">
+                  <a href="{{tambien_2_enlace}}" style="color:#232322;font-weight:bold;text-decoration:none;">{{tambien_2_titulo}}</a><br>
+                  <span style="font-size:13px;color:#333A43;">{{tambien_2_podcast}} · {{tambien_2_duracion}}</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0;border-top:1px solid #F1F5B3;font-size:15px;line-height:21px;">
+                  <a href="{{tambien_3_enlace}}" style="color:#232322;font-weight:bold;text-decoration:none;">{{tambien_3_titulo}}</a><br>
+                  <span style="font-size:13px;color:#333A43;">{{tambien_3_podcast}} · {{tambien_3_duracion}}</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Para la noche -->
+        <tr>
+          <td style="padding:20px 28px 0 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;color:#333A43;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#101B4A;border-radius:10px;">
+              <tr>
+                <td style="padding:16px 18px;">
+                  <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#F2C43D;font-weight:bold;">Para la noche</p>
+                  <a href="{{noche_enlace}}" style="font-family:Alegreya,Georgia,serif;font-size:18px;line-height:24px;font-weight:bold;color:#FEFFEC;text-decoration:none;">{{noche_titulo}}</a><br>
+                  <span style="font-size:13px;color:#FEFFEC;">{{noche_podcast}} · {{noche_duracion}}</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- In English (no ocupa lugar en el tope) -->
+        <tr>
+          <td style="padding:16px 28px 0 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#333A43;" lang="en">
+            In English: <a href="{{en_ingles_enlace}}" style="color:#989606;font-weight:bold;">{{en_ingles_titulo}}</a>
+          </td>
+        </tr>
+        <!-- Cierre -->
+        <tr>
+          <td style="padding:28px 28px 28px 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#333A43;">
+            <p style="margin:0 0 12px 0;">Toda la ruta de diciembre, en un solo lugar: <a href="{{landing_enlace}}" style="color:#989606;font-weight:bold;">Prepárate este diciembre con JDN</a>.</p>
+            <p style="margin:0;">Un podcast a la vez. Nos escuchamos mañana.</p>
+          </td>
+        </tr>
+        <!-- Pie -->
+        <tr>
+          <td style="background-color:#F1F5B3;padding:20px 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#333A43;">
+            <p style="margin:0 0 8px 0;">Recibes este correo porque te suscribiste al episodio diario de diciembre de Juan Diego Network.</p>
+            <p style="margin:0 0 8px 0;">{{direccion_postal}}</p>
+            <p style="margin:0;"><a href="*|UNSUBSCRIBE_URL|*" style="color:#333A43;text-decoration:underline;">Darme de baja</a> · Síguenos como @juandiegonetwork · #DiciembreConJDN</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
