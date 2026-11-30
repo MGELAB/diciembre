@@ -259,17 +259,34 @@ export function mandorla() {
 }
 
 // Rayos del sol del CTA final.
+// Rayos del sol del cierre: 26 en círculo alrededor del centro de la base; el CSS recorta la mitad
+// de abajo y los hace girar despacio, así siempre se ven 13.
 export function rayosSol() {
   const d = [];
-  for (let i = 0; i <= 12; i++) {
-    const a = Math.PI + (i / 12) * Math.PI;
-    const r0 = 196;
-    const r = i % 2 ? 232 : 262;
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * 2 * Math.PI - Math.PI / 2;
+    const r = i % 2 ? 122 : 138;
     d.push(
-      `M${r1(270 + r0 * Math.cos(a))} ${r1(270 + r0 * Math.sin(a))}L${r1(270 + r * Math.cos(a))} ${r1(270 + r * Math.sin(a))}`,
+      `M${r1(180 + 96 * Math.cos(a))} ${r1(140 + 96 * Math.sin(a))}L${r1(180 + r * Math.cos(a))} ${r1(140 + r * Math.sin(a))}`,
     );
   }
-  return svg("0 0 540 280", "jd-sol-rayos", `<path d="${d.join("")}"/>`);
+  return svg("0 0 360 280", "jd-sol-rayos", `<path d="${d.join("")}"/>`);
+}
+
+// Estrella de Belén: ocho puntas, la de abajo más larga, apuntando al sol.
+export function belen() {
+  const largos = [27, 9, 20, 9, 40, 9, 20, 9];
+  const p = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8 - Math.PI / 2;
+    const r = i % 2 ? 3 : largos[i / 2];
+    p.push(`${r1(31 + r * Math.cos(a))} ${r1(30 + r * Math.sin(a))}`);
+  }
+  return svg(
+    "0 0 62 72",
+    "jd-belen",
+    `<path d="M${p.join("L")}Z"/><circle class="jd-belen-c" cx="31" cy="30" r="3.5"/>`,
+  );
 }
 
 // Iconos pequeños de interfaz.
@@ -283,23 +300,4 @@ export const ICONOS = {
   instagram: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.2 8c0-1.6-.5-3.1-1.6-4.1C18.6 2.9 17.1 2.4 15.5 2.4c-1.6-.1-5.4-.1-7 0-1.6 0-3.1.5-4.1 1.5S2.9 6.4 2.8 8c-.1 1.6-.1 6.4 0 8 0 1.6.5 3.1 1.6 4.1 1.1 1 2.5 1.5 4.1 1.6 1.6.1 6.4.1 8 0 1.6 0 3.1-.5 4.1-1.6 1-1 1.5-2.5 1.6-4.1.1-1.6.1-6.4 0-8Zm-2 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.4.4s-4.1.1-5.4-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.4-.4s4.1-.1 5.4.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg>`,
   facebook: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.7 2C12.4 2 10.8 3.4 10.8 6v2.5H8.3v3.4h2.5V22H14V11.9h2.6l.4-3.4Z"/></svg>`,
   youtube: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8ZM9.8 15V9l5.7 3Z"/></svg>`,
-};
-
-// Iconos de los nodos de la ruta.
-export const NODOS = {
-  rosa: svg(
-    "0 0 24 24",
-    "jd-nodo-ico",
-    `<path d="M12 6.5c-2.6 0-4.5 1.9-4.5 4.3 0 2.6 2 4.4 4.5 4.4s4.5-1.8 4.5-4.4C16.5 8.4 14.6 6.5 12 6.5Zm0 0c1.3 1.2 1.3 3.3 0 4.3-1.3-1-1.3-3.1 0-4.3ZM12 15.2v3.6"/>`,
-  ),
-  belen: svg(
-    "0 0 24 24",
-    "jd-nodo-ico jd-nodo-ico-relleno",
-    `<path d="${estrella(12, 12, 8, 2, 4)}"/>`,
-  ),
-  luna: svg(
-    "0 0 24 24",
-    "jd-nodo-ico jd-nodo-ico-relleno",
-    `<path d="M14 5.2a7 7 0 1 0 4.9 11.7A6.2 6.2 0 0 1 14 5.2Z"/>`,
-  ),
 };

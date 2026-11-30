@@ -132,7 +132,7 @@ function datosCliente({ calendario, podcasts }) {
 
 function libHoy() {
   const fuente = leer("src/lib/hoy.mjs").replace(/^export /gm, "");
-  return `(() => {\n${fuente}\nreturn { estadoDelDia, tramoDeRuta, fechaLocalISO };\n})()`;
+  return `(() => {\n${fuente}\nreturn { estadoDelDia, estadoVentana, fiestaDelDia, fechaLocalISO, BANDAS_CAL };\n})()`;
 }
 
 // En el embed el CSS va dentro del script (ver CSS_CRITICO). Se sustituye después de minificar y

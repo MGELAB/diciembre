@@ -1,12 +1,12 @@
 // Plantilla de la página: arma el HTML estático de <div id="jdn-dic"> desde los JSON.
 // Todo el contenido queda en el HTML sin JS; app.js solo mejora (plan D2).
 import {
+  belen,
   corona,
   farolitos,
   ICONOS,
   luna,
   mandorla,
-  NODOS,
   nopales,
   rayosSol,
   rosas,
@@ -191,36 +191,20 @@ ${conCorreo ? ir("cta", "jd-btn jd-btn-linea jd-btn-chico", esc(P.hoyMandar)) : 
 </section>`;
   }
 
-  // «Domingo 29 de noviembre» → «29 nov»; «Del 16 al 24 de diciembre» → «16 al 24 dic».
-  const fechaCorta = (f) =>
-    f
-      .replace(/^\S+ (\d+) de noviembre$/, "$1 nov")
-      .replace(/ de diciembre$/, " dic")
-      .replace(/^Del /, "");
-
+  // Sin JS se ve la tabla de la ruta (fecha, qué celebramos, qué escuchar). Con JS, app.js arma
+  // encima el calendario de Adviento con estos mismos textos y la lista se oculta.
   function ruta() {
-    const icono = { guadalupe: NODOS.rosa, navidad: NODOS.belen, "todos-los-dias": NODOS.luna };
-    const nodos = contenido.ruta.hitos
+    const hitos = contenido.ruta.hitos
       .map(
-        (h) => `<li class="jd-nodo jd-nodo-${h.id}" data-jd-hito="${h.id}">
-<span class="jd-nodo-punto" aria-hidden="true">${icono[h.id] || "<span></span>"}</span>
-<span class="jd-nodo-aqui">${esc(E.estasAqui)}</span>
-<div class="jd-nodo-texto">
-<p class="jd-nodo-fecha">${esc(fechaCorta(h.fecha))}</p>
-<p class="jd-nodo-celebra">${esc(h.celebracion)}</p>
-<p class="jd-nodo-escucha">${esc(h.escuchar)}</p>
-</div>
-</li>`,
+        (h) =>
+          `<li class="jd-nodo" data-jd-hito="${h.id}"><p class="jd-nodo-fecha">${esc(h.fecha)}</p><p class="jd-nodo-celebra">${esc(h.celebracion)}</p><p class="jd-nodo-escucha">${esc(h.escuchar)}</p></li>`,
       )
       .join("");
     return `<section class="jd-ruta" aria-labelledby="jd-ruta-t">
 <div class="jd-int jd-ruta-int">
 <p class="jd-rotulo">${esc(contenido.ruta.titulo)}</p>
 <h2 class="jd-h2" id="jd-ruta-t">${esc(S.rutaTitulo)}</h2>
-<p class="jd-ruta-desliza" aria-hidden="true">${esc(E.deslizaRuta)} ${ICONOS.flecha}</p>
-<div class="jd-ruta-carril" tabindex="0" role="region" aria-label="${esc(contenido.ruta.titulo)}">
-<ol class="jd-ruta-lista">${nodos}</ol>
-</div>
+<ol class="jd-ruta-lista">${hitos}</ol>
 </div>
 </section>`;
   }
@@ -329,7 +313,7 @@ ${puntos}
     const redes = esc(C.redes)
       .replace(esc(C.hashtag), `<strong class="jd-hashtag">${esc(C.hashtag)}</strong>`)
       .replace(esc(C.usuario), `<strong>${esc(C.usuario)}</strong>`);
-    return `<section class="jd-compartir" aria-labelledby="jd-compartir-t">
+    return `<section class="jd-compartir${conCorreo ? "" : " jd-compartir-alba"}" aria-labelledby="jd-compartir-t">
 <div class="jd-int jd-compartir-int">
 <h2 class="jd-h2" id="jd-compartir-t">${esc(C.titulo)}</h2>
 <p class="jd-compartir-p">${esc(C.texto)}</p>
@@ -341,13 +325,30 @@ ${puntos}
   }
 
   function cta() {
-    const wa = (clase) =>
-      `<a class="jd-btn jd-btn-oliva${clase}" href="${esc(whatsapp)}"${NUEVA} data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(contenido.compartir.boton)}</span></a>`;
+    // Sin correo configurado el cierre es un aviso sereno: sin botón y sin campo (la última acción
+    // de la página es compartir). Al configurarlo se convierte en el formulario (plan D6).
+    if (!conCorreo)
+      return `<section class="jd-cta jd-pronto" aria-labelledby="jd-cta-t">
+<div class="jd-int jd-cta-int">
+${belen()}
+<div class="jd-sol" aria-hidden="true">${rayosSol()}<span class="jd-sol-disco"></span><span class="jd-hilo-fin"></span></div>
+<p class="jd-pronto-ante">${esc(E.proximamente)}</p>
+<h2 class="jd-h2 jd-h2-cta" id="jd-cta-t">${esc(E.correoTitulo)}</h2>
+<p class="jd-cta-p">${esc(E.correoTexto)}</p>
+<ul class="jd-minis" aria-hidden="true"></ul>
+<p class="jd-firma-pronto">Juan Diego Network · ${esc(S.firma)}</p>
+</div>
+</section>`;
+    const wa = `<a class="jd-btn jd-btn-oliva" href="${esc(whatsapp)}"${NUEVA} data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(contenido.compartir.boton)}</span></a>`;
     // El formulario nace oculto y app.js lo muestra: sin JS (o si el script no corre) nunca se
     // envía por su cuenta, y quien no tiene JS usa la página alojada de Acumbamail. method="post"
     // y action="about:blank" son solo por si acaso: el correo jamás debe acabar en la URL.
-    const formulario = conCorreo
-      ? `<form class="jd-form" method="post" action="about:blank" novalidate data-jd-form hidden>
+    return `<section class="jd-cta" data-jd-destino="cta" aria-labelledby="jd-cta-t">
+<div class="jd-int jd-cta-int">
+<div class="jd-sol" aria-hidden="true">${rayosSol()}<span class="jd-sol-disco"></span><span class="jd-hilo-fin"></span></div>
+<h2 class="jd-h2 jd-h2-cta" id="jd-cta-t" tabindex="-1">${esc(P.ctaTitulo)}</h2>
+<p class="jd-cta-p">${esc(P.ctaTexto)} ${esc(S.ctaRemate)}</p>
+<form class="jd-form" method="post" action="about:blank" novalidate data-jd-form hidden>
 <div class="jd-form-fila">
 <label class="jd-oculto" for="jd-correo">${esc(E.correoEtiqueta)}</label>
 <input class="jd-campo" id="jd-correo" type="email" name="correo" autocomplete="email" inputmode="email" required placeholder="${esc(E.correoEjemplo)}">
@@ -361,16 +362,8 @@ ${puntos}
 <div class="jd-form-exito" hidden>
 <p class="jd-exito-titulo" role="status"></p>
 <p class="jd-exito-p">${esc(E.despuesExito)}</p>
-${wa("")}
-</div>`
-      : `<div class="jd-cta-alterno">${wa(" jd-btn-grande")}</div>`;
-    const texto = conCorreo ? `${esc(P.ctaTexto)} ${esc(S.ctaRemate)}` : esc(E.ctaSinCorreo);
-    return `<section class="jd-cta" data-jd-destino="cta" aria-labelledby="jd-cta-t">
-<div class="jd-int jd-cta-int">
-<div class="jd-sol" aria-hidden="true">${rayosSol()}<span class="jd-sol-disco"></span><span class="jd-hilo-fin"></span></div>
-<h2 class="jd-h2 jd-h2-cta" id="jd-cta-t" tabindex="-1">${esc(P.ctaTitulo)}</h2>
-<p class="jd-cta-p">${texto}</p>
-${formulario}
+${wa}
+</div>
 <ul class="jd-minis" aria-hidden="true"></ul>
 <p class="jd-firma">Juan Diego <span>Network</span></p>
 <p class="jd-firma-lema">${esc(S.firma)}</p>
