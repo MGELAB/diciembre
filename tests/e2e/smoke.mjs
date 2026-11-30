@@ -60,7 +60,7 @@ li{list-style:square}svg{width:12px;height:12px}
 </head><body>
 <header class="sitio-cabeza">Encabezado del sitio</header>
 <main class="sitio"><p>Texto del sitio antes.</p>
-${embedHtml.replace('<div id="jdn-dic"', `<div id="jdn-dic"${extra}`)}
+${embedHtml.replace(/<div id="[^"]+"(?=[^>]*data-jd-modo)/, (m) => m + extra)}
 <p>Texto del sitio después.</p></main>
 <footer class="sitio-pie">Pie del sitio</footer>
 </body></html>`;
@@ -165,7 +165,7 @@ for (const ancho of [390, 768, 1440]) {
     await pagina.evaluate(() => window.scrollTo(0, 0));
     await pagina.waitForTimeout(300);
     const medidas = await pagina.evaluate(() => {
-      const raiz = document.getElementById("jdn-dic").getBoundingClientRect();
+      const raiz = document.querySelector("[data-jd-modo]").getBoundingClientRect();
       return {
         doc: document.documentElement.scrollWidth,
         vista: document.documentElement.clientWidth,
@@ -179,7 +179,7 @@ for (const ancho of [390, 768, 1440]) {
     );
     const rotas = await pagina.evaluate(
       () =>
-        [...document.querySelectorAll("#jdn-dic img[src]")].filter(
+        [...document.querySelectorAll("[data-jd-modo] img[src]")].filter(
           (i) => i.complete && i.naturalWidth === 0,
         ).length,
     );
@@ -216,7 +216,7 @@ for (const ancho of [390, 768, 1440]) {
       ["el final", 0.97],
     ]) {
       await pagina.evaluate(playCerca, [
-        "#jdn-dic [data-jd-play], #jdn-dic [data-jd-ep]",
+        "[data-jd-modo] [data-jd-play], [data-jd-modo] [data-jd-ep]",
         fraccion,
       ]);
       await pagina.waitForTimeout(500);
@@ -228,7 +228,7 @@ for (const ancho of [390, 768, 1440]) {
     }
     const franja = await pagina.evaluate(
       ([sel]) => {
-        const raiz = document.getElementById("jdn-dic").getBoundingClientRect();
+        const raiz = document.querySelector("[data-jd-modo]").getBoundingClientRect();
         const cta = document.querySelector(sel).getBoundingClientRect();
         return Math.round(raiz.bottom - cta.bottom);
       },
@@ -237,7 +237,7 @@ for (const ancho of [390, 768, 1440]) {
     r.ok(franja <= 1, `${nombre} ${ancho}: sin franja oscura bajo el cierre (${franja}px)`);
     if (embed) {
       const estilos = await pagina.evaluate(() => {
-        const h2 = document.querySelector("#jdn-dic h2");
+        const h2 = document.querySelector("[data-jd-modo] h2");
         const cs = getComputedStyle(h2);
         const cab = document.querySelector(".sitio-cabeza");
         return {
@@ -364,7 +364,7 @@ console.log("\nRobustez en el anfitrión");
     );
   const antes = await contar();
   await pagina.evaluate(() => {
-    const original = [...document.scripts].find((s) => s.textContent.includes("jdn-dic"));
+    const original = [...document.scripts].find((s) => s.textContent.includes("data-jd-init"));
     const otra = document.createElement("script");
     otra.textContent = original.textContent;
     document.body.appendChild(otra);
@@ -398,7 +398,7 @@ console.log("\nRobustez en el anfitrión");
     fuentes === 1,
     `sin las fuentes en el sitio, el embed inyecta un solo <link> de Google Fonts (${fuentes})`,
   );
-  await pagina.evaluate(() => document.getElementById("jdn-dic").remove());
+  await pagina.evaluate(() => document.querySelector("[data-jd-modo]").remove());
   await pagina.waitForTimeout(1500);
   const raf1 = await pagina.evaluate(() => window.__raf);
   await pagina.waitForTimeout(1000);
@@ -625,7 +625,7 @@ for (const [nombre, url, segundo] of [
   await pagina.waitForTimeout(800);
   const rotas = await pagina.evaluate(
     () =>
-      [...document.querySelectorAll("#jdn-dic img[src]")].filter(
+      [...document.querySelectorAll("[data-jd-modo] img[src]")].filter(
         (i) => i.complete && i.naturalWidth === 0,
       ).length,
   );
@@ -677,14 +677,14 @@ console.log("\nFecha que cambia y HTML que llega tarde");
     normal.embedHtml.replace(/<script>[\s\S]*<\/script>/, ""),
   );
   const antes = await pagina.evaluate(() => ({
-    init: document.getElementById("jdn-dic").hasAttribute("data-jd-init"),
+    init: document.querySelector("[data-jd-modo]").hasAttribute("data-jd-init"),
     saltos: [...document.querySelectorAll("[data-jd-ir]")].map(
       (b) => getComputedStyle(b).visibility,
     ),
   }));
   await pagina.clock.fastForward(6000);
   const despues = await pagina.evaluate(() => ({
-    init: document.getElementById("jdn-dic").hasAttribute("data-jd-init"),
+    init: document.querySelector("[data-jd-modo]").hasAttribute("data-jd-init"),
     saltos: [...document.querySelectorAll("[data-jd-ir]")].map(
       (b) => getComputedStyle(b).visibility,
     ),
@@ -716,7 +716,7 @@ for (const ancho of [390, 1440]) {
     ["el final", 0.97],
   ]) {
     await pagina.evaluate(playCerca, [
-      "#jdn-dic [data-jd-play], #jdn-dic [data-jd-ep]",
+      "[data-jd-modo] [data-jd-play], [data-jd-modo] [data-jd-ep]",
       fraccion,
       "#jdn-dic-iframe",
     ]);

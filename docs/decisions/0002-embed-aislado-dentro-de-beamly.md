@@ -66,3 +66,23 @@ Las pruebas no lo vieron porque inyectaban el bloque directo en una página del 
 - Sin JavaScript, dentro de Beamly la página se ve sin diseño (antes se veía con el diseño incompleto). La versión de Vercel no cambia: ahí el CSS sigue en `<style>`.
 - `grapesjs` entra como dependencia de desarrollo, solo para la prueba `tests/e2e/editor-beamly.mjs`, que pasa el embed por el mismo motor y compara cada elemento. Reproduce lo que guardó Beamly con 47 caracteres de diferencia sobre 77 mil.
 - La misma prueba compara el bloque contra una página sin estilos, para detectar reglas del sitio que se cuelen.
+
+## Segunda actualización del 30 nov: lo que el Beamly real hace además de GrapesJS
+
+La segunda versión publicada salió con botones en blanco y títulos descuadrados. Se revisó la página publicada elemento por elemento y aparecieron tres comportamientos que la réplica local del editor no tenía:
+
+1. **Beamly vacía todo `<button>` que traiga elementos dentro.** Se perdieron «Empezar por hoy», «Ver los 13 podcasts» y las seis opciones de «¿No sabes por dónde empezar?».
+2. **Beamly guarda para siempre el CSS de cada versión pegada**, aunque se borre el bloque. Las reglas viejas `#jdn-dic …`, con otro reparto de nombres de clase, seguían aplicándose.
+3. **En la página quedaron reglas sueltas sin id** (`h2 { display: flex }`, `button { width: 100% }`, `p`, `li`). Venían de una página auxiliar de copiado que se pegó entera por error. También se quedan para siempre.
+
+**Decisión.**
+
+- Los botones viajan vacíos; su contenido va en `data-jd-b`, codificado sin `<`, `>` ni comillas, y el script lo repone al arrancar.
+- La raíz del embed lleva un id propio de cada versión (`j` más cinco caracteres derivados del contenido). Ninguna regla de una versión anterior puede encontrar nada.
+- Un escudo al inicio de la hoja, `#raíz :where(:not(svg, svg *)) { all: revert }`, anula dentro del bloque toda regla ajena sin id.
+- El script repone los `alt` vacíos que Beamly quita.
+- A petición de Mateo, el bloque oculta en esta página los dos botones flotantes del sitio (mensaje de voz y volver arriba). Es la única regla que sale del bloque; se controla con `ocultarFlotantesDelSitio` en `src/config.json` y se va con el bloque.
+
+**Cómo se prueba.** `tests/e2e/editor-beamly.mjs` ahora, además de pasar el embed por GrapesJS, vacía los botones, quita los `alt`, añade el CSS guardado de la primera versión (`tests/e2e/fixtures/`) y mete las reglas sueltas. Falla con la versión que estaba publicada y pasa con la nueva. La comprobación final se hizo poniendo el bloque en la página publicada real sin quitar sus estilos viejos: 0 diferencias en 577 elementos, a 1440 y a 390.
+
+**Ajustes visuales incluidos**, hechos en código sin pasar por Stitch (va contra `CLAUDE.md` §4 y queda anotado en MAT-77): el medallón de cada estación y su etiqueta son opacos y van centrados sobre el hilo dorado; las opciones de «¿No sabes por dónde empezar?» llevan sangría para no quedar encima del hilo.

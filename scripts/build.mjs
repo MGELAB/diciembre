@@ -3,6 +3,7 @@
 //   dist/beamly-embed.html   fragmento único para el widget «Embed Code» de Beamly
 //   dist/beamly-iframe.html  plan B: iframe a la versión de Vercel con alto automático
 // Uso: node scripts/build.mjs   (o `npm run build`)
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -166,8 +167,11 @@ function scriptCliente({ datos, config, textos, modo }) {
     acumbamail: config.acumbamail,
     fuentes: embed ? FUENTES : undefined,
     css: embed ? MARCA_CSS : undefined,
+    // Solo en el embed: quitar de esta página los dos botones flotantes del sitio (mensaje de voz
+    // y volver arriba), que tapan las tarjetas. Lo pidió Mateo el 30 nov.
+    sinFlotantes: embed && config.ocultarFlotantesDelSitio ? true : undefined,
     v: embed ? (config.urlVercel || "").replace(/\/+$/, "") || undefined : undefined,
-  })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna })}, hoy: ${libHoy()} }`;
+  })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna, flecha: embed ? ICONOS.flecha : undefined })}, hoy: ${libHoy()} }`;
   const js = minificarJs(app.replace(marca, () => iny));
   new Script(js); // Falla el build si el minificado rompió la sintaxis.
   return js;
@@ -232,10 +236,38 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
       JSON.stringify(corto.aplicar(css)).replace(/<\//g, "<\\/"),
     );
   new Script(jsEmbed);
+  // Dos cosas que hace Beamly con el bloque y que aquí se esquivan (ADR 0002):
+  // 1. Vacía todo <button> que traiga elementos dentro. El contenido viaja en data-jd-b y el script
+  //    lo repone al arrancar.
+  //    Va codificado con %XX para que el atributo no lleve <, > ni comillas (el editor los
+  //    devuelve sin escapar). La flecha de las seis opciones se abrevia como ~f~.
+  const flecha = corto.aplicar(ICONOS.flecha);
+  const codificar = (t) =>
+    t
+      .split(flecha)
+      .join("~f~")
+      .replace(/[%<>"&]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const htmlEmbed = corto
+    .aplicar(embed.html)
+    .replace(/<button([^>]*)>([\s\S]*?)<\/button>/g, (_m, attrs, dentro) =>
+      dentro.trim()
+        ? `<button${attrs} data-jd-b="${codificar(dentro)}"></button>`
+        : `<button${attrs}></button>`,
+    );
+  // 2. Guarda para siempre el CSS de cada versión que se haya pegado en la página, aunque se borre
+  //    el bloque. Con un id de raíz propio de cada versión, las reglas viejas ya no encuentran nada.
+  // Seis caracteres (j + 5 en base 36): un carácter menos que el id fijo, que aparece cientos de veces.
+  const idEmbed = `j${BigInt(
+    `0x${createHash("sha256").update(css).update(htmlEmbed).digest("hex").slice(0, 12)}`,
+  )
+    .toString(36)
+    .padStart(5, "0")
+    .slice(0, 5)}`;
+  const conId = (t) => t.replace(/jdn-dic(?![\w-])/g, idEmbed);
   const embedHtml = `<!-- Landing «Prepárate este diciembre con JDN». Pegar completo en el widget «Embed Code» de Beamly. Generado por scripts/build.mjs: no editar a mano. -->
-<style>${CSS_CRITICO}</style>
-${corto.aplicar(embed.html)}
-<script>${jsEmbed}</script>
+<style>${conId(CSS_CRITICO)}</style>
+${conId(htmlEmbed)}
+<script>${conId(jsEmbed)}</script>
 `;
   writeFileSync(join(salida, "beamly-embed.html"), embedHtml);
 

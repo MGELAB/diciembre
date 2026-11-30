@@ -8,5 +8,6 @@
   },
   "privacyUrl": "",
   "urlPagina": "https://juandiegonetwork.com/diciembre2026",
-  "urlVercel": ""
+  "urlVercel": "",
+  "ocultarFlotantesDelSitio": true
 }

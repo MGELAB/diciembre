@@ -67,6 +67,7 @@ Esto muestra la versión Vercel. Para ver «Hoy toca» de otro día, agrega `?jd
 | `privacyUrl` | Dirección del aviso de privacidad, enlazada junto a la casilla de consentimiento | vacío |
 | `urlPagina` | Dirección pública de la página. Va dentro del mensaje de WhatsApp y en el pie de los correos diarios. Es la única fuente | `https://juandiegonetwork.com/diciembre2026` |
 | `urlVercel` | Dirección de la versión en Vercel, si se publica. Hace absoluta la imagen para redes, activa el plan B iframe y da al embed un segundo respaldo de portadas (las copias locales de `assets/covers/`) | vacío |
+| `ocultarFlotantesDelSitio` | Solo en el bloque de Beamly: oculta en esta página los dos botones flotantes del sitio (mensaje de voz y volver arriba) | `true` |
 
 Mientras `uuid`, `formId` o `privacyUrl` estén vacíos, **la página no promete ningún correo**: no muestra el campo, quita el botón «¿Te lo mandamos cada mañana?» de «Hoy toca» y el cierre dice «Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.», con el botón de WhatsApp.
 

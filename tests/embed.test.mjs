@@ -26,6 +26,8 @@ const esc = (s) =>
 // declaraciones); en <style> solo queda el CSS crítico.
 const cssCritico = embedHtml.match(/<style>([\s\S]*?)<\/style>/)[1];
 const css = JSON.parse(embedHtml.match(/"css":("(?:[^"\\]|\\.)*")/)[1]);
+// La raíz del embed lleva un id propio de cada versión (ver scripts/build.mjs).
+const idEmbed = embedHtml.match(/<div id="(j[0-9a-z]{5})"[^>]*data-jd-modo="embed"/)[1];
 const sinScript = (html) => html.replace(/<script>[\s\S]*?<\/script>/g, "");
 
 // Recorre el CSS y devuelve cada selector de regla normal con la @-regla que lo contiene.
@@ -91,10 +93,10 @@ test('sin href="#…", sin url(#…) y sin raya larga', () => {
   }
 });
 
-test("todo selector CSS del embed empieza por #jdn-dic", () => {
+test("todo selector CSS del embed empieza por el id de su raíz", () => {
   const lista = selectores(css);
   assert.ok(lista.length > 200);
-  const malos = lista.filter(({ sel }) => !sel.startsWith("#jdn-dic"));
+  const malos = lista.filter(({ sel }) => !sel.startsWith(`#${idEmbed}`));
   assert.deepEqual(malos, []);
   // Sin @import: bloquearía el render y el sitio ya carga las fuentes (app.js las pide si faltan).
   assert.ok(!css.includes("@import"));
@@ -233,14 +235,21 @@ const conCorreo = construir({
   silencioso: true,
 });
 const T = contenido.textosNuevos;
+// En el embed el contenido de cada botón viaja en data-jd-b; aquí se devuelve a su sitio.
+const conBotones = (html) =>
+  html.replace(
+    /<button([^>]*) data-jd-b="([^"]*)"><\/button>/g,
+    (_m, attrs, dentro) => `<button${attrs}>${decodeURIComponent(dentro)}</button>`,
+  );
 const textoPlano = (html) =>
-  sinScript(html)
+  conBotones(sinScript(html))
     .replace(/<[^>]+>/g, "")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&");
 
 test('la raíz declara lang="es" (el sitio anfitrión sirve <html lang="en">)', () => {
-  for (const html of [embedHtml, indexHtml]) assert.match(html, /<div id="jdn-dic" [^>]*lang="es"/);
+  assert.match(indexHtml, /<div id="jdn-dic" [^>]*lang="es"/);
+  assert.match(embedHtml, /<div id="j[0-9a-z]{5}" [^>]*lang="es"/);
 });
 
 test('todo target="_blank" lleva rel="noopener"', () => {
@@ -406,8 +415,25 @@ test("en <style> del embed solo va el CSS crítico, a salvo del constructor de B
   // GrapesJS convierte los estilos en línea en reglas con id y pierde los que usan var().
   assert.ok(!/\sstyle="/.test(sinScript(embedHtml)), "el HTML del embed no lleva style en línea");
   assert.ok(
-    css.includes("#jdn-dic") && css.length > 30000,
+    css.includes(`#${idEmbed}`) && css.length > 30000,
     "la hoja completa va dentro del script",
   );
   assert.equal((embedHtml.match(/<style>/g) || []).length, 1);
+});
+
+test("el embed no usa el id fijo: Beamly conserva el CSS de versiones anteriores", () => {
+  // Cualquier regla vieja `#jdn-dic …` que Beamly siga guardando no debe encontrar nada.
+  assert.ok(!/jdn-dic(?![\w-])/.test(embedHtml), "queda algún jdn-dic en el embed");
+  assert.ok(cssCritico.includes(`#${idEmbed}`));
+});
+
+test("los botones del embed viajan vacíos, con su contenido en data-jd-b", () => {
+  // Beamly vacía todo <button> que traiga elementos dentro.
+  const botones = sinScript(embedHtml).match(/<button[^>]*>[\s\S]*?<\/button>/g) || [];
+  assert.ok(botones.length >= 10, `${botones.length} botones`);
+  for (const b of botones) assert.match(b, /^<button[^>]*><\/button>$/, b.slice(0, 80));
+  assert.ok(sinScript(embedHtml).includes('data-jd-b="%3Cspan%3EEmpezar por hoy%3C/span%3E"'));
+  // El editor devuelve los atributos sin escapar: no pueden llevar <, > ni comillas.
+  for (const b of botones)
+    assert.doesNotMatch(b.replace(/^<button|><\/button>$/g, ""), /[<>]|&quot;|&lt;/);
 });

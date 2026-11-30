@@ -110,7 +110,7 @@ for (const ancho of [1440, 390]) {
   );
 
   const nuestro = await pagina.evaluate(() => {
-    const raiz = document.getElementById("jdn-dic");
+    const raiz = document.querySelector("[data-jd-modo]");
     const rect = raiz.getBoundingClientRect();
     const h1 = raiz.querySelector("h1");
     const h2 = raiz.querySelector("h2");
@@ -142,17 +142,20 @@ for (const ancho of [1440, 390]) {
     nuestro.h1.includes("Alegreya") && nuestro.h1Tam >= 46 && nuestro.h2Tam >= 30,
     `${ancho}: tipografía propia intacta (h1 ${nuestro.h1Tam}px, h2 ${nuestro.h2Tam}px)`,
   );
-  r.ok(nuestro.cajaTarjeta === "border-box", `${ancho}: el reset local manda dentro de #jdn-dic`);
+  r.ok(
+    nuestro.cajaTarjeta === "border-box",
+    `${ancho}: el reset local manda dentro de [data-jd-modo]`,
+  );
   r.ok(nuestro.imgs === 0, `${ancho}: todas las portadas cargaron (${nuestro.imgs} rotas)`);
 
   // Salto interno con el encabezado sticky de Beamly encima.
   const urlAntes = pagina.url();
-  await pagina.click("#jdn-dic [data-jd-ir='hoy']");
+  await pagina.click("[data-jd-modo] [data-jd-ir='hoy']");
   await pagina.waitForTimeout(1500);
   const salto = await pagina.evaluate(() => {
     const cab = document.querySelector("app-header header").getBoundingClientRect();
     const h2 = document
-      .querySelector("#jdn-dic [data-jd-destino='hoy'] h2")
+      .querySelector("[data-jd-modo] [data-jd-destino='hoy'] h2")
       .getBoundingClientRect();
     return { cab: Math.round(cab.bottom), h2: Math.round(h2.top), y: Math.round(window.scrollY) };
   });
@@ -174,13 +177,16 @@ for (const ancho of [1440, 390]) {
       return Promise.resolve();
     };
   });
-  const selRep = "#jdn-dic > [role='region']";
+  const selRep = "[data-jd-modo] > [role='region']";
   for (const [donde, fraccion] of [
     ["el inicio", 0.12],
     ["media página", 0.5],
     ["el final", 0.97],
   ]) {
-    await pagina.evaluate(playCerca, ["#jdn-dic [data-jd-play], #jdn-dic [data-jd-ep]", fraccion]);
+    await pagina.evaluate(playCerca, [
+      "[data-jd-modo] [data-jd-play], [data-jd-modo] [data-jd-ep]",
+      fraccion,
+    ]);
     await pagina.waitForTimeout(600);
     const m = await pagina.evaluate(medirReproductor, [selRep, ".voice-btn, .scroll-to-top"]);
     r.ok(
@@ -188,8 +194,10 @@ for (const ancho of [1440, 390]) {
       `${ancho}: play desde ${donde}, reproductor completo y visible (${m.caja} en ${m.vista})`,
     );
     r.ok(
-      m.flotantes > 0 && !m.choca,
-      `${ancho}: el reproductor no toca los ${m.flotantes} botones flotantes del sitio`,
+      // Con ocultarFlotantesDelSitio activo no queda ninguno a la vista; si se desactiva, el
+      // reproductor sigue sin poder tocarlos.
+      !m.choca,
+      `${ancho}: el reproductor no toca los botones flotantes del sitio (${m.flotantes} a la vista)`,
     );
     if (CAPTURAS_EXTRA && fraccion === 0.5)
       await pagina.screenshot({ path: join(CAPTURAS_EXTRA, `beamly-reproductor-${ancho}.png`) });
@@ -216,7 +224,7 @@ for (const ancho of [1440, 390]) {
 
   // Captura: encabezado + inicio, mitad y cierre + pie, apilados.
   await pagina.evaluate(() =>
-    document.querySelector("#jdn-dic [aria-label] button:last-of-type")?.click(),
+    document.querySelector("[data-jd-modo] [aria-label] button:last-of-type")?.click(),
   );
   const vistas = [];
   const total = await pagina.evaluate(() => document.documentElement.scrollHeight);

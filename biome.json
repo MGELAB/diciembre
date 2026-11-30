@@ -12,6 +12,7 @@
       "!dist",
       "!docs/design",
       "!docs/research",
+      "!tests/e2e/fixtures",
       "!**/*.md",
       "!email",
       "!src/data/calendario.json",

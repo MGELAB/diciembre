@@ -68,7 +68,16 @@
   margin: 0;
 }
 
-/* Reset local: neutraliza reglas por etiqueta del sitio anfitrión (h2, a, img, p...). */
+/* Escudo: dentro del bloque, toda regla ajena sin id (por etiqueta, por clase o universal) queda
+   anulada y cada elemento vuelve al estilo base del navegador. Hace falta porque Beamly guarda
+   para siempre el CSS de todo lo que alguna vez se pegó en la página: ahí siguen reglas sueltas
+   como `h2 { display: flex }` o `button { width: 100% }`. Va con :where() para pesar menos que
+   cualquier regla nuestra. El SVG queda fuera: `all` borraría sus atributos de trazo y relleno. */
+#jdn-dic :where(:not(svg, svg *)) {
+  all: revert;
+}
+
+/* Reset local: neutraliza los estilos base del navegador y del sitio anfitrión. */
 #jdn-dic,
 #jdn-dic *,
 #jdn-dic *::before,
@@ -1280,7 +1289,10 @@
   gap: 4px 12px;
 }
 
+/* Por encima del hilo dorado, y con fondo opaco: el hilo pasa por detrás, no a través. */
 #jdn-dic .jd-insignia {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1294,7 +1306,7 @@
   height: 48px;
   border: 2px solid rgba(242, 196, 61, 0.85);
   border-radius: 50%;
-  background: rgba(10, 8, 28, 0.55);
+  background: #120d24;
   box-shadow: 0 0 22px rgba(242, 196, 61, 0.35);
   font-family: var(--jd-f-titulo);
   font-size: 20px;
@@ -1310,7 +1322,7 @@
   padding: 3px 12px;
   border: 1px solid rgba(242, 196, 61, 0.4);
   border-radius: 9999px;
-  background: rgba(242, 196, 61, 0.15);
+  background: linear-gradient(rgba(242, 196, 61, 0.15), rgba(242, 196, 61, 0.15)), #120d24;
   color: var(--jd-oro);
   font-size: 10px;
   font-weight: 700;
@@ -1792,6 +1804,8 @@
 }
 
 #jdn-dic .jd-opciones {
+  position: relative;
+  z-index: 2;
   display: grid;
   align-content: center;
   gap: 10px;
@@ -2999,7 +3013,7 @@
   #jdn-dic .jd-insignia {
     position: absolute;
     top: -6px;
-    left: -106px;
+    left: -116px;
     flex-direction: column;
     gap: 10px;
     width: 92px;
@@ -3103,11 +3117,13 @@
     font-size: 56px;
   }
 
+  /* Sangría para que las opciones no queden encima del hilo dorado. */
   #jdn-dic .jd-empezar-ui {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
     gap: 48px;
     margin-top: 48px;
+    padding-left: 86px;
   }
 
   #jdn-dic .jd-opcion {

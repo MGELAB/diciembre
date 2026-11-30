@@ -113,6 +113,25 @@
       raiz.insertBefore(hoja, raiz.firstChild);
     }
     raiz.setAttribute("data-jd-css", "1");
+    // Única regla que sale del bloque, y solo si la configuración lo pide: oculta los dos botones
+    // flotantes del sitio en esta página. Vive dentro de la raíz, así que se va con ella.
+    if (JD.config.sinFlotantes && !raiz.querySelector("style[data-jd-sitio]")) {
+      const sitio = document.createElement("style");
+      sitio.setAttribute("data-jd-sitio", "");
+      sitio.textContent = "app-voice-message-button,app-scroll-to-top{display:none!important}";
+      raiz.appendChild(sitio);
+    }
+    // Beamly vacía los <button> que traen elementos dentro: el contenido llega en data-jd-b.
+    for (const b of raiz.querySelectorAll("button[data-jd-b]")) {
+      if (!b.firstChild)
+        b.innerHTML = decodeURIComponent(b.getAttribute("data-jd-b")).replace(
+          "~f~",
+          JD.iconos.flecha || "",
+        );
+      b.removeAttribute("data-jd-b");
+    }
+    // Beamly también quita los alt vacíos; sin ellos un lector de pantalla leería la URL.
+    for (const i of raiz.querySelectorAll("img:not([alt])")) i.setAttribute("alt", "");
     // El orden de entrada de cada tarjeta va como dato y no como style="": Beamly convierte los
     // estilos en línea en reglas con id propio.
     for (const el of raiz.querySelectorAll("[data-jd-i]"))

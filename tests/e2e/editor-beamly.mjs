@@ -26,7 +26,12 @@ const ok = (cond, texto, detalle = "") => {
 // Las dos reglas con !important están copiadas de la hoja real de juandiegonetwork.com.
 const HOSTIL =
   "html{font-size:13px}body{margin:0;background:#fff;color:#333a43;font-family:serif}a{color:#989606}h2{font-size:54px}" +
-  "body h1,body h2,body h3,body h4,body h5,body h6{line-height:1.3!important}body img:not([src]){visibility:hidden!important}";
+  "body h1,body h2,body h3,body h4,body h5,body h6{line-height:1.3!important}body img:not([src]){visibility:hidden!important}" +
+  // Reglas sueltas que quedaron guardadas en la página real de Beamly (venían de otra página pegada
+  // por error) y que descuadraban títulos y botones.
+  "*{box-sizing:border-box}h1{font-size:26px;line-height:1.2;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;display:flex;gap:10px;align-items:center}" +
+  "p{margin:0 0 12px}button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 22px;background:#F2C43D;color:#232322;min-height:44px;width:100%;font-size:18px}" +
+  "ol{padding-left:22px;margin:0}li{margin-bottom:8px}div{letter-spacing:1px}a{text-decoration:underline;font-weight:900}span{text-transform:uppercase}img{border:3px solid red}";
 const anfitrion = (
   bloque,
   estilos = HOSTIL,
@@ -52,6 +57,12 @@ const PROPS = [
   "opacity",
   "box-shadow",
   "line-height",
+  "text-align",
+  "width",
+  "justify-content",
+  "align-items",
+  "flex-direction",
+  "z-index",
   "letter-spacing",
   "text-transform",
 ];
@@ -74,7 +85,20 @@ const guardado = await editor.evaluate(async (src) => {
   return { html: ed.getHtml(), css: ed.getCss() };
 }, embed);
 await editor.close();
-const bloqueBeamly = `<style>${guardado.css}</style>${guardado.html}`;
+// Lo que el Beamly real hace además de GrapesJS, visto en la página publicada el 30 nov:
+// vacía los <button>, quita los alt vacíos, y conserva para siempre el CSS de versiones anteriores
+// (aquí, el de la primera versión publicada, con su viejo reparto de nombres de clase).
+const cssViejo = readFileSync(
+  join(RAIZ, "tests", "e2e", "fixtures", "beamly-css-version-1.css"),
+  "utf8",
+);
+const corte = guardado.html.indexOf("<script>");
+const htmlBeamly =
+  guardado.html
+    .slice(0, corte)
+    .replace(/<button([^>]*)>[\s\S]*?<\/button>/g, "<button$1></button>")
+    .replace(/ alt=""/g, "") + guardado.html.slice(corte);
+const bloqueBeamly = `<style>${cssViejo}${guardado.css}</style>${htmlBeamly}`;
 ok(guardado.html.includes("<script>"), "el editor conserva el script");
 ok(
   !/var\(/.test(guardado.css),
@@ -92,18 +116,20 @@ async function medir(bloque, ancho, estilos) {
   p.on("pageerror", (e) => errores.push(e.message));
   await p.route("**/*", (r) => (r.request().url().startsWith("data:") ? r.continue() : r.abort()));
   await p.setContent(
-    anfitrion(bloque.replace('id="jdn-dic"', 'id="jdn-dic" data-jd-hoy="2026-11-30"'), estilos),
+    anfitrion(bloque.replace("data-jd-modo=", 'data-jd-hoy="2026-11-30" data-jd-modo='), estilos),
     { waitUntil: "load" },
   );
   await p.waitForTimeout(1500);
   const datos = await p.evaluate((props) => {
-    const raiz = document.getElementById("jdn-dic");
+    const raiz = document.querySelector("[data-jd-modo]");
     const lista = [];
     for (const el of raiz.querySelectorAll("*")) {
       if (el.tagName === "STYLE" || el.closest("svg")) continue;
       const cs = getComputedStyle(el);
       lista.push({
         quien: `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`,
+        texto: el.tagName === "BUTTON" ? el.textContent.trim() : "",
+        alt: el.tagName === "IMG" ? el.getAttribute("alt") : "",
         v: props.map((n) => cs.getPropertyValue(n)),
       });
     }
@@ -154,6 +180,25 @@ for (const ancho of [390, 1440]) {
     directo.lista.length === beamly.lista.length,
     `${ancho}: mismo número de elementos`,
     `(${directo.lista.length} y ${beamly.lista.length})`,
+  );
+  const botones = directo.lista.filter((e) => e.texto);
+  const sinTexto = [];
+  const sinAlt = [];
+  for (let i = 0; i < Math.min(directo.lista.length, beamly.lista.length); i++) {
+    if (directo.lista[i].texto !== beamly.lista[i].texto) sinTexto.push(directo.lista[i].texto);
+    if (directo.lista[i].alt !== beamly.lista[i].alt) sinAlt.push(directo.lista[i].quien);
+  }
+  ok(
+    botones.length >= 8 && sinTexto.length === 0,
+    `${ancho}: los botones conservan su texto aunque Beamly los vacíe`,
+    sinTexto.length
+      ? `(${sinTexto.length}) ${sinTexto.slice(0, 4).join(" | ")}`
+      : `(${botones.length} con texto)`,
+  );
+  ok(
+    sinAlt.length === 0,
+    `${ancho}: las imágenes conservan su alt`,
+    sinAlt.slice(0, 4).join(" | "),
   );
   const difs = [];
   for (let i = 0; i < Math.min(directo.lista.length, beamly.lista.length); i++) {
