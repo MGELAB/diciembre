@@ -1,0 +1,1199 @@
+// Comportamiento de la landing de diciembre. Una sola IIFE, sin variables globales y sin tocar
+// nada fuera de #jdn-dic (plan D2). El build sustituye el objeto JD por los datos reales y la
+// lógica de src/lib/hoy.mjs. Todo el contenido ya está en el HTML: esto solo lo mejora.
+(() => {
+  const JD = /* @jd:inyectar */ {
+    datos: null,
+    config: null,
+    textos: null,
+    iconos: null,
+    hoy: null,
+  };
+  if (!JD.datos) return;
+
+  const { datos: DATOS, config: CONFIG, textos: T, iconos: ICONOS, hoy: HOY } = JD;
+  const DIAS_SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const MESES = [
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
+  ];
+  const UTM = "utm_source=diciembre&utm_medium=landing&utm_campaign=diciembre2026";
+
+  const esc = (s) =>
+    String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  // Los prefijos largos de las URL se comprimen en el build (~1 … ~4) para que el embed pese menos.
+  const expandir = (s) => {
+    let r = s;
+    for (let i = 0; i < DATOS.x.length; i++) r = r.split(`~${i + 1}`).join(DATOS.x[i]);
+    return r;
+  };
+
+  // Misma regla que scripts/build.mjs para deducir el enlace del episodio desde su título.
+  const slug = (t) =>
+    t
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const episodio = (i) => {
+    if (i == null || i < 0) return null;
+    const e = DATOS.e[i];
+    const enlace = e[4] === 0 ? `${expandir(DATOS.b[e[0]])}/episode/${slug(e[1])}` : expandir(e[4]);
+    return { i, pid: e[0], titulo: e[1], duracion: e[2], mp3: expandir(e[3]), enlace };
+  };
+
+  const DIAS = DATOS.d.map((d) => ({
+    fecha: d[0],
+    celebracion: d[1],
+    titular: d[2],
+    principal: episodio(d[3]),
+    enIngles: episodio(d[4]),
+    masEnIngles: d[5].map(episodio),
+    tambienHoy: d[6].map(episodio),
+    noche: episodio(d[7]),
+  }));
+
+  const url = (u) => {
+    if (CONFIG.modo !== "pagina" || !/^https:\/\/juandiegonetwork\.com\//.test(u)) return u;
+    if (u.indexOf("utm_") >= 0) return u;
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + UTM;
+  };
+
+  const minutos = (dur) => {
+    const partes = String(dur || "").split(":");
+    if (partes.length < 2) return "";
+    const total = partes.length === 3 ? +partes[0] * 60 + +partes[1] : +partes[0];
+    return `${Math.max(1, total)} min`;
+  };
+
+  const reloj = (seg) => {
+    if (!Number.isFinite(seg) || seg < 0) return "0:00";
+    const m = Math.floor(seg / 60);
+    const s = Math.floor(seg % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
+
+  const medir = (evento, params) => {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", evento, params);
+    } catch (_e) {
+      // La medición nunca debe romper la página.
+    }
+  };
+
+  const movimientoReducido = () =>
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  function iniciar(raiz) {
+    raiz.setAttribute("data-jd-init", "1");
+    const limpiezas = [];
+    const escuchar = (el, tipo, fn, opciones) => {
+      el.addEventListener(tipo, fn, opciones);
+      limpiezas.push(() => el.removeEventListener(tipo, fn, opciones));
+    };
+    const $ = (sel, base) => (base || raiz).querySelector(sel);
+    const $$ = (sel, base) => Array.prototype.slice.call((base || raiz).querySelectorAll(sel));
+
+    // Datos de cada podcast: se leen de su tarjeta (ya está en el HTML) para no repetirlos.
+    const fichas = {};
+    const podcast = (id) => {
+      if (fichas[id]) return fichas[id];
+      const t = $(`.jd-tarjeta[data-jd-id="${id}"]`);
+      const texto = (sel) => (t && $(sel, t) ? $(sel, t).textContent : "");
+      const attr = (sel, a) => (t && $(sel, t) ? $(sel, t).getAttribute(a) || "" : "");
+      const img = $(`.jd-cinta-1 [data-jd-id="${id}"] img`);
+      const extra = DATOS.p[id] || [];
+      const titulo = texto(".jd-tarjeta-titulo");
+      fichas[id] = {
+        id,
+        corto: extra[0] || titulo,
+        adelantoTitulo: extra[1] || "",
+        titulo,
+        enlace: attr(".jd-btn-oro", "href"),
+        adelantoMp3: attr("[data-jd-play]", "href"),
+        portada: img ? img.getAttribute("src") : attr("img", "src"),
+        idioma: t && t.getAttribute("lang") === "en" ? "en" : "es",
+      };
+      return fichas[id];
+    };
+    const quieto = movimientoReducido();
+    let enIframe = false;
+    try {
+      enIframe = window.self !== window.top;
+    } catch (_e) {
+      enIframe = true;
+    }
+
+    raiz.classList.add("jd-js");
+    if (enIframe) raiz.setAttribute("data-jd-iframe", "");
+
+    const fecha = (() => {
+      let f = raiz.getAttribute("data-jd-hoy");
+      try {
+        const q = new URLSearchParams(window.location.search).get("jd_hoy");
+        if (q) f = q;
+      } catch (_e) {
+        // Sin URLSearchParams se usa la fecha real.
+      }
+      return f && /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : HOY.fechaLocalISO(new Date());
+    })();
+
+    // Ancho completo aunque el contenedor de Beamly sea angosto, sin scroll horizontal.
+    function ajustarAncho() {
+      if (raiz.getAttribute("data-jd-modo") !== "embed" || enIframe) return;
+      const ancho = document.documentElement.clientWidth;
+      raiz.style.width = `${ancho}px`;
+      raiz.style.maxWidth = `${ancho}px`;
+      raiz.style.marginLeft = "0px";
+      raiz.style.marginRight = "0px";
+      const izquierda = raiz.getBoundingClientRect().left;
+      raiz.style.marginLeft = `${-izquierda}px`;
+    }
+    ajustarAncho();
+
+    // Portadas: si el proxy de Beamly falla, se usa la URL directa que va dentro de la del proxy.
+    const respaldo = (img) => {
+      const src = img.getAttribute("src") || "";
+      const i = src.indexOf("/fetch/");
+      if (i < 0 || img.getAttribute("data-jd-respaldo")) return;
+      img.setAttribute("data-jd-respaldo", "1");
+      img.removeAttribute("srcset");
+      img.src = decodeURIComponent(src.slice(i + 7).split("?")[0]);
+    };
+    escuchar(
+      raiz,
+      "error",
+      (ev) => {
+        if (ev.target && ev.target.tagName === "IMG") respaldo(ev.target);
+      },
+      true,
+    );
+    $$("img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) respaldo(img);
+    });
+
+    // HOY TOCA
+    const portadaImg = (p, clase, lado) =>
+      `<img class="${clase}" src="${esc(p.portada)}" alt="" width="${lado}" height="${lado}" loading="lazy" decoding="async">`;
+    const lang = (p) => (p.idioma === "en" ? ' lang="en"' : "");
+
+    function fila(ep) {
+      const p = podcast(ep.pid);
+      return `<li class="jd-fila"${lang(p)}>${portadaImg(p, "jd-fila-portada", 56)}<div><p class="jd-fila-t"><a href="${esc(url(ep.enlace))}">${esc(p.corto)}</a><span class="jd-fila-ep"> · ${esc(ep.titulo)}</span></p><p class="jd-fila-meta">${minutos(ep.duracion)}</p></div><button type="button" class="jd-play" data-jd-ep="${ep.i}" aria-label="${esc(T.reproducir)}: ${esc(ep.titulo)}"></button></li>`;
+    }
+
+    function filaPodcast(p) {
+      return `<li class="jd-fila">${portadaImg(p, "jd-fila-portada", 56)}<div><p class="jd-fila-t"><a href="${esc(url(p.enlace))}">${esc(p.corto)}</a></p><p class="jd-fila-meta">${esc(p.adelantoTitulo)}</p></div><button type="button" class="jd-play" data-jd-play="${p.id}" data-jd-mp3="${esc(p.adelantoMp3)}" data-jd-titulo="${esc(p.adelantoTitulo)}" aria-label="${esc(T.reproducir)}: ${esc(p.adelantoTitulo)}"></button></li>`;
+    }
+
+    function semanaAdviento(f) {
+      if (f < "2026-11-29") return 0;
+      if (f <= "2026-12-05") return 1;
+      if (f <= "2026-12-12") return 2;
+      if (f <= "2026-12-19") return 3;
+      if (f <= "2026-12-23") return 4;
+      return 5;
+    }
+
+    function renderHoy() {
+      const cuerpo = $(".jd-hoy-cuerpo");
+      if (!cuerpo) return;
+      const estado = HOY.estadoDelDia(DIAS, fecha);
+      const [a, m, d] = fecha.split("-").map(Number);
+      const diaSemana = DIAS_SEMANA[new Date(a, m - 1, d).getDay()];
+      const hoja = `<div class="jd-hoja" aria-hidden="true"><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-hoja-dia">${esc(diaSemana)}</span><span class="jd-hoja-num">${d}</span><span class="jd-hoja-mes">${esc(MESES[m - 1])}</span></div><p class="jd-oculto">${esc(diaSemana)} ${d} de ${esc(MESES[m - 1])}</p>`;
+      let detalle = "";
+      const tarde = $(".jd-hoy-tarde");
+      const mandar = $('.jd-hoy-pie [data-jd-ir="cta"]');
+
+      if (estado.tipo === "despues") {
+        const diarios = ["rosario-del-dia", "oraciones-de-la-noche", "salmozzzz"].map(podcast);
+        detalle = `<p class="jd-hoy-celebra">${esc(T.feliz)}</p><p class="jd-hoy-nota">${esc(T.felizTexto)}</p><div class="jd-hoy-grupo"><ul class="jd-filas">${diarios.map(filaPodcast).join("")}</ul></div>`;
+        if (tarde) tarde.hidden = true;
+        if (mandar) mandar.hidden = true;
+      } else {
+        const dia = estado.tipo === "dia" ? estado.dia : DIAS[0];
+        let celebra;
+        if (estado.tipo === "antes") {
+          const faltan = Math.round((new Date(2026, 10, 29) - new Date(a, m - 1, d)) / 86400000);
+          celebra = faltan === 1 ? T.hoyAntesUno : T.hoyAntes.replace("{n}", String(faltan));
+        } else if (dia.celebracion) {
+          celebra = dia.titular ? `${dia.celebracion} · ${dia.titular}` : dia.celebracion;
+        } else {
+          celebra = T.semanasAdviento[Math.min(semanaAdviento(fecha), 4) - 1] || "";
+        }
+        const ep = dia.principal;
+        const p = podcast(ep.pid);
+        const ingles = [dia.enIngles].concat(dia.masEnIngles).filter(Boolean);
+        const inglesHtml = ingles.length
+          ? `<p class="jd-ingles" lang="en"><span class="jd-en">EN</span>${ingles
+              .map(
+                (e) =>
+                  `<a href="${esc(url(e.enlace))}">${esc(e.pid === "advent-english" ? T.hoyEnIngles : podcast(e.pid).corto)}: ${esc(e.titulo)}</a>`,
+              )
+              .join('<span aria-hidden="true"> · </span>')}</p>`
+          : "";
+        const grupo = (titulo, lista, icono) =>
+          lista.length
+            ? `<div class="jd-hoy-grupo"><p class="jd-rotulo jd-hoy-grupo-t">${icono || ""}${esc(titulo)}</p><ul class="jd-filas">${lista.map(fila).join("")}</ul></div>`
+            : "";
+        detalle = `<p class="jd-hoy-celebra">${esc(celebra)}</p><div class="jd-hoy-principal">${portadaImg(p, "jd-hoy-portada", 120)}<div class="jd-hoy-textos"><p class="jd-hoy-prog">${esc(p.titulo)}</p><h3 class="jd-hoy-titulo"><a href="${esc(url(ep.enlace))}">${esc(ep.titulo)}</a></h3></div><p class="jd-hoy-meta">${minutos(ep.duracion)}</p><button type="button" class="jd-play jd-play-grande" data-jd-ep="${ep.i}" aria-label="${esc(T.reproducir)}: ${esc(ep.titulo)}"></button></div>${inglesHtml}${grupo(T.tambienHoy, dia.tambienHoy.filter(Boolean))}${grupo(T.paraLaNoche, dia.noche ? [dia.noche] : [], ICONOS.luna)}`;
+        if (tarde) tarde.hidden = !(estado.tipo === "dia" && fecha > "2026-11-30");
+        if (mandar) mandar.hidden = false;
+      }
+      cuerpo.innerHTML = `${hoja}<div class="jd-hoy-detalle">${detalle}</div>`;
+    }
+
+    // Ruta del mes y corona de Adviento según la fecha.
+    function marcarFecha() {
+      const tramo = HOY.tramoDeRuta(fecha);
+      $$(".jd-nodo").forEach((n) => {
+        n.classList.toggle("jd-actual", n.getAttribute("data-jd-hito") === tramo);
+      });
+      const semana = semanaAdviento(fecha);
+      $$("[data-jd-vela]").forEach((v) => {
+        v.classList.toggle("jd-encendida", +v.getAttribute("data-jd-vela") <= semana);
+      });
+      centrarRuta();
+    }
+
+    function centrarRuta() {
+      const carril = $(".jd-ruta-carril");
+      const actual = $(".jd-nodo.jd-actual");
+      if (!carril || !actual || carril.scrollWidth <= carril.clientWidth + 1) return;
+      const rc = carril.getBoundingClientRect();
+      const ra = actual.getBoundingClientRect();
+      carril.scrollLeft += ra.left + ra.width / 2 - (rc.left + rc.width / 2);
+    }
+
+    renderHoy();
+    marcarFecha();
+
+    // Enlaces dentro de un iframe salen a la ventana principal.
+    function enlacesIframe() {
+      if (!enIframe) return;
+      $$("a[href]").forEach((a) => {
+        if (!a.getAttribute("target")) a.setAttribute("target", "_top");
+      });
+    }
+    enlacesIframe();
+
+    // Segunda cinta del hero y miniaturas del cierre: se clonan de la primera cinta.
+    const porId = {};
+    $$(".jd-cinta-1 .jd-cinta-item").forEach((li) => {
+      porId[li.getAttribute("data-jd-id")] = li;
+    });
+    const segunda = $(".jd-cinta-2 .jd-pista");
+    if (segunda && !segunda.children.length) {
+      (segunda.getAttribute("data-jd-orden") || "").split(" ").forEach((id) => {
+        if (porId[id]) segunda.appendChild(porId[id].cloneNode(true));
+      });
+    }
+    const minis = $(".jd-minis");
+    if (minis && !minis.children.length) {
+      Object.keys(porId).forEach((id) => {
+        const img = $("img", porId[id]);
+        if (!img) return;
+        const li = document.createElement("li");
+        const copia = img.cloneNode(true);
+        copia.className = "jd-mini";
+        copia.setAttribute("loading", "lazy");
+        li.appendChild(copia);
+        minis.appendChild(li);
+      });
+    }
+
+    // Cintas del hero: se duplica el contenido para que el bucle no tenga costura.
+    if (!quieto) {
+      $$(".jd-pista").forEach((pista) => {
+        if (pista.classList.contains("jd-duplicada")) return;
+        const copia = document.createDocumentFragment();
+        Array.prototype.forEach.call(pista.children, (li) => {
+          copia.appendChild(li.cloneNode(true));
+        });
+        pista.appendChild(copia);
+        pista.classList.add("jd-duplicada");
+      });
+    }
+
+    // REPRODUCTOR único
+    const rep = $(".jd-reproductor");
+    let audio = null;
+    let sonando = null;
+    let origen = null;
+
+    function estadoRep(pausado) {
+      if (!rep) return;
+      rep.classList.toggle("jd-en-pausa", pausado);
+      const b = $(".jd-rep-play", rep);
+      if (b) b.setAttribute("aria-label", pausado ? T.reproducir : T.pausar);
+    }
+
+    function crearAudio() {
+      audio = new Audio();
+      audio.preload = "none";
+      const barra = $(".jd-rep-barra", rep);
+      const tiempo = $(".jd-rep-tiempo", rep);
+      escuchar(audio, "timeupdate", () => {
+        const dur = audio.duration;
+        const avance = Number.isFinite(dur) && dur > 0 ? audio.currentTime / dur : 0;
+        if (barra) {
+          barra.value = String(Math.round(avance * 1000));
+          barra.style.setProperty("--jd-avance", `${(avance * 100).toFixed(1)}%`);
+        }
+        if (tiempo)
+          tiempo.textContent = `${reloj(audio.currentTime)}${Number.isFinite(dur) ? ` / ${reloj(dur)}` : ""}`;
+      });
+      escuchar(audio, "play", () => estadoRep(false));
+      escuchar(audio, "pause", () => estadoRep(true));
+      escuchar(audio, "ended", () => estadoRep(true));
+      if (barra)
+        escuchar(barra, "input", () => {
+          if (Number.isFinite(audio.duration))
+            audio.currentTime = (+barra.value / 1000) * audio.duration;
+        });
+    }
+
+    function reproducir(info, boton) {
+      if (!rep || !info.mp3) return false;
+      if (!audio) crearAudio();
+      if (sonando === info.mp3) {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+        return true;
+      }
+      sonando = info.mp3;
+      origen = boton || null;
+      const p = podcast(info.pid);
+      const img = $(".jd-rep-portada", rep);
+      if (img && p.portada) img.src = p.portada;
+      $(".jd-rep-prog", rep).textContent = p.corto;
+      $(".jd-rep-titulo", rep).textContent = info.titulo;
+      const barra = $(".jd-rep-barra", rep);
+      if (barra) {
+        barra.value = "0";
+        barra.style.setProperty("--jd-avance", "0%");
+      }
+      $(".jd-rep-tiempo", rep).textContent = "0:00";
+      rep.hidden = false;
+      audio.src = info.mp3;
+      estadoRep(false);
+      const promesa = audio.play();
+      if (promesa?.catch) promesa.catch(() => estadoRep(true));
+      medir("jd_play", { podcast: info.pid, episodio: info.titulo });
+      return true;
+    }
+
+    function cerrarRep() {
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        try {
+          audio.load();
+        } catch (_e) {
+          // Algunos navegadores se quejan al vaciar la fuente; no importa.
+        }
+      }
+      sonando = null;
+      if (rep) rep.hidden = true;
+      if (origen?.isConnected) origen.focus();
+    }
+    limpiezas.push(() => {
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+      }
+    });
+
+    // Saltos internos: botones con scrollIntoView, nunca href="#…" (el sitio usa <base href="/">).
+    function saltar(destino) {
+      const meta = $(`[data-jd-destino="${destino}"]`);
+      if (!meta) return;
+      meta.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+      const titulo = $("h2[tabindex]", meta);
+      if (titulo) {
+        try {
+          titulo.focus({ preventScroll: true });
+        } catch (_e) {
+          // Navegadores sin preventScroll: el foco no es imprescindible.
+        }
+      }
+    }
+
+    // ¿Por dónde empezar? El resultado se arma con piezas clonadas de la tarjeta del podcast.
+    function elegir(boton) {
+      const caja = $(".jd-resultados");
+      if (!caja) return;
+      $$(".jd-opcion").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === boton));
+      });
+      const ids = (boton.getAttribute("data-jd-opcion") || "").split(" ");
+      const tarjeta = $(`.jd-tarjeta[data-jd-id="${ids[0]}"]`);
+      if (!tarjeta) return;
+      const clon = (sel, base) => {
+        const el = $(sel, base || tarjeta);
+        return el ? el.cloneNode(true) : document.createElement("span");
+      };
+      const panel = document.createElement("div");
+      panel.className = "jd-resultado";
+      const rotulo = document.createElement("p");
+      rotulo.className = "jd-rotulo";
+      rotulo.textContent = T.escucha;
+      const cuerpo = document.createElement("div");
+      if (tarjeta.getAttribute("lang")) cuerpo.setAttribute("lang", tarjeta.getAttribute("lang"));
+      const img = clon(".jd-portada-img");
+      img.className = "jd-resultado-img";
+      img.removeAttribute("loading");
+      if (img.hasAttribute("sizes")) img.setAttribute("sizes", "240px");
+      const titulo = clon(".jd-tarjeta-titulo");
+      titulo.className = "jd-resultado-titulo";
+      cuerpo.append(img, titulo, clon(".jd-frase"));
+      panel.append(rotulo, cuerpo, clon(".jd-botones"));
+      const otra = ids[1] && $(`.jd-tarjeta[data-jd-id="${ids[1]}"]`);
+      if (otra) {
+        const fila = document.createElement("p");
+        fila.className = "jd-resultado-otro";
+        if (otra.getAttribute("lang")) fila.setAttribute("lang", otra.getAttribute("lang"));
+        const etiqueta = document.createElement("span");
+        etiqueta.setAttribute("lang", "es");
+        etiqueta.textContent = `${T.tambien}:`;
+        const mini = clon(".jd-portada-img", otra);
+        mini.className = "jd-mini";
+        mini.removeAttribute("srcset");
+        const enlace = clon(".jd-botones .jd-btn-oro", otra);
+        enlace.className = "jd-enlace";
+        enlace.textContent = $(".jd-tarjeta-titulo", otra).textContent;
+        fila.append(etiqueta, mini, enlace);
+        panel.appendChild(fila);
+      }
+      caja.replaceChildren(panel);
+      enlacesIframe();
+    }
+
+    // Un solo listener delegado en la raíz para todos los clics.
+    escuchar(raiz, "click", (ev) => {
+      const t = ev.target instanceof Element ? ev.target : null;
+      if (!t) return;
+      const ir = t.closest("[data-jd-ir]");
+      if (ir) {
+        ev.preventDefault();
+        saltar(ir.getAttribute("data-jd-ir"));
+        return;
+      }
+      const ep = t.closest("[data-jd-ep]");
+      if (ep) {
+        ev.preventDefault();
+        const e = episodio(+ep.getAttribute("data-jd-ep"));
+        if (e) reproducir({ mp3: e.mp3, titulo: e.titulo, pid: e.pid }, ep);
+        return;
+      }
+      const pl = t.closest("[data-jd-play]");
+      if (pl) {
+        const pid = pl.getAttribute("data-jd-play");
+        const ok = reproducir(
+          {
+            mp3: pl.getAttribute("data-jd-mp3") || pl.getAttribute("href"),
+            titulo: pl.getAttribute("data-jd-titulo") || podcast(pid).adelantoTitulo,
+            pid,
+          },
+          pl,
+        );
+        if (ok) ev.preventDefault();
+        return;
+      }
+      if (t.closest(".jd-rep-play")) {
+        if (audio) {
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+        }
+        return;
+      }
+      if (t.closest(".jd-rep-cerrar")) {
+        cerrarRep();
+        return;
+      }
+      const opcion = t.closest(".jd-opcion");
+      if (opcion) {
+        elegir(opcion);
+        return;
+      }
+      const punto = t.closest("[data-jd-punto]");
+      if (punto) {
+        const carrusel = punto.parentElement?.previousElementSibling;
+        const tarjeta = carrusel?.children[+punto.getAttribute("data-jd-punto")];
+        if (tarjeta)
+          carrusel.scrollTo({
+            left: tarjeta.offsetLeft - carrusel.offsetLeft - 32,
+            behavior: quieto ? "auto" : "smooth",
+          });
+        return;
+      }
+      const a = t.closest("a[href]");
+      const tarjeta = a?.closest("[data-jd-id]");
+      if (tarjeta) {
+        medir("jd_click_podcast", {
+          podcast: tarjeta.getAttribute("data-jd-id"),
+          destino: a.classList.contains("jd-acceso") ? a.textContent.toLowerCase() : "principal",
+        });
+        return;
+      }
+      const comp = t.closest("[data-jd-compartir]");
+      if (comp) medir("jd_compartir", { canal: comp.getAttribute("data-jd-compartir") });
+    });
+
+    // Puntos de los carruseles (móvil).
+    $$(".jd-carrusel").forEach((carrusel) => {
+      const puntos = carrusel.nextElementSibling;
+      if (!puntos?.classList.contains("jd-puntos")) return;
+      let pendiente = 0;
+      escuchar(
+        carrusel,
+        "scroll",
+        () => {
+          if (pendiente) return;
+          pendiente = requestAnimationFrame(() => {
+            pendiente = 0;
+            const primera = carrusel.children[0];
+            if (!primera) return;
+            const paso = primera.getBoundingClientRect().width + 16;
+            const maximo = carrusel.scrollWidth - carrusel.clientWidth;
+            let i = Math.round(carrusel.scrollLeft / paso);
+            if (carrusel.scrollLeft >= maximo - 4) i = carrusel.children.length - 1;
+            Array.prototype.forEach.call(puntos.children, (p, k) => {
+              p.classList.toggle("jd-punto-activo", k === i);
+            });
+          });
+        },
+        { passive: true },
+      );
+    });
+
+    // Inclinación 3D de la portada al pasar el cursor, con brillo dorado.
+    if (!quieto) {
+      let tarjetaActiva = null;
+      let cuadro = 0;
+      let ultimoEvento = null;
+      const soltar = () => {
+        if (!tarjetaActiva) return;
+        const p = $(".jd-portada", tarjetaActiva);
+        if (p) {
+          p.classList.remove("jd-inclinada");
+          p.style.removeProperty("--jd-rx");
+          p.style.removeProperty("--jd-ry");
+        }
+        tarjetaActiva = null;
+      };
+      escuchar(raiz, "pointermove", (ev) => {
+        if (ev.pointerType !== "mouse") return;
+        ultimoEvento = ev;
+        if (cuadro) return;
+        cuadro = requestAnimationFrame(() => {
+          cuadro = 0;
+          const e = ultimoEvento;
+          const t = e.target instanceof Element ? e.target.closest(".jd-tarjeta") : null;
+          if (t !== tarjetaActiva) soltar();
+          if (!t) return;
+          const p = $(".jd-portada", t);
+          if (!p) return;
+          tarjetaActiva = t;
+          const r = p.getBoundingClientRect();
+          const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          p.classList.add("jd-inclinada");
+          p.style.setProperty("--jd-rx", `${((0.5 - y) * 10).toFixed(2)}deg`);
+          p.style.setProperty("--jd-ry", `${((x - 0.5) * 12).toFixed(2)}deg`);
+          p.style.setProperty("--jd-bx", `${(x * 100).toFixed(1)}%`);
+          p.style.setProperty("--jd-by", `${(y * 100).toFixed(1)}%`);
+        });
+      });
+      escuchar(raiz, "pointerleave", soltar);
+      limpiezas.push(() => cancelAnimationFrame(cuadro));
+    }
+
+    // Entrada escalonada y sol que sube al entrar en vista.
+    const revelables = $$(".jd-revelar, .jd-cta");
+    if ("IntersectionObserver" in window && !quieto) {
+      const io = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("jd-visto");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      );
+      revelables.forEach((el) => {
+        io.observe(el);
+      });
+      limpiezas.push(() => io.disconnect());
+    } else {
+      revelables.forEach((el) => {
+        el.classList.add("jd-visto");
+      });
+    }
+
+    // CIELO ESTRELLADO del hero (canvas propio).
+    const hero = $(".jd-hero");
+    const cielo = (() => {
+      const canvas = $(".jd-cielo");
+      const ctx = canvas?.getContext ? canvas.getContext("2d") : null;
+      if (!ctx || !hero) return null;
+      let W = 0;
+      let H = 0;
+      let estrellas = [];
+      let fugaz = null;
+      let proximaFugaz = 0;
+      let raf = 0;
+      let ultimo = 0;
+      let mx = 0;
+      let my = 0;
+      let px = 0;
+      let py = 0;
+      let activo = false;
+
+      function dimensionar() {
+        const r = hero.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = r.width;
+        H = r.height;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.min(320, Math.round((W * H) / 4200));
+        estrellas = [];
+        for (let i = 0; i < n; i++) {
+          const azar = Math.random();
+          estrellas.push({
+            x: Math.random() * W,
+            y: Math.random() * H * 0.94,
+            r: 0.35 + azar * azar * 1.45,
+            a: 0.35 + Math.random() * 0.6,
+            v: 0.5 + Math.random() * 1.6,
+            f: Math.random() * 6.283,
+            oro: Math.random() < 0.4,
+            p: 0.25 + Math.random() * 0.75,
+            destello: azar > 0.965,
+          });
+        }
+        dibujar(performance.now());
+      }
+
+      function dibujar(t) {
+        ctx.clearRect(0, 0, W, H);
+        for (let pasada = 0; pasada < 2; pasada++) {
+          ctx.fillStyle = pasada ? "#F2C43D" : "#FEFFEC";
+          ctx.strokeStyle = ctx.fillStyle;
+          for (let i = 0; i < estrellas.length; i++) {
+            const s = estrellas[i];
+            if (s.oro !== !!pasada) continue;
+            const brillo = quieto ? 1 : 0.6 + 0.4 * Math.sin(t * 0.001 * s.v + s.f);
+            const x = s.x + px * s.p;
+            const y = s.y + py * s.p;
+            ctx.globalAlpha = s.a * brillo;
+            ctx.beginPath();
+            ctx.arc(x, y, s.r, 0, 6.283);
+            ctx.fill();
+            if (s.destello) {
+              const l = 5 + s.r * 3 * brillo;
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(x - l, y);
+              ctx.lineTo(x + l, y);
+              ctx.moveTo(x, y - l);
+              ctx.lineTo(x, y + l);
+              ctx.stroke();
+            }
+          }
+        }
+        if (fugaz) {
+          const f = fugaz;
+          const cola = 90;
+          const g = ctx.createLinearGradient(f.x, f.y, f.x - f.vx * cola, f.y - f.vy * cola);
+          g.addColorStop(0, "rgba(255,244,210,0.95)");
+          g.addColorStop(1, "rgba(242,196,61,0)");
+          ctx.globalAlpha = Math.min(1, (1 - f.vida) * 1.6);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(f.x, f.y);
+          ctx.lineTo(f.x - f.vx * cola, f.y - f.vy * cola);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function cuadroCielo(t) {
+        raf = requestAnimationFrame(cuadroCielo);
+        if (t - ultimo < 32) return;
+        const dt = ultimo ? Math.min(64, t - ultimo) : 16;
+        ultimo = t;
+        px += (mx - px) * 0.05;
+        py += (my - py) * 0.05;
+        if (!fugaz && t > proximaFugaz) {
+          const ang = 0.5 + Math.random() * 0.35;
+          fugaz = {
+            x: W * (0.35 + Math.random() * 0.6),
+            y: H * (0.04 + Math.random() * 0.3),
+            vx: -Math.cos(ang),
+            vy: Math.sin(ang),
+            vida: 0,
+          };
+        }
+        if (fugaz) {
+          fugaz.x += fugaz.vx * dt * 0.9;
+          fugaz.y += fugaz.vy * dt * 0.9;
+          fugaz.vida += dt / 1100;
+          if (fugaz.vida >= 1) {
+            fugaz = null;
+            proximaFugaz = t + 5000 + Math.random() * 8000;
+          }
+        }
+        dibujar(t);
+      }
+
+      function encender(si) {
+        if (quieto || si === activo) return;
+        activo = si;
+        if (si) {
+          ultimo = 0;
+          if (!proximaFugaz) proximaFugaz = performance.now() + 2500;
+          raf = requestAnimationFrame(cuadroCielo);
+        } else cancelAnimationFrame(raf);
+      }
+
+      escuchar(hero, "pointermove", (ev) => {
+        if (ev.pointerType !== "mouse" || !W) return;
+        const r = hero.getBoundingClientRect();
+        mx = ((ev.clientX - r.left) / W - 0.5) * -26;
+        my = ((ev.clientY - r.top) / H - 0.5) * -16;
+      });
+      dimensionar();
+      hero.classList.add("jd-cielo-vivo");
+      limpiezas.push(() => cancelAnimationFrame(raf));
+      return { dimensionar, encender };
+    })();
+
+    // Pausa del cielo, las cintas y la mandorla fuera de vista o con la pestaña oculta.
+    let heroVisible = true;
+    const actualizarPausa = () => {
+      const ver = heroVisible && !document.hidden;
+      if (hero) hero.classList.toggle("jd-fuera", !ver);
+      if (cielo) cielo.encender(ver);
+    };
+    if (hero && "IntersectionObserver" in window) {
+      const ioHero = new IntersectionObserver((en) => {
+        heroVisible = en[en.length - 1].isIntersecting;
+        actualizarPausa();
+      });
+      ioHero.observe(hero);
+      limpiezas.push(() => ioHero.disconnect());
+    }
+    escuchar(document, "visibilitychange", actualizarPausa);
+    actualizarPausa();
+
+    // EL HILO DORADO: un trazo continuo del hero al sol que se dibuja con el scroll.
+    const hilo = (() => {
+      const svg = $(".jd-hilo");
+      const trazo = svg && $(".jd-hilo-trazo", svg);
+      if (!trazo || typeof trazo.getTotalLength !== "function") return null;
+      const guia = $(".jd-hilo-guia", svg);
+      const halo = $(".jd-hilo-halo", svg);
+      const punta = $(".jd-hilo-punta", svg);
+      let largo = 0;
+      let muestras = [];
+      let medallones = [];
+      let actual = 0;
+      let objetivo = 0;
+      let raf = 0;
+
+      function medirHilo() {
+        const base = raiz.getBoundingClientRect();
+        const rel = (el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            x: r.left - base.left,
+            y: r.top - base.top,
+            r: r.right - base.left,
+            b: r.bottom - base.top,
+            cx: r.left - base.left + r.width / 2,
+            cy: r.top - base.top + r.height / 2,
+          };
+        };
+        const necesarios = [
+          ".jd-hilo-origen",
+          ".jd-ruta-int",
+          ".jd-e1",
+          ".jd-riel",
+          ".jd-redes",
+          ".jd-sol",
+        ];
+        if (necesarios.some((s) => !$(s))) return false;
+        // El SVG mide lo mismo que la raíz; se encoge antes de medir para no estirar la página.
+        svg.setAttribute("height", "0");
+        const W = raiz.clientWidth;
+        const H = Math.floor(base.height);
+        svg.setAttribute("width", String(W));
+        svg.setAttribute("height", String(H));
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+        const o = rel($(".jd-hilo-origen"));
+        const nodos = $$(".jd-nodo-punto").map(rel);
+        const rutaInt = rel($(".jd-ruta-int"));
+        const ruta = rel($(".jd-ruta"));
+        const e1 = rel($(".jd-e1"));
+        const riel = rel($(".jd-riel"));
+        const xr = riel.x + 1;
+        const redes = rel($(".jd-redes"));
+        const sol = rel($(".jd-sol"));
+        const r2 = (n) => Math.round(n * 10) / 10;
+        let x = r2(o.cx);
+        let y = r2(o.cy);
+        const d = [`M${x} ${y}`];
+        const linea = (nx, ny) => {
+          x = r2(nx);
+          y = r2(ny);
+          d.push(`L${x} ${y}`);
+        };
+        const curva = (nx, ny) => {
+          const k = (ny - y) / 2;
+          d.push(`C${x} ${r2(y + k)} ${r2(nx)} ${r2(ny - k)} ${r2(nx)} ${r2(ny)}`);
+          x = r2(nx);
+          y = r2(ny);
+        };
+        const codo = (nx, ny) => {
+          d.push(`Q${x} ${r2(ny)} ${r2(nx)} ${r2(ny)}`);
+          x = r2(nx);
+          y = r2(ny);
+        };
+        const codoAbajo = (nx, ny) => {
+          d.push(`Q${r2(nx)} ${y} ${r2(nx)} ${r2(ny)}`);
+          x = r2(nx);
+          y = r2(ny);
+        };
+        const ultimoNodo = nodos[nodos.length - 1];
+        const carril = $(".jd-ruta-carril");
+        const enFila =
+          nodos.length > 1 &&
+          carril.scrollWidth <= carril.clientWidth + 1 &&
+          Math.abs(nodos[0].cy - ultimoNodo.cy) < 2 &&
+          ultimoNodo.cx - nodos[0].cx > W * 0.5;
+        if (enFila) {
+          // Escritorio: baja por la izquierda, recorre la línea de la ruta y sale por la derecha.
+          const ly = nodos[0].cy;
+          const rad = 28;
+          const xd = rutaInt.r - 30;
+          linea(x, ly - rad);
+          codo(x + rad, ly);
+          linea(xd - rad, ly);
+          codoAbajo(xd, ly + rad);
+          linea(xd, ruta.b - 40);
+          curva(xr, e1.y + 64);
+        } else if (Math.abs(xr - x) > 1) {
+          curva(xr, e1.y + 40);
+        }
+        linea(xr, redes.b + 12);
+        curva(sol.cx, sol.y - 116);
+        linea(sol.cx, sol.b);
+        const camino = d.join("");
+        trazo.setAttribute("d", camino);
+        if (guia) guia.setAttribute("d", camino);
+        if (halo) halo.setAttribute("d", camino);
+        largo = trazo.getTotalLength();
+        // Muestras (largo → y) para saber cuánto dibujar según el scroll; y nunca retrocede.
+        muestras = [];
+        let maxY = 0;
+        const paso = 16;
+        for (let l = 0; l <= largo; l += paso) {
+          const p = trazo.getPointAtLength(l);
+          maxY = Math.max(maxY, p.y);
+          muestras.push([l, maxY]);
+        }
+        muestras.push([largo, Math.max(maxY, trazo.getPointAtLength(largo).y)]);
+        const dash = `${largo} ${largo}`;
+        trazo.style.strokeDasharray = dash;
+        if (halo) halo.style.strokeDasharray = dash;
+        medallones = $$(".jd-insignia, .jd-nodo").map((el) => ({ el, y: rel(el).cy }));
+        svg.classList.add("jd-listo");
+        return true;
+      }
+
+      function largoPara(yObjetivo) {
+        let lo = 0;
+        let hi = muestras.length - 1;
+        if (!muestras.length) return 0;
+        if (yObjetivo <= muestras[0][1]) return 0;
+        if (yObjetivo >= muestras[hi][1]) return largo;
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (muestras[mid][1] <= yObjetivo) lo = mid;
+          else hi = mid;
+        }
+        return muestras[lo][0];
+      }
+
+      function pintar(l) {
+        const off = String(largo - l);
+        trazo.style.strokeDashoffset = off;
+        if (halo) halo.style.strokeDashoffset = off;
+        const p = trazo.getPointAtLength(Math.max(0, l));
+        if (punta) {
+          punta.setAttribute("cx", String(p.x));
+          punta.setAttribute("cy", String(p.y));
+          punta.style.opacity = l >= largo - 1 || l <= 0 ? "0" : "1";
+        }
+        for (let i = 0; i < medallones.length; i++) {
+          const m = medallones[i];
+          if (m.y <= p.y + 8) m.el.classList.add("jd-encendida");
+        }
+      }
+
+      function paso() {
+        raf = 0;
+        actual += (objetivo - actual) * 0.16;
+        if (Math.abs(objetivo - actual) < 0.6) actual = objetivo;
+        pintar(actual);
+        if (actual !== objetivo) raf = requestAnimationFrame(paso);
+      }
+
+      function alScroll() {
+        if (!largo) return;
+        if (quieto) {
+          pintar(largo);
+          return;
+        }
+        const base = raiz.getBoundingClientRect();
+        objetivo = largoPara(-base.top + window.innerHeight * 0.62);
+        if (!raf) raf = requestAnimationFrame(paso);
+      }
+
+      limpiezas.push(() => cancelAnimationFrame(raf));
+      return {
+        medir: () => {
+          if (medirHilo()) {
+            if (quieto) actual = objetivo = largo;
+            alScroll();
+          }
+        },
+        alScroll,
+      };
+    })();
+
+    // Amanecer: la luz del alba crece al bajar por «¿Por dónde empezar?».
+    const alba = $(".jd-alba-luz");
+    function amanecer() {
+      if (!alba || quieto) return;
+      const r = alba.getBoundingClientRect();
+      const v = window.innerHeight;
+      const avance = Math.min(1, Math.max(0, (v - r.top) / (r.height + v * 0.4)));
+      alba.style.opacity = (0.15 + avance * 0.85).toFixed(3);
+    }
+
+    let pendienteScroll = 0;
+    escuchar(
+      window,
+      "scroll",
+      () => {
+        if (pendienteScroll) return;
+        pendienteScroll = requestAnimationFrame(() => {
+          pendienteScroll = 0;
+          if (hilo) hilo.alScroll();
+          amanecer();
+        });
+      },
+      { passive: true },
+    );
+    limpiezas.push(() => cancelAnimationFrame(pendienteScroll));
+
+    // Medidas que dependen del tamaño: ancho, cielo, hilo y alto para el iframe.
+    let temporizador = 0;
+    const remedir = () => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => {
+        ajustarAncho();
+        if (cielo) cielo.dimensionar();
+        if (hilo) hilo.medir();
+        centrarRuta();
+        amanecer();
+        avisarAlto();
+      }, 120);
+    };
+    limpiezas.push(() => clearTimeout(temporizador));
+    escuchar(window, "resize", remedir);
+    if ("ResizeObserver" in window) {
+      let anterior = 0;
+      const ro = new ResizeObserver(() => {
+        const alto = Math.round(raiz.getBoundingClientRect().height);
+        if (alto !== anterior) {
+          anterior = alto;
+          remedir();
+        }
+      });
+      ro.observe(raiz);
+      limpiezas.push(() => ro.disconnect());
+    }
+
+    // Versión Vercel dentro de un iframe (plan B de Beamly): avisa su alto a la página madre.
+    let altoAvisado = 0;
+    function avisarAlto() {
+      if (!enIframe) return;
+      const alto = Math.ceil(raiz.getBoundingClientRect().height);
+      if (alto === altoAvisado) return;
+      altoAvisado = alto;
+      try {
+        window.parent.postMessage({ tipo: "jdn-dic-alto", alto }, "*");
+      } catch (_e) {
+        // Sin acceso a la página madre no hay nada que hacer.
+      }
+    }
+
+    const primeraOpcion = $(".jd-opcion");
+    if (primeraOpcion) elegir(primeraOpcion);
+
+    if (hilo) hilo.medir();
+    amanecer();
+    avisarAlto();
+    if (document.fonts?.ready) document.fonts.ready.then(remedir, () => {});
+
+    // FORMULARIO (solo existe en el HTML cuando la configuración está completa).
+    const form = $("[data-jd-form]");
+    if (form) {
+      const A = CONFIG.acumbamail;
+      const msg = $(".jd-form-msg", form);
+      const enviar = $(".jd-enviar", form);
+      const exito = $(".jd-form-exito");
+      const respaldo = `https://acumbamail.com/newform/web/${encodeURIComponent(A.uuid)}/${encodeURIComponent(A.formId)}/`;
+      const textoBoton = enviar ? enviar.textContent : "";
+      const aviso = (texto, error, conEnlace) => {
+        msg.classList.toggle("jd-error", !!error);
+        msg.innerHTML =
+          esc(texto) +
+          (conEnlace
+            ? ` <a href="${esc(respaldo)}" target="_blank" rel="noopener">${esc(T.errorEnlace)}</a>`
+            : "");
+      };
+      const terminar = (texto) => {
+        form.hidden = true;
+        if (exito) {
+          exito.hidden = false;
+          const t = $(".jd-exito-titulo", exito);
+          t.textContent = texto;
+          t.setAttribute("tabindex", "-1");
+          t.focus({ preventScroll: true });
+        }
+      };
+      escuchar(form, "submit", (ev) => {
+        ev.preventDefault();
+        const correo = String(form.elements.correo.value || "").trim();
+        if (form.elements.jd_web?.value) {
+          terminar(A.dobleOptIn ? T.exitoDobleOptIn : T.exito);
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+          aviso(T.errorCorreo, true);
+          form.elements.correo.focus();
+          return;
+        }
+        if (!form.elements.consiento.checked) {
+          aviso(T.errorConsentimiento, true);
+          form.elements.consiento.focus();
+          return;
+        }
+        const cuerpo = new URLSearchParams();
+        cuerpo.append(A.emailField || "email_1", correo);
+        cuerpo.append("signup_form_id", A.formId);
+        cuerpo.append("signup_url", window.location.href);
+        const extra = A.extraFields || {};
+        Object.keys(extra).forEach((k) => {
+          cuerpo.append(k, extra[k]);
+        });
+        enviar.disabled = true;
+        enviar.textContent = T.enviando;
+        aviso("", false);
+        fetch(
+          `https://acumbamail.com/newform/js/subscribe/${encodeURIComponent(A.uuid)}/${encodeURIComponent(A.formId)}/`,
+          { method: "POST", body: cuerpo },
+        )
+          .then((r) => r.json())
+          .then((res) => {
+            const estado = res ? Number(res.status) : NaN;
+            if (estado === 0) {
+              medir("jd_suscripcion", { estado: "suscrito" });
+              terminar(A.dobleOptIn ? T.exitoDobleOptIn : T.exito);
+            } else if (estado === -2) {
+              medir("jd_suscripcion", { estado: "ya_suscrito" });
+              terminar(T.yaSuscrito);
+            } else throw new Error(`estado ${estado}`);
+          })
+          .catch(() => {
+            medir("jd_suscripcion", { estado: "error" });
+            aviso(T.error, true, true);
+          })
+          .then(() => {
+            enviar.disabled = false;
+            enviar.textContent = textoBoton;
+          });
+      });
+    }
+
+    // Autodesmontaje: si la raíz sale del documento (router de Beamly), se para todo.
+    const vigia = setInterval(() => {
+      if (raiz.isConnected) return;
+      clearInterval(vigia);
+      for (let i = 0; i < limpiezas.length; i++) {
+        try {
+          limpiezas[i]();
+        } catch (_e) {
+          // Seguir limpiando aunque una limpieza falle.
+        }
+      }
+      limpiezas.length = 0;
+      arrancar();
+    }, 700);
+  }
+
+  // Inicio idempotente: el script puede ejecutarse cero, una o dos veces, antes o después del DOM.
+  function arrancar() {
+    let intentos = 0;
+    let sondeo = 0;
+    const probar = () => {
+      const r = document.getElementById("jdn-dic");
+      if (!r) return false;
+      if (!r.hasAttribute("data-jd-init")) iniciar(r);
+      return true;
+    };
+    if (probar()) return;
+    sondeo = setInterval(() => {
+      intentos++;
+      if (probar() || intentos > 40) clearInterval(sondeo);
+    }, 250);
+    if (document.readyState === "loading")
+      document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+          if (probar()) clearInterval(sondeo);
+        },
+        { once: true },
+      );
+  }
+
+  arrancar();
+})();

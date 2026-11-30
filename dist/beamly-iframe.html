@@ -1,0 +1,5 @@
+<!-- Plan B para Beamly: muestra la versión de Vercel en un iframe que ajusta su alto solo. FALTA config.urlVercel: vuelve a correr npm run build después de llenarlo en src/config.json. Generado por scripts/build.mjs: no editar a mano. -->
+<div id="jdn-dic-iframe-caja" style="width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:#0b2a33">
+<iframe id="jdn-dic-iframe" src="about:blank" title="Prepárate este diciembre con JDN" loading="eager" allow="autoplay" style="display:block;width:100%;height:4200px;border:0"></iframe>
+</div>
+<script>(() => {const f = document.getElementById("jdn-dic-iframe");if (!f) return;let origen = "";try {origen = new URL(f.src).origin;} catch (_e) {return;}window.addEventListener("message", (e) => {if (e.origin !== origen || !e.data || e.data.tipo !== "jdn-dic-alto") return;const alto = Number(e.data.alto);if (alto > 200 && alto < 60000) f.style.height = alto + "px";});})();</script>

@@ -1,0 +1,268 @@
+// Arma las salidas de la landing desde src/ (plan D1), sin dependencias:
+//   dist/index.html          documento completo para Vercel (portadas locales, UTM, OG)
+//   dist/beamly-embed.html   fragmento único para el widget «Embed Code» de Beamly
+//   dist/beamly-iframe.html  plan B: iframe a la versión de Vercel con alto automático
+// Uso: node scripts/build.mjs   (o `npm run build`)
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Script } from "node:vm";
+import { ICONOS } from "../src/motivos.mjs";
+import { crearPlantilla, esc, NOMBRE_CORTO } from "../src/plantilla.mjs";
+import { minificarJs } from "./minificar.mjs";
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const leer = (r) => readFileSync(join(RAIZ, r), "utf8");
+const leerJson = (r) => JSON.parse(leer(r));
+
+const FUENTES =
+  "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700&display=swap";
+
+// Prefijos largos que se repiten en el calendario; app.js los expande (~1 … ~4).
+const PREFIJOS = [
+  "https://dts.podtrac.com/redirect.mp3/",
+  "episodes.captivate.fm/episode/",
+  "podcasts.captivate.fm/media/",
+  "https://juandiegonetwork.com/podcast/",
+];
+
+const hex = (n) => Math.round(n).toString(16).padStart(2, "0");
+
+export function minificarCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};,>])\s*/g, "$1")
+    .replace(/: /g, ":")
+    .replace(/;}/g, "}")
+    .replace(
+      /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g,
+      (_m, r, g, b, a) => `#${hex(r)}${hex(g)}${hex(b)}${+a >= 1 ? "" : hex(a * 255)}`,
+    )
+    .replace(/([\s:,(-])0\.(\d)/g, "$1.$2")
+    .trim();
+}
+
+const minificarHtml = (html) => html.replace(/>\s*\n\s*</g, "><").replace(/\n\s*/g, " ");
+
+// Acorta los nombres de clase (y de keyframes e ids) del embed manteniendo el prefijo jd-.
+// Solo cambia tokens que empiezan por «jd-» y no van precedidos de letra o guion, así que no
+// toca data-jd-*, --jd-* ni URL. Los más usados reciben los nombres más cortos.
+export function acortarClases(partes) {
+  const re = /(?<![\w-])jd-[a-z0-9-]*[a-z0-9]/g;
+  const cuenta = new Map();
+  for (const p of partes)
+    for (const m of p.matchAll(re)) cuenta.set(m[0], (cuenta.get(m[0]) || 0) + 1);
+  const mapa = new Map();
+  [...cuenta.entries()]
+    .sort((a, b) => b[1] * b[0].length - a[1] * a[0].length)
+    .forEach(([n], k) => {
+      mapa.set(n, `jd-${k.toString(36)}`);
+    });
+  return { mapa, aplicar: (s) => s.replace(re, (m) => mapa.get(m)) };
+}
+
+function comprimir(u) {
+  let r = u;
+  PREFIJOS.forEach((p, i) => {
+    r = r.split(p).join(`~${i + 1}`);
+  });
+  return r;
+}
+
+// Misma regla que app.js: «Día 24: Empezar otra vez» → «dia-24-empezar-otra-vez».
+export const slug = (t) =>
+  t
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// Solo los campos del calendario que usa la página (nada de todos[] ni guid). Los enlaces de
+// episodio que se deducen del título se guardan como 0 y app.js los reconstruye.
+function datosCliente({ calendario, podcasts }) {
+  const indice = new Map();
+  const episodios = [];
+  const bases = {};
+  for (const d of calendario.dias)
+    for (const e of d.todos) {
+      const m = e.enlace.match(/^(.*)\/episode\/([^/]+)$/);
+      if (m && m[2] === slug(e.titulo) && !bases[e.podcastId]) bases[e.podcastId] = m[1];
+    }
+  const enlace = (e) =>
+    bases[e.podcastId] && e.enlace === `${bases[e.podcastId]}/episode/${slug(e.titulo)}`
+      ? 0
+      : comprimir(e.enlace);
+  const ep = (e) => {
+    if (!e) return -1;
+    for (const campo of [e.titulo, e.mp3, e.enlace])
+      if (String(campo).includes("~")) throw new Error(`Texto con «~» no admitido: ${campo}`);
+    const clave = `${e.podcastId}|${e.mp3}|${e.titulo}`;
+    if (!indice.has(clave)) {
+      indice.set(clave, episodios.length);
+      episodios.push([e.podcastId, e.titulo, e.duracion, comprimir(e.mp3), enlace(e)]);
+    }
+    return indice.get(clave);
+  };
+  const dias = calendario.dias.map((d) => [
+    d.fecha,
+    d.celebracion,
+    d.titular,
+    ep(d.principal),
+    ep(d.enIngles),
+    d.masEnIngles.map(ep),
+    d.tambienHoy.map(ep),
+    ep(d.noche),
+  ]);
+  // Del podcast solo va lo que no está en su tarjeta: nombre corto y título del adelanto.
+  const p = {};
+  for (const x of podcasts) p[x.id] = [NOMBRE_CORTO[x.id] || "", x.adelanto.titulo];
+  const b = Object.fromEntries(Object.entries(bases).map(([k, v]) => [k, comprimir(v)]));
+  return { x: PREFIJOS, b, p, e: episodios, d: dias };
+}
+
+function libHoy() {
+  const fuente = leer("src/lib/hoy.mjs").replace(/^export /gm, "");
+  return `(() => {\n${fuente}\nreturn { estadoDelDia, tramoDeRuta, fechaLocalISO };\n})()`;
+}
+
+function scriptCliente({ datos, config, textos, modo }) {
+  const app = leer("src/app.js");
+  // El objeto marcado con /* @jd:inyectar */ se sustituye entero (el formateador puede partirlo).
+  const marca = /\/\* @jd:inyectar \*\/ \{[^}]*\}/;
+  if (!marca.test(app)) throw new Error("No encuentro el punto de inyección en src/app.js");
+  const iny = `{ datos: ${JSON.stringify(datos)}, config: ${JSON.stringify({
+    modo,
+    acumbamail: config.acumbamail,
+  })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna })}, hoy: ${libHoy()} }`;
+  const js = minificarJs(app.replace(marca, () => iny));
+  new Script(js); // Falla el build si el minificado rompió la sintaxis.
+  return js;
+}
+
+export function construir({ config, salida = join(RAIZ, "dist"), silencioso = false } = {}) {
+  const cfg = config || leerJson("src/config.json");
+  const contenido = leerJson("src/data/contenido.json");
+  const { podcasts } = leerJson("src/data/podcasts.json");
+  const calendario = leerJson("src/data/calendario.json");
+  const porId = Object.fromEntries(podcasts.map((p) => [p.id, p]));
+  // Al cliente solo van los textos que app.js usa de verdad.
+  const app = leer("src/app.js");
+  const todos = { ...contenido.textosNuevos.estados, ...contenido.textosNuevos.delPlan };
+  const textos = Object.fromEntries(
+    Object.entries(todos).filter(([k]) => new RegExp(`\\bT\\.${k}\\b`).test(app)),
+  );
+  const css = minificarCss(leer("src/styles.css"));
+
+  const pieza = (modo) => {
+    const html = minificarHtml(
+      crearPlantilla({ modo, contenido, config: cfg, porId, podcasts, calendario })(),
+    );
+    const js = scriptCliente({
+      datos: datosCliente({ calendario, podcasts }),
+      config: cfg,
+      textos,
+      modo,
+    });
+    return { html, js };
+  };
+
+  mkdirSync(salida, { recursive: true });
+
+  // 1. Embed para Beamly (con nombres de clase acortados para quedar bajo 150 KB)
+  const embed = pieza("embed");
+  const corto = acortarClases([css, embed.html, embed.js]);
+  const embedHtml = `<!-- Landing «Prepárate este diciembre con JDN». Pegar completo en el widget «Embed Code» de Beamly. Generado por scripts/build.mjs: no editar a mano. -->
+<style>@import url("${FUENTES}");${corto.aplicar(css)}</style>
+${corto.aplicar(embed.html)}
+<script>${corto.aplicar(embed.js)}</script>
+`;
+  writeFileSync(join(salida, "beamly-embed.html"), embedHtml);
+
+  // 2. Documento completo para Vercel
+  const pagina = pieza("pagina");
+  const titulo = `${contenido.hero.titulo} · Juan Diego Network`;
+  const descripcion = contenido.hero.subtitulo;
+  const base = (cfg.urlVercel || "").replace(/\/+$/, "");
+  const ogImagen = base ? `${base}/assets/og-diciembre.jpg` : "assets/og-diciembre.jpg";
+  const utm = "utm_source=diciembre&utm_medium=landing&utm_campaign=diciembre2026";
+  const indexHtml = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+<meta name="theme-color" content="#0B2A33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Juan Diego Network">
+<meta property="og:title" content="${esc(contenido.hero.titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:image" content="${esc(ogImagen)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(contenido.hero.titulo)}: portadas de los 13 podcasts de diciembre">
+${base ? `<meta property="og:url" content="${esc(base)}/">\n` : ""}<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/jdn-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${FUENTES}">
+<style>
+html{background:#0b2a33}body{margin:0;background:#0b2a33}
+.jd-pagina-cabeza,.jd-pagina-pie{font-family:Montserrat,system-ui,sans-serif;background:#feffec;color:#232322}
+.jd-pagina-cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px}
+.jd-pagina-cabeza img{display:block;width:auto;height:36px}
+.jd-pagina-cabeza a,.jd-pagina-pie a{color:#232322}
+.jd-pagina-ir{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jd-pagina-pie{padding:24px 20px;border-top:1px solid rgba(35,35,34,.12);font-size:14px;text-align:center}
+.jd-pagina-cabeza a:focus-visible,.jd-pagina-pie a:focus-visible{outline:3px solid #232322;outline-offset:3px}
+${css}
+</style>
+</head>
+<body>
+<header class="jd-pagina-cabeza"><a href="https://juandiegonetwork.com/?${utm}"><img src="assets/jdn-logo.png" alt="Juan Diego Network" width="66" height="36"></a><a class="jd-pagina-ir" href="https://juandiegonetwork.com/?${utm}">juandiegonetwork.com</a></header>
+<main>
+${pagina.html}
+</main>
+<footer class="jd-pagina-pie"><p>© 2026 Juan Diego Network · <a href="https://juandiegonetwork.com/?${utm}">juandiegonetwork.com</a></p></footer>
+<script>${pagina.js}</script>
+</body>
+</html>
+`;
+  writeFileSync(join(salida, "index.html"), indexHtml);
+
+  // 3. Plan B: iframe a la versión de Vercel
+  const urlIframe = base ? `${base}/` : "";
+  const iframeHtml = `<!-- Plan B para Beamly: muestra la versión de Vercel en un iframe que ajusta su alto solo. ${
+    urlIframe
+      ? ""
+      : "FALTA config.urlVercel: vuelve a correr npm run build después de llenarlo en src/config.json. "
+  }Generado por scripts/build.mjs: no editar a mano. -->
+<div id="jdn-dic-iframe-caja" style="width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:#0b2a33">
+<iframe id="jdn-dic-iframe" src="${esc(urlIframe || "about:blank")}" title="${esc(contenido.hero.titulo)}" loading="eager" allow="autoplay" style="display:block;width:100%;height:4200px;border:0"></iframe>
+</div>
+<script>(() => {const f = document.getElementById("jdn-dic-iframe");if (!f) return;let origen = "";try {origen = new URL(f.src).origin;} catch (_e) {return;}window.addEventListener("message", (e) => {if (e.origin !== origen || !e.data || e.data.tipo !== "jdn-dic-alto") return;const alto = Number(e.data.alto);if (alto > 200 && alto < 60000) f.style.height = alto + "px";});})();</script>
+`;
+  writeFileSync(join(salida, "beamly-iframe.html"), iframeHtml);
+
+  const A = cfg.acumbamail;
+  if (!silencioso) {
+    const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)} KB`;
+    console.log(`dist/beamly-embed.html  ${kb(embedHtml)}`);
+    console.log(`dist/index.html         ${kb(indexHtml)}`);
+    console.log(`dist/beamly-iframe.html ${kb(iframeHtml)}`);
+    if (!(A.uuid && A.formId && cfg.privacyUrl))
+      console.warn(
+        "Aviso: falta configurar Acumbamail (uuid, formId) o privacyUrl en src/config.json; el formulario queda oculto y se ofrece WhatsApp.",
+      );
+    if (!base)
+      console.warn(
+        "Aviso: falta config.urlVercel; og:image queda relativa y beamly-iframe.html apunta a about:blank.",
+      );
+  }
+  return { embedHtml, indexHtml, iframeHtml, clasesEmbed: Object.fromEntries(corto.mapa) };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) construir();

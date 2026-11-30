@@ -156,5 +156,72 @@
     "redes": "Síguenos en Instagram, Facebook y YouTube como @juandiegonetwork y cuéntanos con #DiciembreConJDN qué estás escuchando.",
     "usuario": "@juandiegonetwork",
     "hashtag": "#DiciembreConJDN"
+  },
+  "textosNuevos": {
+    "nota": "Estos textos NO vienen del brief. Los propuso el diseño de Stitch o hacen falta para estados de la página (formulario, reproductor, fechas). Están en la voz de JDN y requieren aprobación del equipo antes de publicar.",
+    "deStitch": {
+      "heroRotulo": "Juan Diego Network · Adviento y Navidad 2026",
+      "hoyTitulo": "Lo de hoy, listo para escuchar",
+      "rutaTitulo": "Del primer día de Adviento a la Nochebuena",
+      "rotulosEstacion": {
+        "1": "Tiempo de espera y luz",
+        "2": "La Señora del Tepeyac",
+        "3": "Fe en familia",
+        "4": "La Nochebuena se acerca",
+        "5": "Paz y contemplación"
+      },
+      "empezarRotulo": "Un empujoncito",
+      "ctaRemate": "Sin buscarle, sin perderte ninguno.",
+      "firma": "Un podcast a la vez."
+    },
+    "delPlan": {
+      "hoyRotulo": "Hoy toca",
+      "hoyMandar": "¿Te lo mandamos cada mañana?",
+      "hoyTarde": "¿Llegaste tarde? Empieza por el Día 1",
+      "adelanto": "Escucha un adelanto",
+      "ctaTitulo": "¿Quieres que sea más fácil?",
+      "ctaTexto": "Cada mañana te llega al correo el episodio exacto de ese día, hasta Navidad.",
+      "ctaBoton": "Quiero mi episodio diario",
+      "consentimiento": "Acepto recibir el correo diario de diciembre de Juan Diego Network",
+      "privacidad": "Aviso de privacidad"
+    },
+    "estados": {
+      "semanasAdviento": [
+        "Primera semana de Adviento",
+        "Segunda semana de Adviento",
+        "Tercera semana de Adviento",
+        "Cuarta semana de Adviento"
+      ],
+      "hoySinJs": "Para empezar",
+      "hoySinJsTexto": "Cada día hay un episodio nuevo, hasta Navidad. Empieza por aquí:",
+      "hoyAntes": "Faltan {n} días para el Adviento",
+      "hoyAntesUno": "Mañana empieza el Adviento",
+      "hoyEnIngles": "In English",
+      "tambienHoy": "También hoy",
+      "paraLaNoche": "Para la noche",
+      "feliz": "¡Feliz Navidad!",
+      "felizTexto": "Gracias por caminar con nosotros este Adviento. Estos te siguen acompañando todos los días:",
+      "estasAqui": "Estás aquí",
+      "deslizaRuta": "Desliza para ver la ruta",
+      "escucha": "Escucha",
+      "tambien": "O también",
+      "ctaSinConfigurar": "Estamos preparando el correo diario. Mientras tanto, mándate esta página por WhatsApp y vuelve cada día: aquí siempre está lo de hoy.",
+      "correoEtiqueta": "Tu correo electrónico",
+      "correoEjemplo": "tu@correo.com",
+      "enviando": "Enviando…",
+      "exitoDobleOptIn": "¡Listo! Revisa tu correo y confirma tu suscripción para empezar a recibir tu episodio diario.",
+      "exito": "¡Listo! Desde mañana te llega tu episodio del día.",
+      "yaSuscrito": "Ya estabas en la lista. Mañana te llega el episodio del día.",
+      "error": "No pudimos inscribirte desde aquí. Inténtalo en la página del formulario:",
+      "errorEnlace": "Abrir el formulario",
+      "errorCorreo": "Revisa tu correo: parece que le falta algo.",
+      "errorConsentimiento": "Marca la casilla para poder mandarte el correo.",
+      "despuesExito": "Y si alguien más quiere caminar contigo:",
+      "reproductor": "Reproductor de episodios",
+      "reproducir": "Reproducir",
+      "pausar": "Pausar",
+      "cerrar": "Cerrar reproductor",
+      "avance": "Avance del episodio"
+    }
   }
 }

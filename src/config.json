@@ -1,0 +1,12 @@
+{
+  "acumbamail": {
+    "uuid": "",
+    "formId": "",
+    "emailField": "email_1",
+    "extraFields": {},
+    "dobleOptIn": true
+  },
+  "privacyUrl": "",
+  "urlPagina": "https://juandiegonetwork.com/diciembre",
+  "urlVercel": ""
+}

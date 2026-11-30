@@ -11,7 +11,10 @@
     "build:correos": "node scripts/build-correos.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "lint": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "build": "node scripts/build.mjs",
+    "build:og": "node scripts/build-og.mjs",
+    "test:e2e": "node tests/e2e/smoke.mjs && node tests/e2e/beamly.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9"
