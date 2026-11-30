@@ -65,7 +65,7 @@ Esto muestra la versión Vercel. Para ver «Hoy toca» de otro día, agrega `?jd
 | `acumbamail.extraFields` | Campos adicionales que el formulario exija, como pares nombre y valor | `{}` |
 | `acumbamail.dobleOptIn` | Debe coincidir con la lista. Si es `true`, el mensaje de éxito pide confirmar desde el correo | `true` |
 | `privacyUrl` | Dirección del aviso de privacidad, enlazada junto a la casilla de consentimiento | vacío |
-| `urlPagina` | Dirección pública de la página. Va dentro del mensaje de WhatsApp y en el pie de los correos diarios. Es la única fuente | `https://juandiegonetwork.com/diciembre` |
+| `urlPagina` | Dirección pública de la página. Va dentro del mensaje de WhatsApp y en el pie de los correos diarios. Es la única fuente | `https://juandiegonetwork.com/diciembre2026` |
 | `urlVercel` | Dirección de la versión en Vercel, si se publica. Hace absoluta la imagen para redes, activa el plan B iframe y da al embed un segundo respaldo de portadas (las copias locales de `assets/covers/`) | vacío |
 
 Mientras `uuid`, `formId` o `privacyUrl` estén vacíos, **la página no promete ningún correo**: no muestra el campo, quita el botón «¿Te lo mandamos cada mañana?» de «Hoy toca» y el cierre dice «Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.», con el botón de WhatsApp.
@@ -115,7 +115,7 @@ Del plan (sección 6), solo los puede resolver Mateo o su equipo:
 3. Confirmar la propuesta editorial del calendario (Las Aventuras de Juan Diego, Here Is Told, Secretos del Tepeyac) y que Adviento vaya alineado por fecha (Día 1 el 30 nov, Día 13 el 12 dic), aunque quede un día corrido respecto a los domingos de 2026.
 4. Compartir el brand guideline oficial, o dar permiso a Drive, para contrastarlo.
 5. Decidir si «Advent» en inglés y «Las Posadas» se dan de alta en juandiegonetwork.com, y pasar sus enlaces de Spotify.
-6. Pegar en Beamly y publicar. Confirmar la dirección final; mientras tanto se usa `https://juandiegonetwork.com/diciembre`.
+6. Pegar en Beamly y publicar. Confirmar la dirección final; mientras tanto se usa `https://juandiegonetwork.com/diciembre2026`.
 
 Avisos del build (`npm run build`, 30 nov 2026):
 

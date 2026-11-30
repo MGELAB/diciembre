@@ -32,3 +32,7 @@ Para Playwright:
 - `npm test` y `npm run lint` corren en cualquier máquina con Node 22.
 - `npm run test:e2e` y `npm run build:og` solo corren donde Playwright y Chromium ya estén instalados. En otra máquina hay que instalarlos aparte; no forman parte del flujo para publicar.
 - `npm run build:covers` usa Python 3 con Pillow, también fuera de `package.json`. Solo hace falta para volver a bajar las portadas.
+
+## Actualización del 30 nov
+
+Se añade una segunda dependencia de desarrollo: `grapesjs` (versión exacta `0.21.13`). Es el motor del constructor de páginas de Beamly y solo la usa la prueba `tests/e2e/editor-beamly.mjs`. Sin ella no hay forma de reproducir lo que Beamly hace con el bloque al guardarlo (ver ADR 0002). No va en el código que se publica.

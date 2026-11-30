@@ -103,6 +103,20 @@
 
   function iniciar(raiz) {
     raiz.setAttribute("data-jd-init", "1");
+    // El constructor de Beamly (GrapesJS) reescribe el CSS de cualquier <style> del bloque y pierde
+    // toda declaración abreviada que use var() (fondos, bordes, contornos). El script sí lo conserva
+    // intacto, así que en el embed la hoja de estilos viaja aquí dentro y se inyecta al arrancar.
+    if (JD.config.css && !raiz.querySelector("style[data-jd-css]")) {
+      const hoja = document.createElement("style");
+      hoja.setAttribute("data-jd-css", "");
+      hoja.textContent = JD.config.css;
+      raiz.insertBefore(hoja, raiz.firstChild);
+    }
+    raiz.setAttribute("data-jd-css", "1");
+    // El orden de entrada de cada tarjeta va como dato y no como style="": Beamly convierte los
+    // estilos en línea en reglas con id propio.
+    for (const el of raiz.querySelectorAll("[data-jd-i]"))
+      el.style.setProperty("--jd-i", el.getAttribute("data-jd-i"));
     const limpiezas = [];
     const escuchar = (el, tipo, fn, opciones) => {
       el.addEventListener(tipo, fn, opciones);

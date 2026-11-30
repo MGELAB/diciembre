@@ -239,7 +239,7 @@ ${conCorreo ? ir("cta", "jd-btn jd-btn-linea jd-btn-chico", esc(P.hoyMandar)) : 
 
   function tarjeta(p, b, i) {
     const ingles = b.rotuloIngles && p.idioma === "en";
-    return `<article class="jd-tarjeta jd-revelar" data-jd-id="${p.id}" style="--jd-i:${i}"${lang(p)}>
+    return `<article class="jd-tarjeta jd-revelar" data-jd-id="${p.id}" data-jd-i="${i}"${lang(p)}>
 ${ingles ? `<p class="jd-tarjeta-rotulo" lang="es">${esc(b.rotuloIngles)}</p>` : ""}
 <div class="jd-portada">${img(p, { w: 640, clase: "jd-portada-img", alt: `Portada de ${p.titulo}` })}${p.idioma === "en" ? `<span class="jd-insignia-en">EN</span>` : ""}<span class="jd-brillo" aria-hidden="true"></span></div>
 <h3 class="jd-tarjeta-titulo">${esc(p.titulo)}</h3>

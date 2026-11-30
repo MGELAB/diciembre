@@ -8,7 +8,7 @@ Generado por `scripts/build-correos.mjs` desde `src/data/calendario.json`. No ed
 - «Fuera del tope» lista lo que también toca ese día pero no cabe en el correo; sirve para decidir si se cambia alguna prioridad.
 - Columna «Propuesta editorial»: asignaciones de Las Aventuras de Juan Diego, Here Is Told y Secretos del Tepeyac que el equipo debe confirmar.
 - Todos los enlaces llevan `utm_source=diciembre&utm_medium=email&utm_campaign=diciembre2026`.
-- Enlace de la página para el pie del correo: https://juandiegonetwork.com/diciembre?utm_source=diciembre&utm_medium=email&utm_campaign=diciembre2026
+- Enlace de la página para el pie del correo: https://juandiegonetwork.com/diciembre2026?utm_source=diciembre&utm_medium=email&utm_campaign=diciembre2026
 - Plantilla HTML: `email/plantilla-diaria.html`. Sus huecos `{{…}}` se llenan con las columnas del CSV (`encabezado`, `fecha_larga`, `asunto`, `preencabezado` y los episodios).
 - Consumo estimado de envíos: suscriptores × días que faltan. Ejemplo: 500 suscriptores el 1 dic × 25 correos = 12,500 envíos. El gasto es de la cuenta de JDN en Acumbamail y lo decide el equipo.
 

@@ -134,6 +134,25 @@ function libHoy() {
   return `(() => {\n${fuente}\nreturn { estadoDelDia, tramoDeRuta, fechaLocalISO };\n})()`;
 }
 
+// En el embed el CSS va dentro del script (ver CSS_CRITICO). Se sustituye después de minificar y
+// de acortar clases, para que ninguno de los dos pasos lo trate como JavaScript.
+const MARCA_CSS = "__JD_CSS__";
+
+// Lo único que viaja en <style> dentro del embed. El constructor de Beamly (GrapesJS) reescribe el
+// CSS que encuentra y descarta toda declaración abreviada con var(): con la hoja completa ahí se
+// perdían fondos y bordes. Esto es lo mínimo, escrito con propiedades largas y valores literales:
+// fondo de noche mientras llega el script y, si el script no llegara nunca, el contenido aparece
+// a los 4 s sin estilo en vez de quedarse oculto.
+export const CSS_CRITICO =
+  "#jdn-dic{background-color:#0b2a33;color:#feffec;min-height:100vh}" +
+  "#jdn-dic:not([data-jd-css])>*{opacity:0;animation-name:jd-espera;animation-duration:.3s;animation-delay:4s;animation-fill-mode:forwards}" +
+  "#jdn-dic:not([data-jd-css]){padding-left:16px;padding-right:16px}" +
+  "#jdn-dic:not([data-jd-css]) img{max-width:100%;height:auto}" +
+  "#jdn-dic:not([data-jd-css]) svg{max-width:64px;max-height:64px}" +
+  // Los botones de salto solo sirven con el script: mientras no arranque, no se muestran.
+  "#jdn-dic:not([data-jd-init]) [data-jd-ir]{visibility:hidden}" +
+  "@keyframes jd-espera{from{opacity:0}to{opacity:1}}";
+
 function scriptCliente({ datos, config, textos, modo }) {
   const embed = modo === "embed";
   const app = leer("src/app.js");
@@ -146,6 +165,7 @@ function scriptCliente({ datos, config, textos, modo }) {
     modo,
     acumbamail: config.acumbamail,
     fuentes: embed ? FUENTES : undefined,
+    css: embed ? MARCA_CSS : undefined,
     v: embed ? (config.urlVercel || "").replace(/\/+$/, "") || undefined : undefined,
   })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna })}, hoy: ${libHoy()} }`;
   const js = minificarJs(app.replace(marca, () => iny));
@@ -176,7 +196,13 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
   const textos = Object.fromEntries(
     Object.entries(todos).filter(([k]) => new RegExp(`\\bT\\.${k}\\b`).test(app)),
   );
-  const css = minificarCss(leer("src/styles.css"));
+  // juandiegonetwork.com trae `body h1…h6{line-height:1.3!important}`. Sin esto, todos nuestros
+  // títulos salen con el interlineado del sitio. Se marca todo line-height por igual para no
+  // alterar el orden entre nuestras propias reglas.
+  const css = minificarCss(leer("src/styles.css")).replace(
+    /line-height:([^;}!]+)(?=[;}])/g,
+    "line-height:$1!important",
+  );
 
   const pieza = (modo) => {
     const html = minificarHtml(
@@ -198,10 +224,18 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
   const corto = acortarClases([css, embed.html, embed.js]);
   // Sin @import de fuentes: bloquearía el render y el sitio ya carga Alegreya y Montserrat. Si
   // faltaran, app.js las pide sin bloquear.
+  if (!embed.js.includes(JSON.stringify(MARCA_CSS)))
+    throw new Error("El script del embed no trae el hueco para el CSS");
+  const jsEmbed = corto
+    .aplicar(embed.js)
+    .replace(JSON.stringify(MARCA_CSS), () =>
+      JSON.stringify(corto.aplicar(css)).replace(/<\//g, "<\\/"),
+    );
+  new Script(jsEmbed);
   const embedHtml = `<!-- Landing «Prepárate este diciembre con JDN». Pegar completo en el widget «Embed Code» de Beamly. Generado por scripts/build.mjs: no editar a mano. -->
-<style>${corto.aplicar(css)}</style>
+<style>${CSS_CRITICO}</style>
 ${corto.aplicar(embed.html)}
-<script>${corto.aplicar(embed.js)}</script>
+<script>${jsEmbed}</script>
 `;
   writeFileSync(join(salida, "beamly-embed.html"), embedHtml);
 

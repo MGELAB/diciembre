@@ -121,7 +121,7 @@ Antes de programar, revisa en qué zona horaria tiene configurada la cuenta de A
 - [ ] **Adviento va por fecha** (Día 1 el 30 nov, Día 13 el 12 dic, Día 26 el 25 dic). Los episodios pensados para domingo caen en lunes. Confirma que así está bien.
 - [ ] **Etiqueta de baja.** La plantilla usa `*|UNSUBSCRIBE_URL|*` en el enlace «Darme de baja». No está verificado que esa sea la etiqueta de Acumbamail. Busca en el editor de Acumbamail la opción para insertar el enlace de baja y usa la que dé. Sin enlace de baja válido no se debe enviar.
 - [ ] **Dirección postal** de JDN en el pie. Es obligatoria en correos masivos.
-- [ ] **Enlace a la página.** El pie apunta a `https://juandiegonetwork.com/diciembre`. Si la página se publicó con otra dirección, avisa al equipo técnico para regenerar la tabla.
+- [ ] **Enlace a la página.** El pie apunta a `https://juandiegonetwork.com/diciembre2026`. Si la página se publicó con otra dirección, avisa al equipo técnico para regenerar la tabla.
 
 ## Costos
 

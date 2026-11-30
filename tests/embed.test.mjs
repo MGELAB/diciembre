@@ -22,7 +22,10 @@ const esc = (s) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-const css = embedHtml.match(/<style>([\s\S]*?)<\/style>/)[1];
+// En el embed la hoja completa viaja dentro del script (Beamly reescribe los <style> y pierde
+// declaraciones); en <style> solo queda el CSS crítico.
+const cssCritico = embedHtml.match(/<style>([\s\S]*?)<\/style>/)[1];
+const css = JSON.parse(embedHtml.match(/"css":("(?:[^"\\]|\\.)*")/)[1]);
 const sinScript = (html) => html.replace(/<script>[\s\S]*?<\/script>/g, "");
 
 // Recorre el CSS y devuelve cada selector de regla normal con la @-regla que lo contiene.
@@ -395,4 +398,16 @@ test("fuentes: el embed las pide desde JS solo si faltan; Vercel con <link> y pr
     indexHtml,
     /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/[^"]*display=swap" data-jd-fuentes>/,
   );
+});
+
+test("en <style> del embed solo va el CSS crítico, a salvo del constructor de Beamly", () => {
+  assert.ok(cssCritico.length < 1024, `${cssCritico.length} caracteres`);
+  assert.ok(!cssCritico.includes("var("), "el CSS crítico no puede usar var()");
+  // GrapesJS convierte los estilos en línea en reglas con id y pierde los que usan var().
+  assert.ok(!/\sstyle="/.test(sinScript(embedHtml)), "el HTML del embed no lleva style en línea");
+  assert.ok(
+    css.includes("#jdn-dic") && css.length > 30000,
+    "la hoja completa va dentro del script",
+  );
+  assert.equal((embedHtml.match(/<style>/g) || []).length, 1);
 });

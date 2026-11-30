@@ -45,3 +45,24 @@ Opción 4.
 - No se puede probar el editor de Beamly con herramientas automáticas. Se probó de dos maneras: una página anfitriona «hostil» con `<base href="/">` y estilos agresivos (`tests/e2e/smoke.mjs`), y una página real de juandiegonetwork.com cargada en Playwright con el embed inyectado en su contenido (`tests/e2e/beamly.mjs`). Falta la prueba en la página publicada: ver la lista de comprobación de `docs/guia-beamly.md`.
 - No se sabe si Beamly limita el tamaño del widget ni si altera el código al guardarlo.
 - El plan B depende de publicar en Vercel, que nadie ha hecho todavía (ver `docs/guia-beamly.md`).
+
+## Actualización del 30 nov: lo que hace el editor de Beamly al guardar
+
+**Qué pasó.** La primera versión publicada (`/diciembre2026`) salió con fondos y bordes perdidos: la hoja del calendario de «Hoy toca» sin fondo y la ruta del mes sobre blanco.
+
+**Causa.** El constructor de páginas de Beamly es GrapesJS. Al guardar, importa el bloque y **vuelve a escribir** el CSS de cualquier `<style>`. En ese paso pierde toda declaración abreviada que use `var()` (`background`, `border`, `outline`): se perdieron 428 declaraciones. También convierte los `style=""` en línea en reglas con un id propio. El `<script>` lo conserva tal cual.
+
+Las pruebas no lo vieron porque inyectaban el bloque directo en una página del sitio, sin pasar por el editor.
+
+**Decisión.**
+
+- En el embed, la hoja de estilos completa viaja **dentro del script** y se inyecta al arrancar (`src/app.js`, `scripts/build.mjs`).
+- En `<style>` solo queda un CSS crítico de menos de 1 KB, con propiedades largas y valores literales: fondo de noche mientras llega el script y, si el script no llegara nunca, el contenido aparece a los 4 s sin estilo.
+- El HTML del embed no lleva estilos en línea.
+- Todo `line-height` sale con `!important`, porque el sitio trae `body h1…h6{line-height:1.3!important}`.
+
+**Consecuencias.**
+
+- Sin JavaScript, dentro de Beamly la página se ve sin diseño (antes se veía con el diseño incompleto). La versión de Vercel no cambia: ahí el CSS sigue en `<style>`.
+- `grapesjs` entra como dependencia de desarrollo, solo para la prueba `tests/e2e/editor-beamly.mjs`, que pasa el embed por el mismo motor y compara cada elemento. Reproduce lo que guardó Beamly con 47 caracteres de diferencia sobre 77 mil.
+- La misma prueba compara el bloque contra una página sin estilos, para detectar reglas del sitio que se cuelen.

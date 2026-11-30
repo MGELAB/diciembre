@@ -16,7 +16,7 @@ Ten a la mano:
 
 **Rama de GitHub.** Mientras el trabajo no se una a `main`, los archivos actualizados están en la rama `claude/elegant-pasteur-d51unf`. En GitHub, elige esa rama en el selector de ramas (arriba a la izquierda de la lista de archivos) antes de abrir cualquier archivo. Si ya se unió a `main`, usa `main`.
 
-**Dirección de la página.** La página asume que vivirá en `https://juandiegonetwork.com/diciembre`. Ese enlace va dentro del mensaje de WhatsApp que manda el botón «Compartir por WhatsApp». Si usan otra dirección, avisa al equipo técnico **antes** de pegar: hay que cambiar `urlPagina` en `src/config.json` (es el único lugar: de ahí salen también los correos diarios) y volver a generar los archivos (`npm run build` y `npm run build:correos`).
+**Dirección de la página.** La página asume que vivirá en `https://juandiegonetwork.com/diciembre2026`. Ese enlace va dentro del mensaje de WhatsApp que manda el botón «Compartir por WhatsApp». Si usan otra dirección, avisa al equipo técnico **antes** de pegar: hay que cambiar `urlPagina` en `src/config.json` (es el único lugar: de ahí salen también los correos diarios) y volver a generar los archivos (`npm run build` y `npm run build:correos`).
 
 ## Paso 1. Copiar el contenido del embed
 
@@ -50,7 +50,7 @@ Según la documentación de Beamly, las páginas se manejan en la pantalla «Pag
 3. Busca la opción para crear una página nueva.
 4. Llena los ajustes de la página:
    - «Title»: `Prepárate este diciembre con JDN`
-   - «Slug»: `diciembre`
+   - «Slug»: `diciembre2026`
    - «SEO Title»: `Prepárate este diciembre con JDN`
    - «SEO Description»: `Podcasts para vivir el Adviento, la Virgen de Guadalupe y la Navidad, un día a la vez.` (propuesta; el equipo puede cambiarla)
    - «SEO Image»: sube `og-diciembre.jpg`. Es la imagen que aparece cuando alguien comparte el enlace por WhatsApp.
@@ -75,7 +75,7 @@ Según la documentación de Beamly, las páginas se manejan en la pantalla «Pag
 
 1. En los ajustes de la página, cambia «Page Status» a «Published».
 2. Guarda.
-3. Abre `https://juandiegonetwork.com/diciembre` en una ventana privada del navegador.
+3. Abre `https://juandiegonetwork.com/diciembre2026` en una ventana privada del navegador.
 
 **El menú del sitio.** Las páginas nuevas no aparecen solas en el menú de juandiegonetwork.com. Si quieren que esté en el menú, se agrega desde «Customize». Es opcional.
 
@@ -92,12 +92,12 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 - [ ] Al dar play aparece el reproductor abajo a la izquierda, completo y sin tapar los botones redondos del sitio (subir y micrófono). Sigue ahí al bajar hasta el pie de la página.
 - [ ] El menú del sitio sigue funcionando y nada de la página lo tapa.
 - [ ] Ve a otra página del sitio con el menú y vuelve a la de diciembre: todo sigue bien (animaciones, «Hoy toca», audio).
-- [ ] El botón «Compartir por WhatsApp» abre WhatsApp con el mensaje y el enlace `https://juandiegonetwork.com/diciembre`.
+- [ ] El botón «Compartir por WhatsApp» abre WhatsApp con el mensaje y el enlace `https://juandiegonetwork.com/diciembre2026`.
 - [ ] Al pegar el enlace en un chat de WhatsApp aparece la vista previa con la imagen (puede tardar unos minutos la primera vez).
 - [ ] Probado en iPhone con Safari.
 - [ ] Probado en Android con Chrome.
 
-**Ver otro día.** Para revisar cómo se verá «Hoy toca» en otra fecha, agrega `?jd_hoy=` y la fecha al final de la dirección, por ejemplo `https://juandiegonetwork.com/diciembre?jd_hoy=2026-12-12`. Esto se probó en las pruebas automáticas, pero no en Beamly publicado.
+**Ver otro día.** Para revisar cómo se verá «Hoy toca» en otra fecha, agrega `?jd_hoy=` y la fecha al final de la dirección, por ejemplo `https://juandiegonetwork.com/diciembre2026?jd_hoy=2026-12-12`. Esto se probó en las pruebas automáticas, pero no en Beamly publicado.
 
 **Correo.** Mientras Acumbamail no esté configurado, la página no promete correo: «Hoy toca» no trae el botón «¿Te lo mandamos cada mañana?» y el cierre invita a volver cada día y a compartir por WhatsApp. Es lo esperado. Ver `docs/guia-acumbamail.md`.
 
