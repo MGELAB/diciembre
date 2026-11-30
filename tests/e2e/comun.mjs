@@ -149,3 +149,70 @@ export function crearRegistro() {
     },
   };
 }
+
+// Se ejecuta en la página: dice dónde quedó el reproductor y si está completo, visible (nada
+// encima) y sin tocar los botones flotantes del sitio. `marco` es el selector de un iframe que lo
+// contiene (plan B), para sumar su desplazamiento.
+export function medirReproductor([selRep, selFlotantes, marco]) {
+  let doc = document;
+  let dx = 0;
+  let dy = 0;
+  if (marco) {
+    const f = document.querySelector(marco);
+    const r = f.getBoundingClientRect();
+    doc = f.contentDocument;
+    dx = r.left;
+    dy = r.top;
+  }
+  const rep = doc.querySelector(selRep);
+  if (!rep || rep.hidden) return { visible: false };
+  const a = rep.getBoundingClientRect();
+  const caja = { l: a.left + dx, t: a.top + dy, r: a.right + dx, b: a.bottom + dy };
+  const dentro =
+    a.width > 0 && caja.l >= 0 && caja.t >= 0 && caja.r <= innerWidth && caja.b <= innerHeight;
+  // Esquinas y centro: lo que se ve ahí debe ser el reproductor (nada del sitio lo tapa).
+  const puntos = [
+    [a.left + 6, a.top + 6],
+    [a.right - 6, a.top + 6],
+    [a.left + 6, a.bottom - 6],
+    [a.right - 6, a.bottom - 6],
+    [a.left + a.width / 2, a.top + a.height / 2],
+  ];
+  const encima = dentro && puntos.every(([x, y]) => rep.contains(doc.elementFromPoint(x, y)));
+  const flotantes = selFlotantes
+    ? [...document.querySelectorAll(selFlotantes)].map((e) => e.getBoundingClientRect())
+    : [];
+  const choca = flotantes.some(
+    (b) =>
+      b.width && !(caja.r <= b.left || caja.l >= b.right || caja.b <= b.top || caja.t >= b.bottom),
+  );
+  return {
+    visible: true,
+    dentro,
+    encima,
+    choca,
+    flotantes: flotantes.filter((b) => b.width).length,
+    pos: getComputedStyle(rep).position,
+    caja: [caja.l, caja.t, caja.r, caja.b].map(Math.round).join(","),
+    vista: `${innerWidth}x${innerHeight}`,
+  };
+}
+
+// Se ejecuta en la página: busca el botón de play más cercano a una fracción del alto de la
+// página, lo centra en pantalla y lo pulsa. Devuelve el scroll final.
+export function playCerca([selPlay, fraccion, marco]) {
+  const doc = marco ? document.querySelector(marco).contentDocument : document;
+  const alto = doc.documentElement.scrollHeight;
+  const botones = [...doc.querySelectorAll(selPlay)].filter(
+    (b) => b.getBoundingClientRect().width > 0,
+  );
+  const y = (b) => b.getBoundingClientRect().top + (marco ? 0 : scrollY);
+  botones.sort((a, b) => Math.abs(y(a) - alto * fraccion) - Math.abs(y(b) - alto * fraccion));
+  const b = botones[0];
+  if (marco) {
+    const f = document.querySelector(marco).getBoundingClientRect();
+    window.scrollTo(0, scrollY + f.top + b.getBoundingClientRect().top - innerHeight / 2);
+  } else b.scrollIntoView({ block: "center" });
+  b.click();
+  return Math.round(scrollY);
+}

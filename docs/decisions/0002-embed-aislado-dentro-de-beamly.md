@@ -31,13 +31,14 @@ Opción 4.
 - Ancho completo aunque el contenedor sea angosto: el CSS parte de `100vw` y el script ajusta el ancho y el margen al ancho real visible, para no crear scroll horizontal.
 - **Ningún `href="#…"`**. Los saltos internos («Empezar por hoy», «¿Te lo mandamos cada mañana?») son botones que usan `scrollIntoView`. En SVG no se usa `url(#id)`.
 - Script en una función que se ejecuta sola, sin variables globales y sin tocar nada fuera de `#jdn-dic`.
-  - **Idempotente**: marca `data-jd-init` en la raíz y no se repite. Si la raíz aún no existe, reintenta en `DOMContentLoaded` y con un sondeo corto.
+  - **Idempotente**: marca `data-jd-init` en la raíz y no se repite. Si la raíz aún no existe, reintenta en `DOMContentLoaded` y con un sondeo de espera creciente hasta 60 s.
   - **Autodesmontaje**: cuando la raíz sale del documento (el router de Beamly la quitó), detiene la animación y el audio y quita sus listeners.
 - Todo el contenido existe en el HTML sin JavaScript. El script solo agrega movimiento, «Hoy toca» con la fecha real, reproductor y formulario.
-- El reproductor va `position: sticky` dentro de `#jdn-dic`, no `fixed`, para no tapar los botones flotantes de Beamly.
-- Diseño adaptable con container queries sobre `#jdn-dic`.
-- Portadas por el proxy de imágenes de Beamly; si el proxy falla, el script cambia a la URL directa de Captivate.
-- **Plan B**: `dist/beamly-iframe.html`, un iframe a la versión de Vercel que ajusta su alto solo (la página le avisa su alto por `postMessage` y el iframe valida el origen). Dentro de un iframe la página no usa `100vw` y sus enlaces abren en la ventana principal.
+- El reproductor va `position: fixed` abajo a la izquierda, con 300 px de ancho máximo en móvil, para quedar siempre a la vista sin tocar los botones flotantes de Beamly (empiezan en x≈325 con 390 de ancho). *Revisado el 30 nov 2026*: la primera versión usaba `sticky`, pero `app-page-template` tiene `overflow:hidden` y el reproductor quedaba fuera de la vista al dar play.
+- Diseño adaptable con container queries sobre un envoltorio interno (`.jd-lienzo`), no sobre la raíz: un `container` en la raíz anclaría a ella el reproductor fijo en Safari.
+- **Fuentes sin `@import`**: el `@import` dentro de `<style>` bloqueaba el render y el sitio ya carga Alegreya y Montserrat. El script revisa `document.fonts` y solo si falta alguna inyecta un `<link>` de Google Fonts con `display=swap`, una sola vez.
+- Portadas por el proxy de imágenes de Beamly; si el proxy falla, el script prueba el mismo proxy con `?w=296` (o la copia local de Vercel si hay `urlVercel`) y solo después la URL directa de Captivate.
+- **Plan B**: `dist/beamly-iframe.html`, un iframe a la versión de Vercel que ajusta su alto solo (la página le avisa su alto por `postMessage` y el iframe valida el origen). Dentro de un iframe la página no usa `100vw` y sus enlaces abren en la ventana principal. Como el iframe mide lo mismo que la página, la página madre le avisa dónde termina la parte visible para colocar ahí el reproductor.
 
 ## Consecuencias
 

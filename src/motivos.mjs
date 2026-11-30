@@ -22,10 +22,8 @@ export function estrella(cx, cy, R, r, puntas = 8, giro = -90) {
 }
 
 function svg(viewBox, clase, cuerpo, etiqueta) {
-  const a11y = etiqueta
-    ? `role="img" aria-label="${etiqueta}"`
-    : `aria-hidden="true" focusable="false"`;
-  return `<svg class="${clase}" viewBox="${viewBox}" ${a11y} xmlns="http://www.w3.org/2000/svg">${cuerpo}</svg>`;
+  const a11y = etiqueta ? `role="img" aria-label="${etiqueta}"` : `aria-hidden="true"`;
+  return `<svg class="${clase}" viewBox="${viewBox}" ${a11y}>${cuerpo}</svg>`;
 }
 
 // Hoja (para corona y rosas): almendra con nervio central, rotada en (x, y).
@@ -276,15 +274,15 @@ export function rayosSol() {
 
 // Iconos pequeños de interfaz.
 export const ICONOS = {
-  play: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
-  pausa: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>`,
-  cerrar: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>`,
-  flecha: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L20 12z"/></svg>`,
-  luna: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 3a9 9 0 1 0 6.4 14.9A8 8 0 0 1 14.5 3Z"/></svg>`,
-  whatsapp: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>`,
-  instagram: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.2 8c0-1.6-.5-3.1-1.6-4.1C18.6 2.9 17.1 2.4 15.5 2.4c-1.6-.1-5.4-.1-7 0-1.6 0-3.1.5-4.1 1.5S2.9 6.4 2.8 8c-.1 1.6-.1 6.4 0 8 0 1.6.5 3.1 1.6 4.1 1.1 1 2.5 1.5 4.1 1.6 1.6.1 6.4.1 8 0 1.6 0 3.1-.5 4.1-1.6 1-1 1.5-2.5 1.6-4.1.1-1.6.1-6.4 0-8Zm-2 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.4.4s-4.1.1-5.4-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.4-.4s4.1-.1 5.4.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg>`,
-  facebook: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.7 2C12.4 2 10.8 3.4 10.8 6v2.5H8.3v3.4h2.5V22H14V11.9h2.6l.4-3.4Z"/></svg>`,
-  youtube: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8ZM9.8 15V9l5.7 3Z"/></svg>`,
+  play: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
+  pausa: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>`,
+  cerrar: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>`,
+  flecha: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L20 12z"/></svg>`,
+  luna: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3a9 9 0 1 0 6.4 14.9A8 8 0 0 1 14.5 3Z"/></svg>`,
+  whatsapp: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>`,
+  instagram: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.2 8c0-1.6-.5-3.1-1.6-4.1C18.6 2.9 17.1 2.4 15.5 2.4c-1.6-.1-5.4-.1-7 0-1.6 0-3.1.5-4.1 1.5S2.9 6.4 2.8 8c-.1 1.6-.1 6.4 0 8 0 1.6.5 3.1 1.6 4.1 1.1 1 2.5 1.5 4.1 1.6 1.6.1 6.4.1 8 0 1.6 0 3.1-.5 4.1-1.6 1-1 1.5-2.5 1.6-4.1.1-1.6.1-6.4 0-8Zm-2 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.4.4s-4.1.1-5.4-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.4-.4s4.1-.1 5.4.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg>`,
+  facebook: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.7 2C12.4 2 10.8 3.4 10.8 6v2.5H8.3v3.4h2.5V22H14V11.9h2.6l.4-3.4Z"/></svg>`,
+  youtube: `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8ZM9.8 15V9l5.7 3Z"/></svg>`,
 };
 
 // Iconos de los nodos de la ruta.

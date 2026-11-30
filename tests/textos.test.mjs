@@ -108,3 +108,19 @@ test("plantilla de correo con baja, dirección postal y 600 px", () => {
   assert.ok(html.includes("{{direccion_postal}}"));
   assert.ok(html.includes('width="600"'));
 });
+
+// Estos tres enlaces de Spotify los publica el propio sitio de JDN, pero abren podcasts de otros
+// autores (comprobado con el oEmbed de Spotify). Quedan fuera y en la lista de exclusión de
+// podcasts.json, para que no vuelvan si alguien copia otra vez docs/research/podcasts-fuente.json.
+test("novenas de Guadalupe y de Navidad sin Spotify (los del sitio son de otros autores)", () => {
+  const datos = JSON.parse(leer("src/data/podcasts.json"));
+  const ids = ["novena-guadalupe", "novena-navidad-ninos", "novena-navidad"];
+  for (const id of ids)
+    assert.equal(podcasts.find((p) => p.id === id).enlaces.spotify, undefined, id);
+  assert.deepEqual(Object.keys(datos.spotifyExcluido.enlaces).sort(), [...ids].sort());
+  for (const id of ids) {
+    const url = datos.spotifyExcluido.enlaces[id];
+    for (const html of [leer("dist/beamly-embed.html"), leer("dist/index.html")])
+      assert.ok(!html.includes(url), `${id} en dist`);
+  }
+});

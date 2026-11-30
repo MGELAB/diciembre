@@ -5,6 +5,7 @@ import {
   cargarFuente,
   EXCLUIDOS,
   episodiosPropios,
+  ROSARIO_EXCEPCIONES,
   TOPE_TAMBIEN_HOY,
 } from "../scripts/build-calendar.mjs";
 
@@ -100,16 +101,35 @@ test("24 dic: Día 9 de las tres novenas más Adviento Día 25, todo visible en 
   assert.equal(dia("2026-12-25").titular, "¡Llegó el Niño Dios!");
 });
 
-test("Rosario coincide con el día de la semana y nunca entra la Coronilla", () => {
+test("Rosario coincide con el día de la semana (salvo Navidad) y nunca entra la Coronilla", () => {
   for (const d of dias) {
     const rosarios = d.todos.filter((e) => e.podcastId === "rosario-del-dia");
     assert.equal(rosarios.length, 1, d.fecha);
+    if (d.fecha === "2026-12-25") continue;
     assert.ok(
       rosarios[0].titulo.toLowerCase().includes(d.diaSemana),
       `${d.fecha} ${rosarios[0].titulo}`,
     );
     for (const e of [...d.todos, ...d.tambienHoy]) assert.doesNotMatch(e.titulo, /Coronilla/i);
   }
+});
+
+test("el 25 dic (viernes) el Rosario son los Misterios Gozosos, no los Dolorosos", () => {
+  const navidad = dias.find((d) => d.fecha === "2026-12-25");
+  assert.equal(navidad.diaSemana, "viernes");
+  const rosario = navidad.todos.find((e) => e.podcastId === "rosario-del-dia");
+  assert.match(rosario.titulo, /^Misterios Gozosos/);
+  assert.deepEqual(Object.keys(ROSARIO_EXCEPCIONES), ["2026-12-25"]);
+});
+
+test("títulos de episodio sin la errata «Miguél»", () => {
+  for (const d of dias)
+    for (const e of [...d.todos, d.principal, ...d.tambienHoy])
+      if (e) assert.doesNotMatch(e.titulo, /Miguél/, d.fecha);
+  assert.ok(
+    dias.some((d) => d.todos.some((e) => e.titulo.startsWith("P. Miguel Sánchez"))),
+    "el episodio de Secretos sigue en el calendario",
+  );
 });
 
 test("noches: impares Oraciones y pares Salmozzzz, en orden y sin introducciones", () => {

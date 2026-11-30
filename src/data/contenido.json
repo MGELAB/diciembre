@@ -1,6 +1,5 @@
 {
   "fuente": "Brief «LANDING PAGE ADVIENTO» (8 páginas). Textos tal cual; única corrección: la tilde de «acompáñanos», que en el brief venía mal acentuada.",
-  "urlPagina": "https://juandiegonetwork.com/diciembre",
   "ideaGeneral": "Diciembre llega lleno de prisas, y JDN propone una ruta de escucha para todo el mes, del primer día de Adviento a la Nochebuena, pasando por San Juan Diego y la Virgen de Guadalupe.",
   "hero": {
     "titulo": "Prepárate este diciembre con JDN",
@@ -65,7 +64,7 @@
         "id": "san-juan-diego",
         "fecha": "9 de diciembre",
         "celebracion": "Fiesta de San Juan Diego",
-        "escuchar": "Novena a San Juan Diego · Las aventuras de Juan Diego",
+        "escuchar": "Novena a San Juan Diego · Las Aventuras de Juan Diego",
         "podcasts": ["novena-san-juan-diego", "aventuras-juan-diego"],
         "desde": "2026-12-09",
         "hasta": "2026-12-11"
@@ -172,7 +171,8 @@
       },
       "empezarRotulo": "Un empujoncito",
       "ctaRemate": "Sin buscarle, sin perderte ninguno.",
-      "firma": "Un podcast a la vez."
+      "firma": "Un podcast a la vez.",
+      "estacion": "Estación {n}"
     },
     "delPlan": {
       "hoyRotulo": "Hoy toca",
@@ -205,7 +205,7 @@
       "deslizaRuta": "Desliza para ver la ruta",
       "escucha": "Escucha",
       "tambien": "O también",
-      "ctaSinConfigurar": "Estamos preparando el correo diario. Mientras tanto, mándate esta página por WhatsApp y vuelve cada día: aquí siempre está lo de hoy.",
+      "ctaSinCorreo": "Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.",
       "correoEtiqueta": "Tu correo electrónico",
       "correoEjemplo": "tu@correo.com",
       "enviando": "Enviando…",

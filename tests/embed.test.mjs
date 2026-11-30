@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Script } from "node:vm";
-import { construir } from "../scripts/build.mjs";
+import { acortarClases, construir, minificarCss } from "../scripts/build.mjs";
 import { minificarJs } from "../scripts/minificar.mjs";
 
 const leer = (r) => readFileSync(new URL(`../${r}`, import.meta.url), "utf8");
@@ -93,7 +93,8 @@ test("todo selector CSS del embed empieza por #jdn-dic", () => {
   assert.ok(lista.length > 200);
   const malos = lista.filter(({ sel }) => !sel.startsWith("#jdn-dic"));
   assert.deepEqual(malos, []);
-  assert.ok(css.startsWith('@import url("https://fonts.googleapis.com/'));
+  // Sin @import: bloquearía el render y el sitio ya carga las fuentes (app.js las pide si faltan).
+  assert.ok(!css.includes("@import"));
 });
 
 test("las clases del embed llevan el prefijo jd-", () => {
@@ -216,4 +217,182 @@ return a - -1;`;
   assert.ok(min.includes("// no es comentario"));
   assert.ok(min.includes("a- -1"));
   new Script(`(function(){${min}})`);
+});
+
+const configCompleta = {
+  ...configVacia,
+  acumbamail: { ...configVacia.acumbamail, uuid: "abc", formId: "123" },
+  privacyUrl: "https://juandiegonetwork.com/privacidad",
+};
+const conCorreo = construir({
+  config: configCompleta,
+  salida: mkdtempSync(join(tmpdir(), "jd-build-correo-")),
+  silencioso: true,
+});
+const T = contenido.textosNuevos;
+const textoPlano = (html) =>
+  sinScript(html)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+
+test('la raíz declara lang="es" (el sitio anfitrión sirve <html lang="en">)', () => {
+  for (const html of [embedHtml, indexHtml]) assert.match(html, /<div id="jdn-dic" [^>]*lang="es"/);
+});
+
+test('todo target="_blank" lleva rel="noopener"', () => {
+  for (const html of [embedHtml, indexHtml, conCorreo.embedHtml]) {
+    const nuevas = sinScript(html).match(/<a [^>]*target="_blank"[^>]*>/g) || [];
+    assert.ok(nuevas.length > 10);
+    for (const a of nuevas) assert.ok(a.includes('rel="noopener"'), a);
+  }
+  const js = embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  for (const a of js.match(/target=\\?"_blank\\?"[^>]*/g) || [])
+    assert.ok(a.includes("noopener"), a);
+});
+
+test("sin configuración de correo no se promete un correo", () => {
+  for (const html of [embedHtml, indexHtml]) {
+    const texto = textoPlano(html);
+    assert.ok(texto.includes(T.delPlan.ctaTitulo));
+    assert.ok(texto.includes(T.estados.ctaSinCorreo));
+    assert.ok(!texto.includes(T.delPlan.ctaTexto), "«Cada mañana te llega al correo…»");
+    assert.ok(!texto.includes(T.delPlan.hoyMandar), "botón «¿Te lo mandamos cada mañana?»");
+    assert.ok(!texto.includes("Estamos preparando el correo diario"));
+    assert.ok(!sinScript(html).includes('data-jd-ir="cta"'));
+    assert.ok(!sinScript(html).includes("data-jd-form"));
+  }
+  assert.equal(
+    T.estados.ctaSinCorreo,
+    "Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.",
+  );
+});
+
+test("con configuración: formulario oculto hasta que JS lo muestre, por POST y con respaldo", () => {
+  for (const html of [conCorreo.embedHtml, conCorreo.indexHtml]) {
+    const form = html.match(/<form [^>]*>/)[0];
+    assert.match(form, /\bhidden\b/);
+    assert.match(form, /method="post"/);
+    assert.match(form, /action="about:blank"/);
+    assert.ok(html.includes('href="https://acumbamail.com/newform/web/abc/123/"'));
+    const texto = textoPlano(html);
+    assert.ok(texto.includes(T.delPlan.ctaTexto));
+    assert.ok(texto.includes(T.delPlan.hoyMandar));
+    assert.ok(!texto.includes(T.estados.ctaSinCorreo));
+  }
+  const js = conCorreo.embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  assert.ok(js.includes("AbortController") && js.includes("12e3") === false);
+  assert.ok(js.includes("12000"), "plazo de 12 s para el fetch");
+  // Los eventos de medición nunca llevan el correo.
+  for (const m of js.matchAll(/jd_suscripcion",\{([^}]*)\}/g)) assert.doesNotMatch(m[1], /correo/);
+});
+
+test("la tabla «¿No sabes por dónde empezar?» usa el texto literal del brief, enlazado", () => {
+  for (const html of [embedHtml, indexHtml]) {
+    const tabla = html.match(/<table[\s\S]*?<\/table>/)[0];
+    const filas = tabla.match(/<tr><td>[\s\S]*?<\/tr>/g);
+    assert.equal(filas.length, contenido.dondeEmpezar.filas.length);
+    contenido.dondeEmpezar.filas.forEach((f, i) => {
+      const celda = filas[i].match(/<td>([\s\S]*?)<\/td>/g)[1];
+      assert.equal(celda.replace(/<[^>]+>/g, ""), esc(f.escucha), f.si);
+      assert.equal((celda.match(/<a /g) || []).length, f.podcasts.length, f.si);
+    });
+  }
+  assert.deepEqual(
+    contenido.dondeEmpezar.filas.map((f) => f.escucha),
+    [
+      "Adviento Caminando con la Virgen de Guadalupe y San Juan Diego",
+      "Las Aventuras de Juan Diego",
+      "Secretos del Tepeyac",
+      "Las Posadas",
+      "Salmozzzz u Oraciones de la noche",
+      "Advent: Following the Path · Here Is Told",
+    ],
+  );
+});
+
+test("«Estación N» sale de textosNuevos y la ruta escribe «Las Aventuras de Juan Diego»", () => {
+  assert.equal(T.deStitch.estacion, "Estación {n}");
+  for (const n of [1, 2, 3, 4, 5]) assert.ok(embedHtml.includes(`>Estación ${n}<`));
+  const hito = contenido.ruta.hitos.find((h) => h.id === "san-juan-diego");
+  assert.ok(hito.escuchar.includes("Las Aventuras de Juan Diego"));
+  assert.ok(!JSON.stringify(contenido).includes("Las aventuras"));
+});
+
+test("una sola urlPagina: src/config.json", () => {
+  assert.equal(contenido.urlPagina, undefined);
+  assert.ok(configVacia.urlPagina);
+  assert.ok(leer("docs/correos-diarios.md").includes(configVacia.urlPagina));
+});
+
+test("el reproductor es fixed, fuera del envoltorio que lleva el `container`", () => {
+  const fuente = leer("src/styles.css");
+  const raiz = fuente.match(/^#jdn-dic \{[^}]*\}/m)[0];
+  assert.ok(!raiz.includes("container"), "la raíz no debe ser contenedor");
+  assert.match(fuente, /#jdn-dic \.jd-lienzo \{\s*container: jdn/);
+  assert.match(fuente, /#jdn-dic \.jd-reproductor \{\s*position: fixed;/);
+  assert.doesNotMatch(fuente, /position: sticky/);
+  const html = sinScript(indexHtml);
+  const lienzo = html.indexOf('<div class="jd-lienzo">');
+  const rep = html.indexOf('<div class="jd-reproductor"');
+  assert.ok(lienzo > 0 && rep > lienzo);
+  // El reproductor va después del cierre del lienzo: es hijo directo de la raíz.
+  assert.ok(html.slice(lienzo, rep).trimEnd().endsWith("</section></div>"));
+});
+
+test("minificarJs: regex tras «)», «//» en cadenas, plantillas y regex", () => {
+  const fuente = `if (x) / +a\\// .test(y);
+while (z) /b c/g.exec(w);
+const d = (x) / 2 / (y);
+const u = "http://a.b//c"; const v = 'x // y';
+const t = \`a // \${"b//c"} \${ /d e\\//.source } f\`;
+const r = /\\/\\/ +/g;`;
+  const min = minificarJs(fuente);
+  assert.ok(min.includes("if(x)/ +a\\//.test(y)"), min);
+  assert.ok(min.includes("while(z)/b c/g.exec(w)"), min);
+  assert.ok(min.includes("(x)/2/(y)"), min);
+  assert.ok(min.includes('"http://a.b//c"') && min.includes("'x // y'"), min);
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: es el código fuente esperado, literal.
+  assert.ok(min.includes('`a // ${"b//c"} ${ /d e\\//.source } f`'), min);
+  assert.ok(min.includes("/\\/\\/ +/g"), min);
+  const f = new Function("x", "y", "z", "w", `${min}; return [d, u, v, t, r.source];`);
+  assert.deepEqual(f(4, 2, false, ""), [
+    1,
+    "http://a.b//c",
+    "x // y",
+    "a // b//c d e\\/ f",
+    "\\/\\/ +",
+  ]);
+});
+
+test("minificarCss no toca url() ni cadenas", () => {
+  const min = minificarCss(
+    `a { background: url("img-0.5x.png"), url(foto-0.5.jpg) ; content: "x ,  0.5" ; opacity: 0.5 }`,
+  );
+  assert.equal(
+    min,
+    `a{background:url("img-0.5x.png"),url(foto-0.5.jpg);content:"x ,  0.5";opacity:.5}`,
+  );
+});
+
+test("acortarClases no reescribe /jd-… dentro de URL", () => {
+  const { aplicar } = acortarClases(['<a class="jd-foto">', ".jd-foto{}"]);
+  const salida = aplicar(".jd-foto{background:url(/img/jd-foto.png)} https://x.com/jd-foto");
+  assert.ok(salida.startsWith(".jd-0{"));
+  assert.ok(salida.includes("url(/img/jd-foto.png)"));
+  assert.ok(salida.endsWith("https://x.com/jd-foto"));
+});
+
+test("fuentes: el embed las pide desde JS solo si faltan; Vercel con <link> y preconnect", () => {
+  const js = embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  assert.ok(js.includes("data-jd-fuentes"));
+  assert.ok(js.includes("display=swap"));
+  assert.match(
+    indexHtml,
+    /<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/,
+  );
+  assert.match(
+    indexHtml,
+    /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/[^"]*display=swap" data-jd-fuentes>/,
+  );
 });

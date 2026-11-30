@@ -60,6 +60,15 @@ export const TITULOS_CORREGIDOS = {
   "165bac98-": "Day 4: Where Are You Going?",
   "962a20d8-": "Day 6: Commission and Commitment",
   "19db8283-": "Day 9: Unworthiness vs. Humility",
+  "0b3883ba-51c7-422d-9834-1b67777005a6":
+    "P. Miguel Sánchez, el presunto autor del mito guadalupano",
+};
+
+// Excepciones a «el Rosario según el día de la semana». El 25 dic de 2026 cae en viernes, que
+// tocaría Dolorosos, pero es Navidad: la costumbre es rezar los Gozosos (el Nacimiento es el
+// tercer misterio gozoso). Si se agrega otra fecha, la prueba de calendario la vigila.
+export const ROSARIO_EXCEPCIONES = {
+  "2026-12-25": { misterios: "gozosos", motivo: "Navidad: misterios del Nacimiento" },
 };
 
 const DIAS_SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -166,11 +175,12 @@ function crearSelector(programas) {
     if (!ep) throw new Error(`No encontré tráiler propio de ${id}`);
     return ep;
   };
-  const rosario = (dia) => {
+  // `clave` es un día de la semana («viernes») o un tipo de misterio («gozosos»).
+  const rosario = (clave) => {
     const ep = programas["rosario-del-dia"].propios.find(
-      (e) => !/coronilla/i.test(e.title) && e.title.toLowerCase().includes(dia),
+      (e) => !/coronilla/i.test(e.title) && e.title.toLowerCase().includes(clave),
     );
-    if (!ep) throw new Error(`No hay misterios para ${dia}`);
+    if (!ep) throw new Error(`No hay misterios para ${clave}`);
     return ep;
   };
   return { porNumero, trailer, rosario };
@@ -237,7 +247,11 @@ function loQueToca(fecha, sel) {
     }
   }
 
-  poner("rosario-del-dia", rosario(diaSemana(fecha)), "diario");
+  poner(
+    "rosario-del-dia",
+    rosario(ROSARIO_EXCEPCIONES[fecha]?.misterios ?? diaSemana(fecha)),
+    "diario",
+  );
 
   // Noches impares Oraciones, pares Salmozzzz, cada uno en orden. 29 nov es impar y noviembre
   // tiene 30 días, así que la alternancia no se rompe al cambiar de mes.

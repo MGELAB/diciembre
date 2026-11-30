@@ -16,7 +16,7 @@ Ten a la mano:
 
 **Rama de GitHub.** Mientras el trabajo no se una a `main`, los archivos actualizados están en la rama `claude/elegant-pasteur-d51unf`. En GitHub, elige esa rama en el selector de ramas (arriba a la izquierda de la lista de archivos) antes de abrir cualquier archivo. Si ya se unió a `main`, usa `main`.
 
-**Dirección de la página.** La página asume que vivirá en `https://juandiegonetwork.com/diciembre`. Ese enlace va dentro del mensaje de WhatsApp que manda el botón «Compartir por WhatsApp». Si usan otra dirección, avisa al equipo técnico **antes** de pegar: hay que cambiar `urlPagina` en `src/config.json` y volver a generar el archivo (`npm run build`).
+**Dirección de la página.** La página asume que vivirá en `https://juandiegonetwork.com/diciembre`. Ese enlace va dentro del mensaje de WhatsApp que manda el botón «Compartir por WhatsApp». Si usan otra dirección, avisa al equipo técnico **antes** de pegar: hay que cambiar `urlPagina` en `src/config.json` (es el único lugar: de ahí salen también los correos diarios) y volver a generar los archivos (`npm run build` y `npm run build:correos`).
 
 ## Paso 1. Copiar el contenido del embed
 
@@ -89,6 +89,7 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 - [ ] El botón «Empezar por hoy» baja a la sección «Hoy toca». No debe mandarte al inicio del sitio.
 - [ ] «Hoy toca» muestra la fecha de hoy y el episodio del día.
 - [ ] El botón «Escucha un adelanto» de una tarjeta reproduce audio.
+- [ ] Al dar play aparece el reproductor abajo a la izquierda, completo y sin tapar los botones redondos del sitio (subir y micrófono). Sigue ahí al bajar hasta el pie de la página.
 - [ ] El menú del sitio sigue funcionando y nada de la página lo tapa.
 - [ ] Ve a otra página del sitio con el menú y vuelve a la de diciembre: todo sigue bien (animaciones, «Hoy toca», audio).
 - [ ] El botón «Compartir por WhatsApp» abre WhatsApp con el mensaje y el enlace `https://juandiegonetwork.com/diciembre`.
@@ -98,7 +99,7 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 
 **Ver otro día.** Para revisar cómo se verá «Hoy toca» en otra fecha, agrega `?jd_hoy=` y la fecha al final de la dirección, por ejemplo `https://juandiegonetwork.com/diciembre?jd_hoy=2026-12-12`. Esto se probó en las pruebas automáticas, pero no en Beamly publicado.
 
-**Correo.** Mientras Acumbamail no esté configurado, la sección final no muestra campo de correo; ofrece WhatsApp. Es lo esperado. Ver `docs/guia-acumbamail.md`.
+**Correo.** Mientras Acumbamail no esté configurado, la página no promete correo: «Hoy toca» no trae el botón «¿Te lo mandamos cada mañana?» y el cierre invita a volver cada día y a compartir por WhatsApp. Es lo esperado. Ver `docs/guia-acumbamail.md`.
 
 ## Si algo falla
 
@@ -107,7 +108,7 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 | Se ve el código como texto en la página | Se pegó en un bloque de texto y no en el widget «Embed Code» | Borra ese bloque y pega de nuevo en «Embed Code» |
 | Todo se ve sin estilo: letras de sistema, sin fondo de noche | El widget recortó o quitó el `<style>` del inicio | Vuelve a pegar asegurándote de que el texto empieza con `<!-- Landing` y sigue con `<style>`. Si se repite, usa el plan B |
 | Se ve el contenido pero no se mueve nada, «Hoy toca» no muestra el día y el audio no suena | El JavaScript no corre. Normal en el editor; en la página publicada indica que se cortó el final del código | Revisa en la página publicada. Si sigue igual, vuelve a pegar comprobando que termina en `</script>`. Si se repite, usa el plan B |
-| Las portadas no cargan | El proxy de imágenes de Beamly (`images.beamly.com`) falló | La página cambia sola a la imagen original de Captivate. Recarga una vez. Si siguen sin cargar, avisa al equipo técnico |
+| Las portadas no cargan | El proxy de imágenes de Beamly (`images.beamly.com`) falló | La página prueba sola otra versión más chica del proxy y, si tampoco responde, la imagen original de Captivate. Recarga una vez. Si siguen sin cargar, avisa al equipo técnico |
 | El código se corta al guardar | Posible límite de tamaño del widget (no documentado) | Avisa al equipo técnico. Plan B |
 | «Empezar por hoy» manda al inicio del sitio | Se pegó una versión vieja o editada a mano | Vuelve a copiar `dist/beamly-embed.html` desde la rama correcta |
 | Hay scroll horizontal en el celular | Algún margen de Beamly alrededor del widget | Manda una captura al equipo técnico con el modelo de teléfono |

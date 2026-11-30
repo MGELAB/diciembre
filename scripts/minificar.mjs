@@ -40,6 +40,9 @@ const ANTES_DE_REGEX = new Set([
   "throw",
 ]);
 
+const SIGUE_TRAS = ";{,([=:?&|>";
+const SIGUE_ANTES = "})].,;?:";
+
 export function minificarJs(src) {
   let i = 0;
   const n = src.length;
@@ -70,10 +73,13 @@ export function minificarJs(src) {
   function expresion(j) {
     let k = j;
     let nivel = 1;
+    let previo = "(";
     while (k < n) {
       const c = src[k];
       if (c === "'" || c === '"') k = cadena(k);
       else if (c === "`") k = plantilla(k);
+      // Una «/» tras un operador abre una regex (`${ /a\//.source }`), no un comentario.
+      else if (c === "/" && "(,=:[!&|?{};+-*%<>~^".includes(previo)) k = regex(k);
       else if (c === "/" && src[k + 1] === "/") k = src.indexOf("\n", k);
       else if (c === "/" && src[k + 1] === "*") k = src.indexOf("*/", k) + 2;
       else {
@@ -81,6 +87,7 @@ export function minificarJs(src) {
         else if (c === "}" && --nivel === 0) return k + 1;
         k++;
       }
+      if (!/\s/.test(c)) previo = c === "'" || c === '"' || c === "`" || c === "/" ? "v" : c;
     }
     return k;
   }
@@ -107,6 +114,9 @@ export function minificarJs(src) {
   let salto = false;
   let espacio = false;
   let anterior = "";
+  // Por cada «(» abierto, si va tras if/while/for/with: tras su «)» empieza una sentencia, así
+  // que una «/» ahí abre una regex (`if (x) /a/.test(y)`), no es una división.
+  const parentesis = [];
   while (i < n) {
     const c = src[i];
     if (c === "\n") {
@@ -142,10 +152,14 @@ export function minificarJs(src) {
     tokens.push({ t, salto, espacio });
     salto = false;
     espacio = false;
-    // Tras un valor (literal, «)» o «]») una «/» es división; tras un operador, una regex.
-    const esValor =
-      /^['"`0-9]/.test(t) || (t.startsWith("/") && t.length > 1) || t === ")" || t === "]";
-    anterior = esValor ? "valor" : t;
+    let tras = t;
+    if (t === "(") parentesis.push(/^(if|while|for|with)$/.test(anterior));
+    else if (t === ")") tras = parentesis.pop() ? "" : "valor";
+    // Tras un valor (literal, «)» o «]») una «/» es división; tras un operador, una regex. Los
+    // nombres se guardan tal cual: no están en ANTES_DE_REGEX salvo las palabras clave.
+    else if (/^['"`0-9]/.test(t) || (t.startsWith("/") && t.length > 1) || t === "]")
+      tras = "valor";
+    anterior = tras;
     i = fin;
   }
 
@@ -155,9 +169,13 @@ export function minificarJs(src) {
     if (k > 0) {
       const prev = out[out.length - 1];
       const sig = t[0];
-      if (s) out += "\n";
-      else if (e && ID.test(prev) && ID.test(sig)) out += " ";
-      else if (e && ((prev === "+" && sig === "+") || (prev === "-" && sig === "-"))) out += " ";
+      // El salto de línea solo se conserva donde la inserción automática de «;» podría usarlo:
+      // tras «;{,([=:?&|>» o antes de «})].,;?:» la sentencia sigue igual sin él.
+      const sobra = s && (SIGUE_TRAS.includes(prev) || SIGUE_ANTES.includes(sig));
+      if (s && !sobra) out += "\n";
+      else if ((e || s) && ID.test(prev) && ID.test(sig)) out += " ";
+      else if ((e || s) && ((prev === "+" && sig === "+") || (prev === "-" && sig === "-")))
+        out += " ";
     }
     out += t;
   }

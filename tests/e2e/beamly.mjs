@@ -4,13 +4,21 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { apilar, cargarPlaywright, crearRegistro, guardarReducida } from "./comun.mjs";
+import {
+  apilar,
+  cargarPlaywright,
+  crearRegistro,
+  guardarReducida,
+  medirReproductor,
+  playCerca,
+} from "./comun.mjs";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const embed = readFileSync(join(RAIZ, "dist/beamly-embed.html"), "utf8");
 const marcado = embed.replace(/<script>[\s\S]*<\/script>\s*$/, "");
 const codigo = embed.match(/<script>([\s\S]*)<\/script>\s*$/)[1];
 const URLS = ["https://juandiegonetwork.com/nosotros", "https://juandiegonetwork.com/contacto"];
+const CAPTURAS_EXTRA = process.env.JD_CAPTURAS || "";
 
 const { chromium } = await cargarPlaywright();
 const r = crearRegistro();
@@ -157,31 +165,43 @@ for (const ancho of [1440, 390]) {
     `${ancho}: el título de «Hoy toca» queda debajo del encabezado sticky (${salto.h2} ≥ ${salto.cab})`,
   );
 
-  // El reproductor no tapa los botones flotantes de Beamly.
+  // B1. El reproductor es fijo: tras pulsar play desde cualquier punto queda completo en la vista,
+  // nada del sitio lo tapa y no toca los botones flotantes (.voice-btn, .scroll-to-top). Antes era
+  // sticky y el overflow:hidden de app-page-template lo dejaba a miles de píxeles.
   await pagina.evaluate(() => {
     HTMLMediaElement.prototype.play = function () {
       this.dispatchEvent(new Event("play"));
       return Promise.resolve();
     };
   });
-  await pagina.click("#jdn-dic article [data-jd-play]");
-  await pagina.waitForTimeout(500);
-  const choque = await pagina.evaluate(() => {
-    const rep = document.querySelector("#jdn-dic [role='region'][aria-label]:not([tabindex])");
-    const reproductor = [...document.querySelectorAll("#jdn-dic [role='region']")].find(
-      (e) => getComputedStyle(e).position === "sticky",
+  const selRep = "#jdn-dic > [role='region']";
+  for (const [donde, fraccion] of [
+    ["el inicio", 0.12],
+    ["media página", 0.5],
+    ["el final", 0.97],
+  ]) {
+    await pagina.evaluate(playCerca, ["#jdn-dic [data-jd-play], #jdn-dic [data-jd-ep]", fraccion]);
+    await pagina.waitForTimeout(600);
+    const m = await pagina.evaluate(medirReproductor, [selRep, ".voice-btn, .scroll-to-top"]);
+    r.ok(
+      m.visible && m.dentro && m.encima && m.pos === "fixed",
+      `${ancho}: play desde ${donde}, reproductor completo y visible (${m.caja} en ${m.vista})`,
     );
-    const a = (reproductor || rep).getBoundingClientRect();
-    const flotantes = [...document.querySelectorAll(".voice-btn, .scroll-to-top")].map((e) =>
-      e.getBoundingClientRect(),
+    r.ok(
+      m.flotantes > 0 && !m.choca,
+      `${ancho}: el reproductor no toca los ${m.flotantes} botones flotantes del sitio`,
     );
-    return flotantes.some(
-      (b) =>
-        b.width &&
-        !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom),
-    );
-  });
-  r.ok(!choque, `${ancho}: el reproductor no tapa los botones flotantes de Beamly`);
+    if (CAPTURAS_EXTRA && fraccion === 0.5)
+      await pagina.screenshot({ path: join(CAPTURAS_EXTRA, `beamly-reproductor-${ancho}.png`) });
+  }
+  // Al bajar hasta el pie del sitio sigue a la vista.
+  await pagina.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await pagina.waitForTimeout(600);
+  const alPie = await pagina.evaluate(medirReproductor, [selRep, ".voice-btn, .scroll-to-top"]);
+  r.ok(
+    alPie.dentro && alPie.encima && !alPie.choca,
+    `${ancho}: con el pie del sitio a la vista, el reproductor sigue visible`,
+  );
 
   const nuestros = errores.filter(
     (e) =>

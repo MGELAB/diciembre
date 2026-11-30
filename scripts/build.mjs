@@ -29,8 +29,13 @@ const PREFIJOS = [
 const hex = (n) => Math.round(n).toString(16).padStart(2, "0");
 
 export function minificarCss(css) {
+  // Cadenas y url(…) se apartan antes de minificar y se devuelven intactas al final: dentro de
+  // ellas «0.5» o «, » son parte de un nombre de archivo o de un texto, no de un valor CSS.
+  const apartados = [];
+  const apartar = (m) => `\uE000${apartados.push(m) - 1}\uE000`;
   return css
     .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|"[^"]*"|'[^']*'/g, apartar)
     .replace(/\s+/g, " ")
     .replace(/\s*([{};,>])\s*/g, "$1")
     .replace(/: /g, ":")
@@ -40,16 +45,18 @@ export function minificarCss(css) {
       (_m, r, g, b, a) => `#${hex(r)}${hex(g)}${hex(b)}${+a >= 1 ? "" : hex(a * 255)}`,
     )
     .replace(/([\s:,(-])0\.(\d)/g, "$1.$2")
-    .trim();
+    .trim()
+    .replace(/\uE000(\d+)\uE000/g, (_m, i) => apartados[i]);
 }
 
 const minificarHtml = (html) => html.replace(/>\s*\n\s*</g, "><").replace(/\n\s*/g, " ");
 
 // Acorta los nombres de clase (y de keyframes e ids) del embed manteniendo el prefijo jd-.
-// Solo cambia tokens que empiezan por «jd-» y no van precedidos de letra o guion, así que no
-// toca data-jd-*, --jd-* ni URL. Los más usados reciben los nombres más cortos.
+// Solo cambia tokens que empiezan por «jd-» y no van precedidos de letra, guion o «/», así que
+// no toca data-jd-*, --jd-* ni rutas de URL (…/jd-foto.png). Los más usados reciben los nombres
+// más cortos.
 export function acortarClases(partes) {
-  const re = /(?<![\w-])jd-[a-z0-9-]*[a-z0-9]/g;
+  const re = /(?<![\w/-])jd-[a-z0-9-]*[a-z0-9]/g;
   const cuenta = new Map();
   for (const p of partes)
     for (const m of p.matchAll(re)) cuenta.set(m[0], (cuenta.get(m[0]) || 0) + 1);
@@ -128,13 +135,18 @@ function libHoy() {
 }
 
 function scriptCliente({ datos, config, textos, modo }) {
+  const embed = modo === "embed";
   const app = leer("src/app.js");
   // El objeto marcado con /* @jd:inyectar */ se sustituye entero (el formateador puede partirlo).
   const marca = /\/\* @jd:inyectar \*\/ \{[^}]*\}/;
   if (!marca.test(app)) throw new Error("No encuentro el punto de inyección en src/app.js");
+  // Solo el embed necesita las fuentes (si el sitio no las tuviera) y la URL de Vercel (copias
+  // locales de las portadas como segundo respaldo del proxy de Beamly).
   const iny = `{ datos: ${JSON.stringify(datos)}, config: ${JSON.stringify({
     modo,
     acumbamail: config.acumbamail,
+    fuentes: embed ? FUENTES : undefined,
+    v: embed ? (config.urlVercel || "").replace(/\/+$/, "") || undefined : undefined,
   })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna })}, hoy: ${libHoy()} }`;
   const js = minificarJs(app.replace(marca, () => iny));
   new Script(js); // Falla el build si el minificado rompió la sintaxis.
@@ -144,7 +156,18 @@ function scriptCliente({ datos, config, textos, modo }) {
 export function construir({ config, salida = join(RAIZ, "dist"), silencioso = false } = {}) {
   const cfg = config || leerJson("src/config.json");
   const contenido = leerJson("src/data/contenido.json");
-  const { podcasts } = leerJson("src/data/podcasts.json");
+  const datosPodcasts = leerJson("src/data/podcasts.json");
+  // Enlaces de Spotify que abren podcasts de otros autores: nunca se publican, aunque alguien los
+  // vuelva a copiar de docs/research/podcasts-fuente.json (ver spotifyExcluido en podcasts.json).
+  const ajenos = new Set(Object.values(datosPodcasts.spotifyExcluido?.enlaces || {}));
+  const podcasts = datosPodcasts.podcasts.map((p) =>
+    ajenos.has(p.enlaces.spotify)
+      ? {
+          ...p,
+          enlaces: Object.fromEntries(Object.entries(p.enlaces).filter(([k]) => k !== "spotify")),
+        }
+      : p,
+  );
   const calendario = leerJson("src/data/calendario.json");
   const porId = Object.fromEntries(podcasts.map((p) => [p.id, p]));
   // Al cliente solo van los textos que app.js usa de verdad.
@@ -173,8 +196,10 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
   // 1. Embed para Beamly (con nombres de clase acortados para quedar bajo 150 KB)
   const embed = pieza("embed");
   const corto = acortarClases([css, embed.html, embed.js]);
+  // Sin @import de fuentes: bloquearía el render y el sitio ya carga Alegreya y Montserrat. Si
+  // faltaran, app.js las pide sin bloquear.
   const embedHtml = `<!-- Landing «Prepárate este diciembre con JDN». Pegar completo en el widget «Embed Code» de Beamly. Generado por scripts/build.mjs: no editar a mano. -->
-<style>@import url("${FUENTES}");${corto.aplicar(css)}</style>
+<style>${corto.aplicar(css)}</style>
 ${corto.aplicar(embed.html)}
 <script>${corto.aplicar(embed.js)}</script>
 `;
@@ -208,7 +233,7 @@ ${base ? `<meta property="og:url" content="${esc(base)}/">\n` : ""}<meta name="t
 <link rel="icon" href="assets/jdn-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${FUENTES}">
+<link rel="stylesheet" href="${FUENTES}" data-jd-fuentes>
 <style>
 html{background:#0b2a33}body{margin:0;background:#0b2a33}
 .jd-pagina-cabeza,.jd-pagina-pie{font-family:Montserrat,system-ui,sans-serif;background:#feffec;color:#232322}
@@ -243,7 +268,7 @@ ${pagina.html}
 <div id="jdn-dic-iframe-caja" style="width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:#0b2a33">
 <iframe id="jdn-dic-iframe" src="${esc(urlIframe || "about:blank")}" title="${esc(contenido.hero.titulo)}" loading="eager" allow="autoplay" style="display:block;width:100%;height:4200px;border:0"></iframe>
 </div>
-<script>(() => {const f = document.getElementById("jdn-dic-iframe");if (!f) return;let origen = "";try {origen = new URL(f.src).origin;} catch (_e) {return;}window.addEventListener("message", (e) => {if (e.origin !== origen || !e.data || e.data.tipo !== "jdn-dic-alto") return;const alto = Number(e.data.alto);if (alto > 200 && alto < 60000) f.style.height = alto + "px";});})();</script>
+<script>(() => {const f = document.getElementById("jdn-dic-iframe");if (!f) return;let origen = "";try {origen = new URL(f.src).origin;} catch (_e) {return;}window.addEventListener("message", (e) => {if (e.origin !== origen || !e.data || e.data.tipo !== "jdn-dic-alto") return;const alto = Number(e.data.alto);if (alto > 200 && alto < 60000) f.style.height = alto + "px";});const vista = () => {if (f.contentWindow) f.contentWindow.postMessage({ tipo: "jdn-dic-vista", fin: Math.round(window.innerHeight - f.getBoundingClientRect().top) }, origen);};window.addEventListener("scroll", vista, { passive: true });window.addEventListener("resize", vista);f.addEventListener("load", vista);})();</script>
 `;
   writeFileSync(join(salida, "beamly-iframe.html"), iframeHtml);
 

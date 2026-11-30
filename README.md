@@ -65,14 +65,14 @@ Esto muestra la versión Vercel. Para ver «Hoy toca» de otro día, agrega `?jd
 | `acumbamail.extraFields` | Campos adicionales que el formulario exija, como pares nombre y valor | `{}` |
 | `acumbamail.dobleOptIn` | Debe coincidir con la lista. Si es `true`, el mensaje de éxito pide confirmar desde el correo | `true` |
 | `privacyUrl` | Dirección del aviso de privacidad, enlazada junto a la casilla de consentimiento | vacío |
-| `urlPagina` | Dirección pública de la página. Va dentro del mensaje de WhatsApp | `https://juandiegonetwork.com/diciembre` |
-| `urlVercel` | Dirección de la versión en Vercel, si se publica. Hace absoluta la imagen para redes y activa el plan B iframe | vacío |
+| `urlPagina` | Dirección pública de la página. Va dentro del mensaje de WhatsApp y en el pie de los correos diarios. Es la única fuente | `https://juandiegonetwork.com/diciembre` |
+| `urlVercel` | Dirección de la versión en Vercel, si se publica. Hace absoluta la imagen para redes, activa el plan B iframe y da al embed un segundo respaldo de portadas (las copias locales de `assets/covers/`) | vacío |
 
-Mientras `uuid`, `formId` o `privacyUrl` estén vacíos, **la página no muestra el campo de correo** y ofrece WhatsApp.
+Mientras `uuid`, `formId` o `privacyUrl` estén vacíos, **la página no promete ningún correo**: no muestra el campo, quita el botón «¿Te lo mandamos cada mañana?» de «Hoy toca» y el cierre dice «Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.», con el botón de WhatsApp.
 
 **Después de cambiar cualquier campo hay que correr `npm run build`**, commitear `dist/` y volver a pegar `dist/beamly-embed.html` en Beamly.
 
-Nota: el enlace de la página que llevan los correos diarios sale de `urlPagina` en `src/data/contenido.json`, no de `src/config.json`. Si cambia la dirección, hay que cambiarla en los dos y correr también `npm run build:correos`.
+Si cambia `urlPagina`, corre también `npm run build:correos`: el pie de los correos diarios la toma del mismo `src/config.json`.
 
 ## Cómo se publica
 

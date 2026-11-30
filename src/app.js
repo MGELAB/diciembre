@@ -144,7 +144,8 @@
     raiz.classList.add("jd-js");
     if (enIframe) raiz.setAttribute("data-jd-iframe", "");
 
-    const fecha = (() => {
+    // Se recalcula al volver a la pestaña: quien la deja abierta de un día para otro ve lo de hoy.
+    const calcularFecha = () => {
       let f = raiz.getAttribute("data-jd-hoy");
       try {
         const q = new URLSearchParams(window.location.search).get("jd_hoy");
@@ -153,7 +154,8 @@
         // Sin URLSearchParams se usa la fecha real.
       }
       return f && /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : HOY.fechaLocalISO(new Date());
-    })();
+    };
+    let fecha = calcularFecha();
 
     // Ancho completo aunque el contenedor de Beamly sea angosto, sin scroll horizontal.
     function ajustarAncho() {
@@ -168,14 +170,62 @@
     }
     ajustarAncho();
 
-    // Portadas: si el proxy de Beamly falla, se usa la URL directa que va dentro de la del proxy.
+    // Fuentes: el sitio ya carga Alegreya y Montserrat. Solo si falta alguna se pide a Google
+    // Fonts, sin bloquear el render y una sola vez. No basta document.fonts.check: devuelve true
+    // cuando la familia no está declarada en ninguna @font-face.
+    if (CONFIG.fuentes && document.fonts && !document.querySelector("link[data-jd-fuentes]")) {
+      const caras = [];
+      document.fonts.forEach((c) => {
+        caras.push([c.family.replace(/["']/g, ""), c.style, c.weight]);
+      });
+      const hay = (familia, estilo, peso) =>
+        caras.some(([f, e, p]) => {
+          const [min, max] = String(p).split(" ").map(Number);
+          return f === familia && e === estilo && peso >= min && peso <= (max || min);
+        });
+      if (
+        !(
+          hay("Alegreya", "normal", 400) &&
+          hay("Alegreya", "normal", 700) &&
+          hay("Alegreya", "italic", 400) &&
+          hay("Montserrat", "normal", 400) &&
+          hay("Montserrat", "normal", 700)
+        )
+      ) {
+        const l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = CONFIG.fuentes;
+        l.setAttribute("data-jd-fuentes", "");
+        document.head.appendChild(l);
+      }
+    }
+
+    // Portadas: si el proxy de Beamly falla, 1) el mismo proxy con ?w=296, la variante que usa el
+    // propio sitio y que suele estar en caché (o la copia local de Vercel si hay config.v), y
+    // 2) solo entonces el original de Captivate, que pesa mucho más.
+    const original = (src) => {
+      const i = src.indexOf("/fetch/");
+      return i < 0 ? "" : decodeURIComponent(src.slice(i + 7).split("?")[0]);
+    };
+    const idPortada = {};
+    $$(".jd-cinta-1 [data-jd-id] img").forEach((img) => {
+      idPortada[original(img.getAttribute("src") || "")] =
+        img.parentNode.getAttribute("data-jd-id");
+    });
     const respaldo = (img) => {
       const src = img.getAttribute("src") || "";
-      const i = src.indexOf("/fetch/");
-      if (i < 0 || img.getAttribute("data-jd-respaldo")) return;
-      img.setAttribute("data-jd-respaldo", "1");
+      const orig = img.getAttribute("data-jd-o") || original(src);
+      const paso = +img.getAttribute("data-jd-r");
+      if (!orig || paso > 1) return;
+      img.setAttribute("data-jd-o", orig);
+      img.setAttribute("data-jd-r", paso + 1);
       img.removeAttribute("srcset");
-      img.src = decodeURIComponent(src.slice(i + 7).split("?")[0]);
+      const local = CONFIG.v && idPortada[orig];
+      img.src = paso
+        ? orig
+        : local
+          ? `${CONFIG.v}/assets/covers/${local}.webp`
+          : `${src.split("?")[0]}?w=296`;
     };
     escuchar(
       raiz,
@@ -335,6 +385,17 @@
 
     // REPRODUCTOR único
     const rep = $(".jd-reproductor");
+    // Plan B (Vercel dentro de un iframe en Beamly): el iframe es tan alto como la página, así que
+    // «fixed» quedaría al final. La página madre avisa dónde termina la parte visible del iframe.
+    if (enIframe)
+      escuchar(window, "message", (e) => {
+        const fin = e.data && e.source === window.parent && e.data.tipo === "jdn-dic-vista";
+        if (fin)
+          raiz.style.setProperty(
+            "--jd-vista",
+            `${Math.max(90, Math.min(+e.data.fin || 0, raiz.offsetHeight))}px`,
+          );
+      });
     let audio = null;
     let sonando = null;
     let origen = null;
@@ -383,7 +444,11 @@
       origen = boton || null;
       const p = podcast(info.pid);
       const img = $(".jd-rep-portada", rep);
-      if (img && p.portada) img.src = p.portada;
+      if (img && p.portada) {
+        img.removeAttribute("data-jd-r");
+        img.removeAttribute("data-jd-o");
+        img.src = p.portada;
+      }
       $(".jd-rep-prog", rep).textContent = p.corto;
       $(".jd-rep-titulo", rep).textContent = info.titulo;
       const barra = $(".jd-rep-barra", rep);
@@ -807,7 +872,15 @@
       ioHero.observe(hero);
       limpiezas.push(() => ioHero.disconnect());
     }
-    escuchar(document, "visibilitychange", actualizarPausa);
+    escuchar(document, "visibilitychange", () => {
+      actualizarPausa();
+      const nueva = calcularFecha();
+      if (!document.hidden && nueva !== fecha) {
+        fecha = nueva;
+        renderHoy();
+        marcarFecha();
+      }
+    });
     actualizarPausa();
 
     // EL HILO DORADO: un trazo continuo del hero al sol que se dibuja con el scroll.
@@ -997,14 +1070,15 @@
       };
     })();
 
-    // Amanecer: la luz del alba crece al bajar por «¿Por dónde empezar?».
+    // Amanecer: la luz del alba crece al bajar por «¿Por dónde empezar?». La misma intensidad
+    // pinta el arranque de «Compartir» (--jd-amanece), así la unión no tiene costura.
     const alba = $(".jd-alba-luz");
     function amanecer() {
       if (!alba || quieto) return;
       const r = alba.getBoundingClientRect();
       const v = window.innerHeight;
       const avance = Math.min(1, Math.max(0, (v - r.top) / (r.height + v * 0.4)));
-      alba.style.opacity = (0.15 + avance * 0.85).toFixed(3);
+      raiz.style.setProperty("--jd-amanece", (0.15 + avance * 0.85).toFixed(3));
     }
 
     let pendienteScroll = 0;
@@ -1076,6 +1150,7 @@
     // FORMULARIO (solo existe en el HTML cuando la configuración está completa).
     const form = $("[data-jd-form]");
     if (form) {
+      form.hidden = false;
       const A = CONFIG.acumbamail;
       const msg = $(".jd-form-msg", form);
       const enviar = $(".jd-enviar", form);
@@ -1128,9 +1203,12 @@
         enviar.disabled = true;
         enviar.textContent = T.enviando;
         aviso("", false);
+        // Sin respuesta en 12 s se corta y se ofrece la página alojada, igual que ante un error.
+        const corte = "AbortController" in window ? new AbortController() : null;
+        const plazo = setTimeout(() => corte?.abort(), 12000);
         fetch(
           `https://acumbamail.com/newform/js/subscribe/${encodeURIComponent(A.uuid)}/${encodeURIComponent(A.formId)}/`,
-          { method: "POST", body: cuerpo },
+          { method: "POST", body: cuerpo, signal: corte?.signal },
         )
           .then((r) => r.json())
           .then((res) => {
@@ -1148,6 +1226,7 @@
             aviso(T.error, true, true);
           })
           .then(() => {
+            clearTimeout(plazo);
             enviar.disabled = false;
             enviar.textContent = textoBoton;
           });
@@ -1171,8 +1250,10 @@
   }
 
   // Inicio idempotente: el script puede ejecutarse cero, una o dos veces, antes o después del DOM.
+  // Si el HTML tarda (hidratación lenta), se sigue buscando hasta 60 s con espera creciente.
   function arrancar() {
-    let intentos = 0;
+    let espera = 250;
+    let total = 0;
     let sondeo = 0;
     const probar = () => {
       const r = document.getElementById("jdn-dic");
@@ -1180,16 +1261,19 @@
       if (!r.hasAttribute("data-jd-init")) iniciar(r);
       return true;
     };
+    const otraVez = () => {
+      if (probar() || total > 60000) return;
+      total += espera;
+      sondeo = setTimeout(otraVez, espera);
+      espera = Math.min(espera * 1.5, 5000);
+    };
     if (probar()) return;
-    sondeo = setInterval(() => {
-      intentos++;
-      if (probar() || intentos > 40) clearInterval(sondeo);
-    }, 250);
+    otraVez();
     if (document.readyState === "loading")
       document.addEventListener(
         "DOMContentLoaded",
         () => {
-          if (probar()) clearInterval(sondeo);
+          if (probar()) clearTimeout(sondeo);
         },
         { once: true },
       );

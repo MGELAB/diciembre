@@ -27,7 +27,6 @@
   --jd-brillo-portada: 0 30px 70px -24px rgba(242, 196, 61, 0.45);
   --jd-borde-portada: 1px solid rgba(242, 196, 61, 0.35);
 
-  container: jdn / inline-size;
   position: relative;
   z-index: 0;
   isolation: isolate;
@@ -49,6 +48,17 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Las container queries miden este envoltorio, no la raíz: un `container` en la raíz anclaría a
+   ella el reproductor fijo en Safari. */
+#jdn-dic .jd-lienzo {
+  container: jdn / inline-size;
+}
+
+/* Botones de salto: sin la raíz activa serían botones muertos. */
+#jdn-dic:not(.jd-js) [data-jd-ir] {
+  visibility: hidden;
 }
 
 #jdn-dic[data-jd-modo="pagina"],
@@ -1721,12 +1731,14 @@
   bottom: 0;
   left: 0;
   z-index: 0;
+  /* Misma elipse (en px de alto) y misma intensidad que el arranque de «Compartir»: centrada en
+     la unión, el brillo sigue igual a ambos lados y no hay costura. */
   background: radial-gradient(
-    ellipse 70% 45% at 50% 105%,
+    ellipse 70% 420px at 50% calc(100% + 40px),
     rgba(255, 196, 160, 0.55),
     rgba(232, 165, 152, 0) 70%
   );
-  opacity: var(--jd-alba, 0.6);
+  opacity: var(--jd-amanece, 0.6);
   pointer-events: none;
 }
 
@@ -1903,6 +1915,11 @@
   font-size: 14px;
 }
 
+/* Crema y no oro: abajo en móvil el fondo ya clarea y el oro no llega a 4.5:1. */
+#jdn-dic .jd-resultado-otro .jd-enlace {
+  color: var(--jd-crema);
+}
+
 #jdn-dic .jd-resultado-otro .jd-mini {
   width: 40px;
   height: 40px;
@@ -1913,15 +1930,22 @@
 #jdn-dic .jd-compartir {
   position: relative;
   padding: 80px 0 96px;
-  background: linear-gradient(
-    180deg,
-    #6b3f6e 0%,
-    #d58d97 10%,
-    var(--jd-alba) 26%,
-    #f3c9b8 62%,
-    #fbf1d8 88%,
-    var(--jd-crema) 100%
-  );
+  background:
+    radial-gradient(
+      ellipse 70% 420px at 50% -40px,
+      rgba(255, 196, 160, calc(0.55 * var(--jd-amanece, 0.6))),
+      rgba(232, 165, 152, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      #6b3f6e 0,
+      #a3647f 90px,
+      #d58d97 180px,
+      var(--jd-alba) 30%,
+      #f3c9b8 62%,
+      #fbf1d8 88%,
+      var(--jd-crema) 100%
+    );
   color: var(--jd-tinta);
 }
 
@@ -1939,7 +1963,7 @@
   margin: 18px auto 30px;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--jd-pizarra);
+  color: var(--jd-tinta);
 }
 
 #jdn-dic .jd-burbuja {
@@ -1975,15 +1999,16 @@
   margin-top: 30px;
   font-size: 14px;
   line-height: 1.6;
-  color: var(--jd-pizarra);
+  color: var(--jd-tinta);
 }
 
 #jdn-dic .jd-redes strong {
   font-weight: 700;
 }
 
+/* Más oscuro que --jd-oliva-texto: sobre el rosa del alba este no llegaba a 4.5:1. */
 #jdn-dic .jd-hashtag {
-  color: var(--jd-oliva-texto);
+  color: #575604;
 }
 
 #jdn-dic .jd-redes-iconos {
@@ -2087,25 +2112,13 @@
   color: var(--jd-pizarra);
 }
 
-#jdn-dic .jd-cta-alterno {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 22px 16px;
-  border: 1px solid rgba(152, 150, 6, 0.35);
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 20px 40px -28px rgba(35, 35, 34, 0.45);
+#jdn-dic .jd-cta-alterno,
+#jdn-dic .jd-form-alojado {
+  margin-top: 4px;
 }
 
-#jdn-dic .jd-cta-alterno .jd-btn {
-  padding-inline: 22px;
-}
-
-#jdn-dic .jd-cta-alterno p {
-  margin-bottom: 18px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--jd-pizarra);
+#jdn-dic.jd-js .jd-form-alojado {
+  display: none;
 }
 
 #jdn-dic .jd-form {
@@ -2271,18 +2284,19 @@
   color: var(--jd-pizarra);
 }
 
-/* Reproductor único: sticky dentro de #jdn-dic, nunca fixed (plan D2) */
+/* Reproductor único, fijo abajo a la izquierda (plan D2). No puede ser sticky: en Beamly
+   app-page-template tiene overflow:hidden y el sticky quedaría a miles de píxeles. Con 300 px en
+   móvil no toca los botones flotantes del sitio (empiezan en x≈325 con 390 de ancho). */
 #jdn-dic .jd-reproductor {
-  position: sticky;
+  position: fixed;
   bottom: 14px;
+  left: 14px;
   z-index: 40;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px 36px;
   align-items: center;
   gap: 10px;
-  width: calc(100% - 104px);
-  max-width: 600px;
-  margin: 0 0 14px 14px;
+  width: min(300px, calc(100vw - 28px));
   padding: 8px 8px 8px 10px;
   border: 1px solid rgba(242, 196, 61, 0.55);
   border-radius: 20px;
@@ -2291,6 +2305,27 @@
   backdrop-filter: blur(16px);
   box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
   color: var(--jd-crema);
+}
+
+@media (min-width: 640px) {
+  #jdn-dic .jd-reproductor {
+    width: 440px;
+  }
+}
+
+/* En Vercel no hay botones flotantes: centrado abajo. */
+#jdn-dic[data-jd-modo="pagina"] .jd-reproductor {
+  left: 50%;
+  width: min(600px, calc(100vw - 28px));
+  transform: translateX(-50%);
+}
+
+/* Plan B: Vercel dentro de un iframe tan alto como la página. app.js recibe de la página madre
+   dónde termina la parte visible (--jd-vista) y el reproductor se apoya ahí. */
+#jdn-dic[data-jd-modo="pagina"][data-jd-iframe] .jd-reproductor {
+  top: calc(var(--jd-vista, 100vh) - 14px);
+  bottom: auto;
+  transform: translate(-50%, -100%);
 }
 
 #jdn-dic .jd-rep-portada {
@@ -2835,11 +2870,6 @@
     width: 56px;
     height: 56px;
     border-radius: 14px;
-  }
-
-  #jdn-dic .jd-reproductor {
-    width: min(600px, calc(100% - 48px));
-    margin: 0 auto 16px;
   }
 }
 

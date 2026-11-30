@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const calendario = JSON.parse(readFileSync(join(RAIZ, "src/data/calendario.json"), "utf8"));
 const podcasts = JSON.parse(readFileSync(join(RAIZ, "src/data/podcasts.json"), "utf8")).podcasts;
-const contenido = JSON.parse(readFileSync(join(RAIZ, "src/data/contenido.json"), "utf8"));
+// Única fuente de la dirección pública de la página: src/config.json (también la usa WhatsApp).
+const config = JSON.parse(readFileSync(join(RAIZ, "src/config.json"), "utf8"));
 const nombre = Object.fromEntries(podcasts.map((p) => [p.id, p.titulo]));
 
 // La lista arranca el 30 nov; el primer envío programable es el 1 dic.
@@ -178,7 +179,7 @@ function markdown(lista) {
     "- «Fuera del tope» lista lo que también toca ese día pero no cabe en el correo; sirve para decidir si se cambia alguna prioridad.",
     "- Columna «Propuesta editorial»: asignaciones de Las Aventuras de Juan Diego, Here Is Told y Secretos del Tepeyac que el equipo debe confirmar.",
     `- Todos los enlaces llevan \`${UTM}\`.`,
-    `- Enlace de la página para el pie del correo: ${conUtm(contenido.urlPagina)}`,
+    `- Enlace de la página para el pie del correo: ${conUtm(config.urlPagina)}`,
     "- Plantilla HTML: `email/plantilla-diaria.html`. Sus huecos `{{…}}` se llenan con las columnas del CSV (`encabezado`, `fecha_larga`, `asunto`, `preencabezado` y los episodios).",
     "- Consumo estimado de envíos: suscriptores × días que faltan. Ejemplo: 500 suscriptores el 1 dic × 25 correos = 12,500 envíos. El gasto es de la cuenta de JDN en Acumbamail y lo decide el equipo.",
     "",

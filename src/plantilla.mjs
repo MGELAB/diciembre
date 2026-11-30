@@ -84,13 +84,18 @@ export function crearPlantilla(ctx) {
   const P = T.delPlan;
   const E = T.estados;
   const esPagina = modo === "pagina";
+  const A = config.acumbamail;
+  // El correo diario solo se ofrece cuando el formulario está configurado de verdad (plan D6).
+  const conCorreo = Boolean(A.uuid && A.formId && config.privacyUrl);
+  const formularioAlojado = `https://acumbamail.com/newform/web/${encodeURIComponent(A.uuid)}/${encodeURIComponent(A.formId)}/`;
 
   // UTM solo en la versión Vercel y solo hacia juandiegonetwork.com (plan D4).
   const url = (u) => {
     if (!esPagina || !/^https:\/\/juandiegonetwork\.com\//.test(u)) return u;
     return u + (u.includes("?") ? "&" : "?") + UTM;
   };
-  const externo = (u) => (/^https:\/\/juandiegonetwork\.com\//.test(u) ? "" : ` target="_blank"`);
+  const NUEVA = ` target="_blank" rel="noopener"`;
+  const externo = (u) => (/^https:\/\/juandiegonetwork\.com\//.test(u) ? "" : NUEVA);
   const enlace = (u, clase, cuerpo, extra = "") =>
     `<a class="${clase}" href="${esc(url(u))}"${externo(u)}${extra}>${cuerpo}</a>`;
 
@@ -178,7 +183,7 @@ ${img(pod, { w: 320, clase: "jd-hoy-portada", lado: 120 })}
 </div>
 </div>
 <div class="jd-hoy-pie">
-${ir("cta", "jd-btn jd-btn-linea jd-btn-chico", esc(P.hoyMandar))}
+${conCorreo ? ir("cta", "jd-btn jd-btn-linea jd-btn-chico", esc(P.hoyMandar)) : ""}
 <a class="jd-hoy-tarde" href="${esc(url(ep.enlace))}">${esc(P.hoyTarde)}</a>
 </div>
 </div>
@@ -249,6 +254,7 @@ ${accesos(p)}
 
   function estacion(b) {
     const n = b.numero;
+    const estacionN = S.estacion.replace("{n}", n);
     const motivo = n === 1 ? corona(semanaInicial) : MOTIVOS[n]();
     const carrusel = b.podcasts.length >= 3;
     const puntos = carrusel
@@ -258,10 +264,10 @@ ${accesos(p)}
 <div class="jd-int jd-estacion-int">
 <span class="jd-riel" aria-hidden="true"></span>
 <header class="jd-estacion-cabeza">
-<div class="jd-insignia" aria-hidden="true"><span class="jd-insignia-num">0${n}</span><span class="jd-insignia-pildora">Estación ${n}</span></div>
+<div class="jd-insignia" aria-hidden="true"><span class="jd-insignia-num">0${n}</span><span class="jd-insignia-pildora">${esc(estacionN)}</span></div>
 <div class="jd-estacion-textos">
 <p class="jd-rotulo">${esc(S.rotulosEstacion[n])}</p>
-<h2 class="jd-h2 jd-h2-estacion" id="jd-e${n}-t" tabindex="-1"><span class="jd-oculto">Estación ${n}: </span>${esc(b.titulo)}</h2>
+<h2 class="jd-h2 jd-h2-estacion" id="jd-e${n}-t" tabindex="-1"><span class="jd-oculto">${esc(estacionN)}: </span>${esc(b.titulo)}</h2>
 <p class="jd-entrada">${esc(b.entrada)}</p>
 </div>
 <div class="jd-motivo-caja">${motivo}</div>
@@ -276,20 +282,23 @@ ${puntos}
 
   function empezar() {
     const D = contenido.dondeEmpezar;
+    // Columna «Escucha» con el texto literal del brief; cada nombre enlaza a su podcast, en el
+    // mismo orden que f.podcasts («Salmozzzz u Oraciones de la noche» → salmozzzz, oraciones…).
+    const escucha = (f) => {
+      const partes = f.escucha.split(/( · | u )/);
+      const nombres = partes.filter((_, i) => i % 2 === 0);
+      if (nombres.length !== f.podcasts.length)
+        throw new Error(`«${f.escucha}» no cuadra con ${f.podcasts.join(", ")}`);
+      return partes
+        .map((t, i) => {
+          if (i % 2) return esc(t);
+          const p = porId[f.podcasts[i / 2]];
+          return enlace(p.enlacePrincipal, "jd-enlace", esc(t), lang(p));
+        })
+        .join("");
+    };
     const filas = D.filas
-      .map(
-        (f) =>
-          `<tr><td>${esc(f.si)}</td><td>${f.podcasts
-            .map((id) =>
-              enlace(
-                porId[id].enlacePrincipal,
-                "jd-enlace",
-                esc(porId[id].titulo),
-                lang(porId[id]),
-              ),
-            )
-            .join(" · ")}</td></tr>`,
-      )
+      .map((f) => `<tr><td>${esc(f.si)}</td><td>${escucha(f)}</td></tr>`)
       .join("");
     const opciones = D.filas
       .map(
@@ -324,43 +333,44 @@ ${puntos}
 <div class="jd-int jd-compartir-int">
 <h2 class="jd-h2" id="jd-compartir-t">${esc(C.titulo)}</h2>
 <p class="jd-compartir-p">${esc(C.texto)}</p>
-<a class="jd-btn jd-btn-oliva jd-btn-grande" href="${esc(whatsapp)}" target="_blank" data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(C.boton)}</span></a>
+<a class="jd-btn jd-btn-oliva jd-btn-grande" href="${esc(whatsapp)}"${NUEVA} data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(C.boton)}</span></a>
 <blockquote class="jd-burbuja"><p>«${esc(C.mensajeWhatsApp.replace(" {link}", ""))}»</p></blockquote>
-<div class="jd-redes"><p>${redes}</p><p class="jd-redes-iconos">${SOCIALES.map(([n, u, ico]) => `<a class="jd-red" href="${u}" target="_blank" aria-label="${n}">${ICONOS[ico]}</a>`).join("")}</p></div>
+<div class="jd-redes"><p>${redes}</p><p class="jd-redes-iconos">${SOCIALES.map(([n, u, ico]) => `<a class="jd-red" href="${u}"${NUEVA} aria-label="${n}">${ICONOS[ico]}</a>`).join("")}</p></div>
 </div>
 </section>`;
   }
 
   function cta() {
-    const A = config.acumbamail;
-    const listo = Boolean(A.uuid && A.formId && config.privacyUrl);
-    const formulario = listo
-      ? `<form class="jd-form" novalidate data-jd-form>
+    const wa = (clase) =>
+      `<a class="jd-btn jd-btn-oliva${clase}" href="${esc(whatsapp)}"${NUEVA} data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(contenido.compartir.boton)}</span></a>`;
+    // El formulario nace oculto y app.js lo muestra: sin JS (o si el script no corre) nunca se
+    // envía por su cuenta, y quien no tiene JS usa la página alojada de Acumbamail. method="post"
+    // y action="about:blank" son solo por si acaso: el correo jamás debe acabar en la URL.
+    const formulario = conCorreo
+      ? `<form class="jd-form" method="post" action="about:blank" novalidate data-jd-form hidden>
 <div class="jd-form-fila">
 <label class="jd-oculto" for="jd-correo">${esc(E.correoEtiqueta)}</label>
 <input class="jd-campo" id="jd-correo" type="email" name="correo" autocomplete="email" inputmode="email" required placeholder="${esc(E.correoEjemplo)}">
 <button class="jd-btn jd-btn-oliva jd-btn-grande jd-enviar" type="submit">${esc(P.ctaBoton)}</button>
 </div>
 <div class="jd-trampa" aria-hidden="true"><label>Web <input type="text" name="jd_web" tabindex="-1" autocomplete="off"></label></div>
-<label class="jd-consiento"><input type="checkbox" name="consiento" required> <span>${esc(P.consentimiento)} y el <a class="jd-enlace-fuerte" href="${esc(config.privacyUrl)}" target="_blank">${esc(P.privacidad)}</a>.</span></label>
+<label class="jd-consiento"><input type="checkbox" name="consiento" required> <span>${esc(P.consentimiento)} y el <a class="jd-enlace-fuerte" href="${esc(config.privacyUrl)}"${NUEVA}>${esc(P.privacidad)}</a>.</span></label>
 <p class="jd-form-msg" role="status" aria-live="polite"></p>
-</form>`
-      : `<div class="jd-cta-alterno">
-<p>${esc(E.ctaSinConfigurar)}</p>
-<a class="jd-btn jd-btn-oliva jd-btn-grande" href="${esc(whatsapp)}" target="_blank" data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(contenido.compartir.boton)}</span></a>
-</div>`;
-    const exito = `<div class="jd-form-exito" hidden>
+</form>
+<p class="jd-form-alojado" data-jd-alojado><a class="jd-btn jd-btn-oliva jd-btn-grande" href="${esc(formularioAlojado)}"${NUEVA}>${esc(P.ctaBoton)}</a></p>
+<div class="jd-form-exito" hidden>
 <p class="jd-exito-titulo" role="status"></p>
 <p class="jd-exito-p">${esc(E.despuesExito)}</p>
-<a class="jd-btn jd-btn-oliva" href="${esc(whatsapp)}" target="_blank" data-jd-compartir="whatsapp">${ICONOS.whatsapp}<span>${esc(contenido.compartir.boton)}</span></a>
-</div>`;
+${wa("")}
+</div>`
+      : `<div class="jd-cta-alterno">${wa(" jd-btn-grande")}</div>`;
+    const texto = conCorreo ? `${esc(P.ctaTexto)} ${esc(S.ctaRemate)}` : esc(E.ctaSinCorreo);
     return `<section class="jd-cta" data-jd-destino="cta" aria-labelledby="jd-cta-t">
 <div class="jd-int jd-cta-int">
 <div class="jd-sol" aria-hidden="true">${rayosSol()}<span class="jd-sol-disco"></span><span class="jd-hilo-fin"></span></div>
 <h2 class="jd-h2 jd-h2-cta" id="jd-cta-t" tabindex="-1">${esc(P.ctaTitulo)}</h2>
-<p class="jd-cta-p">${esc(P.ctaTexto)} ${esc(S.ctaRemate)}</p>
+<p class="jd-cta-p">${texto}</p>
 ${formulario}
-${listo ? exito : ""}
 <ul class="jd-minis" aria-hidden="true"></ul>
 <p class="jd-firma">Juan Diego <span>Network</span></p>
 <p class="jd-firma-lema">${esc(S.firma)}</p>
@@ -382,8 +392,11 @@ ${listo ? exito : ""}
   }
 
   return function render() {
-    return `<div id="jdn-dic" class="jd-raiz" data-jd-modo="${modo}">
-<svg class="jd-hilo" aria-hidden="true" focusable="false"><path class="jd-hilo-guia"/><path class="jd-hilo-halo"/><path class="jd-hilo-trazo"/><circle class="jd-hilo-punta" r="5" cx="-20" cy="-20"/></svg>
+    // .jd-lienzo lleva el `container` de las container queries: si lo llevara la raíz, el
+    // reproductor (position: fixed, hijo directo de la raíz) quedaría anclado a ella en Safari.
+    return `<div id="jdn-dic" class="jd-raiz" lang="es" data-jd-modo="${modo}">
+<div class="jd-lienzo">
+<svg class="jd-hilo" aria-hidden="true"><path class="jd-hilo-guia"/><path class="jd-hilo-halo"/><path class="jd-hilo-trazo"/><circle class="jd-hilo-punta" r="5" cx="-20" cy="-20"/></svg>
 ${hero()}
 ${hoy()}
 ${ruta()}
@@ -391,6 +404,7 @@ ${contenido.bloques.map(estacion).join("\n")}
 ${empezar()}
 ${compartir()}
 ${cta()}
+</div>
 ${reproductor()}
 </div>`;
   };

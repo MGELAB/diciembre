@@ -6,9 +6,9 @@ Esta guía explica cómo encender el correo diario de diciembre: la suscripción
 
 ## Qué hace la página hoy
 
-Mientras falte configuración, **la página no muestra el campo de correo**. En su lugar, la sección final dice:
+Mientras falte configuración, **la página no promete ningún correo**: no muestra el campo, «Hoy toca» no trae el botón «¿Te lo mandamos cada mañana?» y la sección final, bajo el título «¿Quieres que sea más fácil?», dice:
 
-> Estamos preparando el correo diario. Mientras tanto, mándate esta página por WhatsApp y vuelve cada día: aquí siempre está lo de hoy.
+> Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.
 
 y ofrece el botón de WhatsApp. Así nadie deja su correo en un formulario que no lleva a ningún lado. Se puede publicar la página hoy así, y activar el correo después.
 
@@ -67,6 +67,10 @@ Después, **prueba real con un correo propio**:
 - [ ] El correo aparece en la lista de Acumbamail como suscrito.
 - [ ] Al enviar el mismo correo otra vez, la página dice «Ya estabas en la lista. Mañana te llega el episodio del día.»
 - [ ] Borra tu correo de prueba de la lista si no quieres recibir los envíos.
+
+**Honeypots de Acumbamail.** El formulario clásico de Acumbamail trae campos trampa ocultos con nombres como `a<N>c`, `b<N>c` y `c<N>c` (con `<N>` el número del formulario), que deben llegar vacíos. Si el formulario los exige, se mandan vacíos con `extraFields`, por ejemplo `"extraFields": { "a123c": "", "b123c": "", "c123c": "" }`. Copia los nombres exactos del HTML del formulario de Mateo. Esto tampoco se ha probado contra un formulario real.
+
+**Sin JavaScript.** El formulario nace oculto (`hidden`) y solo el script lo muestra; así nunca se envía por su cuenta ni deja el correo en la dirección de la página (que leen GA4 y el píxel de Meta del sitio). Quien no tiene JavaScript ve un botón a la página alojada del formulario. El envío espera como máximo 12 s; después muestra el mismo mensaje de error con el enlace a la página alojada. Los eventos de medición (`jd_suscripcion`) solo llevan el estado, nunca el correo.
 
 **Importante: el envío real nunca se ha probado**, porque el formulario no existe todavía. Se probó con una simulación de las respuestas de Acumbamail (éxito, ya suscrito y error). Si la prueba real falla, la página muestra «No pudimos inscribirte desde aquí» con un enlace a la página alojada del formulario, así que nadie queda sin opción. Avisa en MAT-77 con una captura.
 

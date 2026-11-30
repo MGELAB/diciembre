@@ -1,4 +1,12 @@
 {
+  "spotifyExcluido": {
+    "motivo": "Estos enlaces de Spotify los publica el propio sitio de JDN, pero abren podcasts de otros autores (comprobado con el oEmbed de Spotify, 30 nov 2026). No se usan aunque docs/research/podcasts-fuente.json los traiga; la plantilla los descarta y tests/textos.test.mjs lo vigila.",
+    "enlaces": {
+      "novena-guadalupe": "https://open.spotify.com/show/3uAHzBpeZYKNMzI9mB3r2e",
+      "novena-navidad-ninos": "https://open.spotify.com/show/26SwfmloozMiqJO0yexVG3",
+      "novena-navidad": "https://open.spotify.com/show/5AdLn8vnd07cJSOfGK2s96"
+    }
+  },
   "podcasts": [
     {
       "id": "adviento-guadalupano",
@@ -101,7 +109,6 @@
       "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenaguadalupe",
       "paginaJDN": "https://juandiegonetwork.com/podcast/novenaguadalupe",
       "enlaces": {
-        "spotify": "https://open.spotify.com/show/3uAHzBpeZYKNMzI9mB3r2e",
         "apple": "https://podcasts.apple.com/us/podcast/feed/id1598731005?ls=1",
         "web": "https://juandiegonetwork.com/podcast/novenaguadalupe"
       },
@@ -221,7 +228,6 @@
       "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenanavidadninos",
       "paginaJDN": "https://juandiegonetwork.com/podcast/novenanavidadninos",
       "enlaces": {
-        "spotify": "https://open.spotify.com/show/26SwfmloozMiqJO0yexVG3",
         "apple": "https://podcasts.apple.com/us/podcast/feed/id1600742479?ls=1",
         "web": "https://juandiegonetwork.com/podcast/novenanavidadninos"
       },
@@ -280,7 +286,6 @@
       "enlacePrincipal": "https://juandiegonetwork.com/podcast/novenanavidad",
       "paginaJDN": "https://juandiegonetwork.com/podcast/novenanavidad",
       "enlaces": {
-        "spotify": "https://open.spotify.com/show/5AdLn8vnd07cJSOfGK2s96",
         "apple": "https://podcasts.apple.com/us/podcast/feed/id1600745431?ls=1",
         "web": "https://juandiegonetwork.com/podcast/novenanavidad"
       },
