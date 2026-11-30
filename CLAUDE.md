@@ -7,13 +7,13 @@
 
 | Campo | Valor |
 |---|---|
-| Nombre del proyecto | `<NOMBRE>` |
-| Repo de GitHub (único) | `<owner/repo>` |
-| Proyecto en Linear | `<URL o nombre del proyecto>` |
-| Prefijo de issues en Linear | `<ABC>` |
-| ¿Incluye diseño UI/UX? | `sí / no` |
-| Proyecto en Stitch (si aplica) | `<URL o ID del proyecto en Stitch>` |
-| Comandos | install: `<cmd>` · dev: `<cmd>` · test: `<cmd>` · lint: `<cmd>` |
+| Nombre del proyecto | `diciembre` (landing «Prepárate este diciembre con JDN») |
+| Repo de GitHub (único) | `MGELAB/diciembre` |
+| Proyecto en Linear | [diciembre](https://linear.app/mateo-evlab/project/diciembre-de62b2166e3e) |
+| Prefijo de issues en Linear | `MAT` |
+| ¿Incluye diseño UI/UX? | `sí` |
+| Proyecto en Stitch (si aplica) | «JDN Diciembre 2026» (id en `docs/design/README.md`) |
+| Comandos | install: `npm install` · dev: `npm run build && npx serve dist` · test: `npm test` · lint: `npm run lint` |
 
 ---
 
