@@ -34,20 +34,24 @@ export function minificarCss(css) {
   // ellas «0.5» o «, » son parte de un nombre de archivo o de un texto, no de un valor CSS.
   const apartados = [];
   const apartar = (m) => `\uE000${apartados.push(m) - 1}\uE000`;
-  return css
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|"[^"]*"|'[^']*'/g, apartar)
-    .replace(/\s+/g, " ")
-    .replace(/\s*([{};,>])\s*/g, "$1")
-    .replace(/: /g, ":")
-    .replace(/;}/g, "}")
-    .replace(
-      /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g,
-      (_m, r, g, b, a) => `#${hex(r)}${hex(g)}${hex(b)}${+a >= 1 ? "" : hex(a * 255)}`,
-    )
-    .replace(/([\s:,(-])0\.(\d)/g, "$1.$2")
-    .trim()
-    .replace(/\uE000(\d+)\uE000/g, (_m, i) => apartados[i]);
+  return (
+    css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      // [data-x="valor"] → [data-x=valor] cuando el valor es un identificador.
+      .replace(/\[([\w-]+)="([a-z][\w-]*)"\]/gi, "[$1=$2]")
+      .replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|"[^"]*"|'[^']*'/g, apartar)
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{};,>])\s*/g, "$1")
+      .replace(/: /g, ":")
+      .replace(/;}/g, "}")
+      .replace(
+        /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/g,
+        (_m, r, g, b, a) => `#${hex(r)}${hex(g)}${hex(b)}${+a >= 1 ? "" : hex(a * 255)}`,
+      )
+      .replace(/([\s:,(-])0\.(\d)/g, "$1.$2")
+      .trim()
+      .replace(/\uE000(\d+)\uE000/g, (_m, i) => apartados[i])
+  );
 }
 
 const minificarHtml = (html) => html.replace(/>\s*\n\s*</g, "><").replace(/\n\s*/g, " ");
@@ -154,9 +158,22 @@ export const CSS_CRITICO =
   "#jdn-dic:not([data-jd-init]) [data-jd-ir]{visibility:hidden}" +
   "@keyframes jd-espera{from{opacity:0}to{opacity:1}}";
 
+// El correo diario solo existe con la configuración completa (plan D6). Sin ella el build quita el
+// CSS y el JS del formulario (bloques marcados con @jd:correo); con ella quita el aviso
+// «Próximamente» (@jd:pronto). Así ninguna versión carga el peso de la otra.
+export const hayCorreo = (cfg) =>
+  Boolean(cfg.acumbamail.uuid && cfg.acumbamail.formId && cfg.privacyUrl);
+
+export function segunCorreo(texto, conCorreo) {
+  const elegir = (_m, tipo, dentro) => ((tipo === "correo") === conCorreo ? dentro : "");
+  return texto
+    .replace(/\/\* @jd:(correo|pronto) \*\/([\s\S]*?)\/\* @jd:fin \*\//g, elegir)
+    .replace(/\/\/ @jd:(correo|pronto)\n([\s\S]*?)\/\/ @jd:fin\n/g, elegir);
+}
+
 function scriptCliente({ datos, config, textos, modo }) {
   const embed = modo === "embed";
-  const app = leer("src/app.js");
+  const app = segunCorreo(leer("src/app.js"), hayCorreo(config));
   // El objeto marcado con /* @jd:inyectar */ se sustituye entero (el formateador puede partirlo).
   const marca = /\/\* @jd:inyectar \*\/ \{[^}]*\}/;
   if (!marca.test(app)) throw new Error("No encuentro el punto de inyección en src/app.js");
@@ -164,7 +181,7 @@ function scriptCliente({ datos, config, textos, modo }) {
   // locales de las portadas como segundo respaldo del proxy de Beamly).
   const iny = `{ datos: ${JSON.stringify(datos)}, config: ${JSON.stringify({
     modo,
-    acumbamail: config.acumbamail,
+    acumbamail: hayCorreo(config) ? config.acumbamail : undefined,
     fuentes: embed ? FUENTES : undefined,
     css: embed ? MARCA_CSS : undefined,
     // Solo en el embed: quitar de esta página los dos botones flotantes del sitio (mensaje de voz
@@ -195,7 +212,7 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
   const calendario = leerJson("src/data/calendario.json");
   const porId = Object.fromEntries(podcasts.map((p) => [p.id, p]));
   // Al cliente solo van los textos que app.js usa de verdad.
-  const app = leer("src/app.js");
+  const app = segunCorreo(leer("src/app.js"), hayCorreo(cfg));
   const todos = { ...contenido.textosNuevos.estados, ...contenido.textosNuevos.delPlan };
   const textos = Object.fromEntries(
     Object.entries(todos).filter(([k]) => new RegExp(`\\bT\\.${k}\\b`).test(app)),
@@ -203,7 +220,7 @@ export function construir({ config, salida = join(RAIZ, "dist"), silencioso = fa
   // juandiegonetwork.com trae `body h1…h6{line-height:1.3!important}`. Sin esto, todos nuestros
   // títulos salen con el interlineado del sitio. Se marca todo line-height por igual para no
   // alterar el orden entre nuestras propias reglas.
-  const css = minificarCss(leer("src/styles.css")).replace(
+  const css = minificarCss(segunCorreo(leer("src/styles.css"), hayCorreo(cfg))).replace(
     /line-height:([^;}!]+)(?=[;}])/g,
     "line-height:$1!important",
   );

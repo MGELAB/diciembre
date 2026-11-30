@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Script } from "node:vm";
-import { acortarClases, construir, minificarCss } from "../scripts/build.mjs";
+import { acortarClases, construir, minificarCss, segunCorreo } from "../scripts/build.mjs";
 import { minificarJs } from "../scripts/minificar.mjs";
 
 const leer = (r) => readFileSync(new URL(`../${r}`, import.meta.url), "utf8");
@@ -263,21 +263,91 @@ test('todo target="_blank" lleva rel="noopener"', () => {
     assert.ok(a.includes("noopener"), a);
 });
 
-test("sin configuración de correo no se promete un correo", () => {
+test("sin correo: el cierre es el aviso «Próximamente», sin botón ni campo", () => {
+  assert.equal(T.estados.proximamente, "Próximamente");
+  assert.equal(T.estados.correoTitulo, "Un correo diario");
+  assert.equal(
+    T.estados.correoTexto,
+    "Cada mañana, el episodio exacto de ese día en tu correo, hasta Navidad. Lo estamos preparando. Mientras tanto, aquí siempre está lo de hoy.",
+  );
+  assert.equal(T.estados.ctaSinCorreo, undefined, "el texto viejo del cierre ya no existe");
   for (const html of [embedHtml, indexHtml]) {
     const texto = textoPlano(html);
-    assert.ok(texto.includes(T.delPlan.ctaTitulo));
-    assert.ok(texto.includes(T.estados.ctaSinCorreo));
+    // El cierre es la última sección del lienzo.
+    const cierre = sinScript(html).split("<section").pop().split("</section>")[0];
+    for (const t of [T.estados.proximamente, T.estados.correoTitulo, T.estados.correoTexto])
+      assert.ok(textoPlano(cierre).includes(t), t);
+    assert.ok(textoPlano(cierre).includes(`Juan Diego Network · ${T.deStitch.firma}`));
+    assert.ok(
+      !/<(a|button|input|form)[\s>]/.test(cierre),
+      "el aviso no lleva botón, enlace ni campo",
+    );
+    assert.ok(!texto.includes(T.delPlan.ctaTitulo), "«¿Quieres que sea más fácil?»");
     assert.ok(!texto.includes(T.delPlan.ctaTexto), "«Cada mañana te llega al correo…»");
     assert.ok(!texto.includes(T.delPlan.hoyMandar), "botón «¿Te lo mandamos cada mañana?»");
-    assert.ok(!texto.includes("Estamos preparando el correo diario"));
     assert.ok(!sinScript(html).includes('data-jd-ir="cta"'));
     assert.ok(!sinScript(html).includes("data-jd-form"));
+    // Compartir es la última sección con acciones: el único WhatsApp está ahí.
+    assert.equal((sinScript(html).match(/data-jd-compartir="whatsapp"/g) || []).length, 1);
+    assert.ok(
+      texto.lastIndexOf(contenido.compartir.titulo) < texto.lastIndexOf(T.estados.proximamente),
+    );
   }
-  assert.equal(
-    T.estados.ctaSinCorreo,
-    "Vuelve a esta página cada día: aquí siempre está el episodio exacto de hoy. Muy pronto también te lo mandamos al correo.",
+});
+
+test("el build quita el formulario sin correo y el aviso con correo (@jd:correo, @jd:pronto)", () => {
+  const fuente =
+    "a/* @jd:correo */B/* @jd:fin */c/* @jd:pronto */D/* @jd:fin */e\n// @jd:correo\nF\n// @jd:fin\ng";
+  assert.equal(segunCorreo(fuente, false), "acDe\ng");
+  assert.equal(segunCorreo(fuente, true), "aBce\nF\ng");
+  const jsSin = embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  const jsCon = conCorreo.embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  assert.ok(!jsSin.includes("acumbamail.com/newform/js/subscribe"), "sin correo no viaja el envío");
+  assert.ok(jsCon.includes("acumbamail.com/newform/js/subscribe"));
+  assert.ok(!indexHtml.includes(".jd-campo{") && !css.includes("::placeholder"));
+  assert.ok(conCorreo.indexHtml.includes(".jd-campo{"));
+  assert.ok(
+    indexHtml.includes(".jd-pronto-ante{") && !conCorreo.indexHtml.includes(".jd-pronto-ante{"),
   );
+  for (const html of [embedHtml, indexHtml, conCorreo.embedHtml]) assert.ok(!html.includes("@jd:"));
+});
+
+test("la ruta: sin ventanas en el HTML y con los seis hitos exactos de contenido.json", () => {
+  for (const html of [embedHtml, indexHtml]) {
+    const sin = sinScript(html);
+    assert.ok(!sin.includes("data-jd-dia"), "las 27 ventanas las arma el script");
+    const ruta = sin.split("<section").find((x) => x.includes("data-jd-hito"));
+    for (const h of contenido.ruta.hitos) {
+      assert.ok(ruta.includes(`>${esc(h.fecha)}<`), h.fecha);
+      assert.ok(ruta.includes(`>${esc(h.celebracion)}<`), h.celebracion);
+      assert.ok(ruta.includes(`>${esc(h.escuchar)}<`), h.escuchar);
+    }
+  }
+  // Los textos que inventó Stitch para los rótulos no aparecen en ningún lado.
+  for (const inventado of [
+    "Tiempo de espera y preparación",
+    "Celebración y acción de gracias",
+    "Preparando el pesebre en familia",
+    "Fiesta Guadalupana",
+  ])
+    for (const html of [embedHtml, indexHtml]) assert.ok(!html.includes(inventado), inventado);
+  const E = T.estados;
+  assert.deepEqual(
+    [E.calToca, E.calYaPaso, E.calHoy, E.calPorVenir, E.loDel, E.volverHoy, E.deslizaRuta],
+    [
+      "Toca un día para ver lo que toca escuchar.",
+      "Ya pasó",
+      "Hoy",
+      "Por venir",
+      "Lo del {fecha}",
+      "Volver a hoy",
+      "Desliza para ver la ruta",
+    ],
+  );
+  // Al script solo viajan los textos que usa, y estos sí.
+  const js = embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
+  for (const k of ["calToca", "calYaPaso", "calHoy", "calPorVenir", "loDel", "volverHoy"])
+    assert.ok(js.includes(`"${k}":`), k);
 });
 
 test("con configuración: formulario oculto hasta que JS lo muestre, por POST y con respaldo", () => {
@@ -290,7 +360,8 @@ test("con configuración: formulario oculto hasta que JS lo muestre, por POST y 
     const texto = textoPlano(html);
     assert.ok(texto.includes(T.delPlan.ctaTexto));
     assert.ok(texto.includes(T.delPlan.hoyMandar));
-    assert.ok(!texto.includes(T.estados.ctaSinCorreo));
+    assert.ok(texto.includes(T.delPlan.ctaTitulo), "«¿Quieres que sea más fácil?»");
+    assert.ok(!texto.includes(T.estados.correoTitulo), "con correo no hay «Próximamente»");
   }
   const js = conCorreo.embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
   assert.ok(js.includes("AbortController") && js.includes("12e3") === false);
@@ -343,7 +414,11 @@ test("el reproductor es fixed, fuera del envoltorio que lleva el `container`", (
   assert.ok(!raiz.includes("container"), "la raíz no debe ser contenedor");
   assert.match(fuente, /#jdn-dic \.jd-lienzo \{\s*container: jdn/);
   assert.match(fuente, /#jdn-dic \.jd-reproductor \{\s*position: fixed;/);
-  assert.doesNotMatch(fuente, /position: sticky/);
+  // Solo los rótulos del carril del calendario son sticky (dentro de su propio carril).
+  assert.deepEqual(
+    [...fuente.matchAll(/([^{}]+)\{[^}]*position: sticky/g)].map((m) => m[1].trim()),
+    ["#jdn-dic .jd-cal-banda > *"],
+  );
   const html = sinScript(indexHtml);
   const lienzo = html.indexOf('<div class="jd-lienzo">');
   const rep = html.indexOf('<div class="jd-reproductor"');

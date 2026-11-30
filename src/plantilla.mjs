@@ -313,7 +313,7 @@ ${puntos}
     const redes = esc(C.redes)
       .replace(esc(C.hashtag), `<strong class="jd-hashtag">${esc(C.hashtag)}</strong>`)
       .replace(esc(C.usuario), `<strong>${esc(C.usuario)}</strong>`);
-    return `<section class="jd-compartir${conCorreo ? "" : " jd-compartir-alba"}" aria-labelledby="jd-compartir-t">
+    return `<section class="jd-compartir" aria-labelledby="jd-compartir-t">
 <div class="jd-int jd-compartir-int">
 <h2 class="jd-h2" id="jd-compartir-t">${esc(C.titulo)}</h2>
 <p class="jd-compartir-p">${esc(C.texto)}</p>

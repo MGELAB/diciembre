@@ -15,6 +15,9 @@ import {
 } from "./comun.mjs";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const leerJson = (r) => JSON.parse(readFileSync(join(RAIZ, r), "utf8"));
+const CONTENIDO = leerJson("src/data/contenido.json");
+const FECHAS = leerJson("src/data/calendario.json").dias.map((d) => d.fecha);
 const DIST = join(RAIZ, "dist");
 const CAPTURAS = join(RAIZ, "docs/capturas");
 const { chromium } = await cargarPlaywright();
@@ -262,32 +265,29 @@ for (const ancho of [390, 768, 1440]) {
 // 2. «Hoy toca» con fechas simuladas
 console.log("\nHoy toca con fechas simuladas");
 const casos = {
-  "2026-11-28": { antes: "Mañana empieza el Adviento", tramo: null, velas: 0 },
+  "2026-11-28": { antes: "Mañana empieza el Adviento", velas: 0 },
   "2026-11-29": {
     titulo: /^Introducción/,
     num: "29",
     celebra: "Empieza el Adviento",
-    tramo: "adviento",
     velas: 1,
   },
-  "2026-11-30": { titulo: /^Día 1:/, num: "30", tramo: "adviento", velas: 1 },
+  "2026-11-30": { titulo: /^Día 1:/, num: "30", velas: 1 },
   "2026-12-09": {
     titulo: /^Día 10:/,
     celebra: "Fiesta de San Juan Diego",
-    tramo: "san-juan-diego",
     velas: 2,
     ingles: "Here Is Told",
   },
   "2026-12-12": {
     titulo: /^Día 13:/,
     celebra: "Fiesta de la Virgen de Guadalupe",
-    tramo: "guadalupe",
     velas: 2,
   },
-  "2026-12-16": { titulo: /^Día 17:/, tramo: "posadas", velas: 3, noche: "Las Posadas" },
-  "2026-12-24": { titulo: /^Día 25:/, celebra: "Nochebuena", tramo: "navidad", velas: 5 },
-  "2026-12-25": { titulo: /^Día 26:/, celebra: "Navidad", tramo: "navidad", velas: 5 },
-  "2026-12-26": { feliz: true, tramo: null, velas: 5 },
+  "2026-12-16": { titulo: /^Día 17:/, velas: 3, noche: "Las Posadas" },
+  "2026-12-24": { titulo: /^Día 25:/, celebra: "Nochebuena", velas: 5 },
+  "2026-12-25": { titulo: /^Día 26:/, celebra: "Navidad", velas: 5 },
+  "2026-12-26": { feliz: true, velas: 5 },
 };
 {
   const { ctx, pagina } = await abrir(`${base}/index.html`, { ancho: 1440 });
@@ -304,7 +304,13 @@ const casos = {
         grupos: document.querySelectorAll(".jd-hoy-grupo").length,
         ingles: q(".jd-ingles")?.textContent || "",
         noche: [...document.querySelectorAll(".jd-hoy-grupo")].pop()?.textContent || "",
-        tramo: q(".jd-nodo.jd-actual")?.getAttribute("data-jd-hito") || null,
+        ventanas: document.querySelectorAll(".jd-cal [data-jd-dia]").length,
+        hoyCal: [...document.querySelectorAll(".jd-v-hoy")].map((b) =>
+          b.getAttribute("data-jd-dia"),
+        ),
+        actual: q('[aria-current="date"]')?.getAttribute("data-jd-dia") || null,
+        pasadas: document.querySelectorAll(".jd-v-pasado").length,
+        etiquetaHoy: q(".jd-v-hoy")?.getAttribute("aria-label") || "",
         velas: document.querySelectorAll(".jd-vela.jd-encendida").length,
       };
     });
@@ -329,7 +335,20 @@ const casos = {
       );
     if (esperado.noche)
       r.ok(v.noche.includes(esperado.noche), `${fecha}: para la noche ${esperado.noche}`);
-    r.ok(v.tramo === esperado.tramo, `${fecha}: tramo actual de la ruta ${v.tramo}`);
+    const enRango = FECHAS.includes(fecha);
+    r.ok(v.ventanas === 27, `${fecha}: el calendario tiene 27 ventanas (${v.ventanas})`);
+    r.ok(
+      enRango
+        ? v.hoyCal.length === 1 && v.hoyCal[0] === fecha && v.actual === fecha
+        : v.hoyCal.length === 0 && v.actual === null,
+      `${fecha}: ventana de hoy ${v.hoyCal.join(",") || "ninguna"}`,
+    );
+    r.ok(
+      v.pasadas === FECHAS.filter((f) => f < fecha).length,
+      `${fecha}: ${v.pasadas} ventanas abiertas (ya pasó)`,
+    );
+    if (enRango)
+      r.ok(/\(hoy\)$/.test(v.etiquetaHoy), `${fecha}: la ventana de hoy dice «${v.etiquetaHoy}»`);
     r.ok(v.velas === esperado.velas, `${fecha}: velas encendidas ${v.velas}`);
   }
   await ctx.close();
@@ -344,6 +363,379 @@ const casos = {
   await ctx.close();
 }
 
+// 2b. Calendario de Adviento: rótulos, fiestas, tocar un día, teclado, carril y hilo dorado
+console.log("\nCalendario de Adviento");
+// Se ejecuta en la página: ¿algún punto del hilo dorado cae sobre una ventana, un rótulo, la
+// leyenda o un texto de la ruta? Devuelve los choques.
+function choquesDelHilo() {
+  const raiz = document.querySelector("[data-jd-modo]");
+  const trazo = raiz.querySelector(".jd-hilo-trazo");
+  const base = raiz.getBoundingClientRect();
+  const cajas = [
+    ...raiz.querySelectorAll(
+      ".jd-cal [data-jd-dia], .jd-cal-banda > *, .jd-cal-ley > *, .jd-cal-toca, .jd-cal-siempre > span:last-child, .jd-ruta .jd-h2, .jd-ruta .jd-rotulo, .jd-cal-desliza",
+    ),
+  ]
+    .flatMap((el) => {
+      // Las ventanas cuentan enteras; de los textos, solo lo que ocupan sus líneas.
+      let rects = [el.getBoundingClientRect()];
+      if (!el.hasAttribute("data-jd-dia")) {
+        const rango = document.createRange();
+        rango.selectNodeContents(el);
+        rects = [...rango.getClientRects()];
+      }
+      return rects.map((r) => ({
+        el,
+        l: r.left - base.left,
+        r: r.right - base.left,
+        t: r.top - base.top,
+        b: r.bottom - base.top,
+      }));
+    })
+    .filter((c) => c.r > c.l);
+  // Solo cuenta lo que se ve: en el carril, lo que queda fuera de su caja está recortado.
+  const cal = raiz.querySelector(".jd-cal").getBoundingClientRect();
+  const visibles = cajas.filter(
+    (c) => !c.el.closest(".jd-cal") || (c.r > cal.left - base.left && c.l < cal.right - base.left),
+  );
+  const largo = trazo.getTotalLength();
+  const choques = [];
+  for (let l = 0; l <= largo; l += 3) {
+    const p = trazo.getPointAtLength(l);
+    for (const c of visibles) {
+      const lc = c.el.closest(".jd-cal") ? Math.max(c.l, cal.left - base.left) : c.l;
+      if (p.x > lc - 5 && p.x < c.r + 5 && p.y > c.t - 2 && p.y < c.b + 2)
+        choques.push(`${c.el.className || c.el.tagName}@${Math.round(p.x)},${Math.round(p.y)}`);
+    }
+  }
+  return { largo: Math.round(largo), choques: [...new Set(choques)].slice(0, 4) };
+}
+for (const ancho of [390, 768, 1024, 1440]) {
+  const { ctx, pagina, errores } = await abrir(`${base}/index.html?jd_hoy=2026-12-16`, { ancho });
+  await recorrer(pagina);
+  await pagina.waitForTimeout(300);
+  const h = await pagina.evaluate(choquesDelHilo);
+  r.ok(
+    h.largo > 1000 && h.choques.length === 0,
+    `${ancho}: el hilo dorado (${h.largo}px) no cruza ventanas ni textos de la ruta ${h.choques.join(" ")}`,
+  );
+  const v = await pagina.evaluate(() => {
+    const cal = document.querySelector(".jd-cal");
+    const caja = (s) => document.querySelector(s).getBoundingClientRect();
+    const hoy = caja(".jd-v-hoy");
+    const c = cal.getBoundingClientRect();
+    return {
+      desliza: getComputedStyle(cal).overflowX,
+      ancho: cal.scrollWidth > cal.clientWidth + 1,
+      centro: Math.round(hoy.left + hoy.width / 2 - (c.left + c.width / 2)),
+      p29: caja('[data-jd-dia="2026-11-29"]'),
+      p13: caja('[data-jd-dia="2026-12-13"]'),
+      p12: caja('[data-jd-dia="2026-12-12"]'),
+      pista: getComputedStyle(document.querySelector(".jd-cal-desliza")).display,
+      scrollW: document.documentElement.scrollWidth,
+      vista: document.documentElement.clientWidth,
+    };
+  });
+  if (ancho >= 1024) {
+    r.ok(
+      !v.ancho &&
+        Math.abs(v.p29.left - v.p13.left) < 1 &&
+        v.p13.top > v.p29.bottom &&
+        Math.abs(v.p12.top - v.p29.top) < 1,
+      `${ancho}: rejilla de 14 columnas en dos filas (29 nov y 13 dic en la misma columna)`,
+    );
+    r.ok(v.pista === "none", `${ancho}: sin la pista «Desliza» en escritorio`);
+  } else {
+    r.ok(v.ancho && v.desliza === "auto", `${ancho}: carril deslizable en móvil y tableta`);
+    r.ok(
+      Math.abs(v.centro) <= 2,
+      `${ancho}: al cargar, el carril queda centrado en hoy (${v.centro}px)`,
+    );
+    r.ok(v.pista !== "none", `${ancho}: pista «Desliza para ver la ruta» visible`);
+  }
+  r.ok(v.scrollW <= v.vista, `${ancho}: el calendario no crea scroll horizontal`);
+  r.ok(errores.length === 0, `${ancho}: sin errores ${errores.join(" | ")}`);
+  await ctx.close();
+}
+{
+  const { ctx, pagina, errores } = await abrir(`${base}/index.html?jd_hoy=2026-11-30`, {
+    ancho: 1440,
+  });
+  await pagina.evaluate(() => {
+    window.__medidas = [];
+    window.gtag = (...a) => window.__medidas.push(a);
+  });
+  // Rótulos con los textos exactos de contenido.json
+  const rotulos = await pagina.evaluate(() =>
+    [...document.querySelectorAll(".jd-cal-banda")].map((b) => [
+      b.querySelector(".jd-cal-fecha")?.textContent || "",
+      b.querySelector(".jd-cal-celebra")?.textContent || "",
+    ]),
+  );
+  const H = Object.fromEntries(CONTENIDO.ruta.hitos.map((x) => [x.id, x]));
+  r.ok(
+    JSON.stringify(rotulos) ===
+      JSON.stringify([
+        [H.adviento.fecha, H.adviento.celebracion],
+        [H["san-juan-diego"].fecha, H["san-juan-diego"].celebracion],
+        [H.guadalupe.fecha, ""],
+        ["", H.guadalupe.celebracion],
+        [H.posadas.fecha, H.posadas.celebracion],
+        [H.navidad.fecha, H.navidad.celebracion],
+      ]),
+    `rótulos con los textos exactos de la ruta ${JSON.stringify(rotulos)}`,
+  );
+  const otros = await pagina.evaluate(() => ({
+    ley: [...document.querySelectorAll(".jd-cal-ley > *")].map((x) => x.textContent),
+    siempre: document.querySelector(".jd-cal-siempre").textContent.trim(),
+    toca: document.querySelector(".jd-cal-toca").textContent,
+    lista: getComputedStyle(document.querySelector(".jd-ruta-lista")).display,
+  }));
+  const S0 = H["todos-los-dias"];
+  r.ok(otros.ley.join("|") === "Ya pasó|Hoy|Por venir", `leyenda ${otros.ley.join(" · ")}`);
+  r.ok(
+    otros.siempre === `${S0.fecha} · ${S0.celebracion}: ${S0.escuchar}`,
+    `línea de cierre «${otros.siempre}»`,
+  );
+  r.ok(
+    otros.toca === CONTENIDO.textosNuevos.estados.calToca && otros.lista === "none",
+    "con JS: calendario en lugar de la lista",
+  );
+  // Iconos de fiesta en los días correctos
+  const fiestas = await pagina.evaluate(() =>
+    Object.fromEntries(
+      [...document.querySelectorAll("[data-jd-fiesta]")].map((b) => [
+        b.getAttribute("data-jd-dia"),
+        `${b.getAttribute("data-jd-fiesta")}${b.querySelector("svg.jd-v-ico") ? "+ico" : ""}`,
+      ]),
+    ),
+  );
+  const domingos = ["2026-11-29", "2026-12-06", "2026-12-20"].every(
+    (f) => fiestas[f] === "domingo+ico",
+  );
+  const farolitos = ["2026-12-16", "2026-12-19", "2026-12-23"].every(
+    (f) => fiestas[f] === "posada+ico",
+  );
+  r.ok(
+    domingos &&
+      farolitos &&
+      fiestas["2026-12-13"] === "gaudete+ico" &&
+      fiestas["2026-12-12"] === "gpe+ico" &&
+      fiestas["2026-12-24"] === "nochebuena+ico" &&
+      fiestas["2026-12-25"] === "navidad+ico" &&
+      fiestas["2026-12-09"] === "sjd+ico" &&
+      !fiestas["2026-12-10"] &&
+      Object.keys(fiestas).length === 15,
+    `iconos de fiesta en los días correctos (${Object.keys(fiestas).length})`,
+  );
+  const sjd = await pagina.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('[data-jd-dia="2026-12-09"]'));
+    return { borde: cs.borderTopColor, ancho: cs.borderTopWidth, fondo: cs.backgroundColor };
+  });
+  r.ok(
+    sjd.borde === "rgb(242, 196, 61)" && sjd.ancho === "2px" && sjd.fondo !== "rgb(242, 196, 61)",
+    `9 dic con contorno dorado, sin relleno (${sjd.ancho} ${sjd.borde}, fondo ${sjd.fondo})`,
+  );
+  // Tocar un día
+  const leer = () =>
+    pagina.evaluate(() => ({
+      h2: document.querySelector("#jd-hoy-t").textContent,
+      num: document.querySelector(".jd-hoja-num").textContent,
+      titulo: document.querySelector(".jd-hoy-titulo").textContent,
+      tambien: document.querySelectorAll(".jd-hoy-grupo .jd-fila").length,
+      grupos: document.querySelectorAll(".jd-hoy-grupo").length,
+      ingles: document.querySelector(".jd-ingles")?.textContent || "",
+      volver: !document.querySelector(".jd-volver").hidden,
+      pulsadas: [...document.querySelectorAll('[aria-pressed="true"][data-jd-dia]')].map((b) =>
+        b.getAttribute("data-jd-dia"),
+      ),
+      arriba: Math.round(document.querySelector(".jd-hoy").getBoundingClientRect().top),
+      medidas: JSON.stringify(window.__medidas),
+    }));
+  const inicial = await leer();
+  await pagina.locator('[data-jd-dia="2026-12-03"]').scrollIntoViewIfNeeded();
+  await pagina.click('[data-jd-dia="2026-12-03"]');
+  await pagina.waitForTimeout(1200);
+  const elegido = await leer();
+  r.ok(
+    elegido.h2 === "Lo del 3 de diciembre" && elegido.num === "3" && /^Día 4:/.test(elegido.titulo),
+    `tocar el 3 dic cambia «Hoy toca» («${elegido.h2}», hoja ${elegido.num}, «${elegido.titulo}»)`,
+  );
+  r.ok(
+    elegido.tambien === 4 && elegido.grupos === 2 && elegido.ingles.includes("In English"),
+    `el 3 dic respeta el tope: 3 «también hoy» + 1 para la noche, con «In English» (${elegido.tambien})`,
+  );
+  r.ok(
+    elegido.volver && elegido.pulsadas.join() === "2026-12-03",
+    `aparece «Volver a hoy» y la ventana queda marcada (aria-pressed ${elegido.pulsadas})`,
+  );
+  r.ok(
+    Math.abs(elegido.arriba) < 120,
+    `la página sube a la tarjeta (sección a ${elegido.arriba}px)`,
+  );
+  r.ok(
+    elegido.medidas.includes('["event","jd_dia",{"fecha":"2026-12-03"}]'),
+    "mide jd_dia con la fecha",
+  );
+  await pagina.click(".jd-volver");
+  await pagina.waitForTimeout(300);
+  const vuelta = await leer();
+  r.ok(
+    vuelta.h2 === inicial.h2 &&
+      vuelta.num === "30" &&
+      vuelta.titulo === inicial.titulo &&
+      !vuelta.volver &&
+      vuelta.pulsadas.length === 0,
+    `«Volver a hoy» lo restaura («${vuelta.h2}», hoja ${vuelta.num})`,
+  );
+  // Teclado: flechas entre ventanas, Enter para elegir
+  await pagina.focus('[data-jd-dia="2026-11-30"]');
+  await pagina.keyboard.press("ArrowRight");
+  await pagina.keyboard.press("ArrowRight");
+  const foco = await pagina.evaluate(() => document.activeElement.getAttribute("data-jd-dia"));
+  const anillo = await pagina.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  await pagina.keyboard.press("Enter");
+  await pagina.waitForTimeout(800);
+  const conTeclado = await leer();
+  await pagina.focus('[data-jd-dia="2026-12-02"]');
+  await pagina.keyboard.press("Home");
+  const inicio = await pagina.evaluate(() => [
+    document.activeElement.getAttribute("data-jd-dia"),
+    [...document.querySelectorAll('[data-jd-dia][tabindex="0"]')].length,
+  ]);
+  r.ok(
+    foco === "2026-12-02" && anillo !== "none",
+    `flecha derecha mueve el foco visible (${foco}, ${anillo})`,
+  );
+  r.ok(conTeclado.h2 === "Lo del 2 de diciembre", `Enter elige el día (${conTeclado.h2})`);
+  r.ok(
+    inicio[0] === "2026-11-29" && inicio[1] === 1,
+    "Inicio va al 29 nov y solo una ventana queda en el orden de Tab",
+  );
+  r.ok(errores.length === 0, `calendario sin errores ${errores.join(" | ")}`);
+  await ctx.close();
+}
+// Fuera del rango ninguna ventana es «hoy», pero el calendario se puede tocar.
+for (const fecha of ["2026-11-28", "2026-12-26"]) {
+  const { ctx, pagina } = await abrir(`${base}/index.html?jd_hoy=${fecha}`, { ancho: 390 });
+  await pagina.locator('[data-jd-dia="2026-12-12"]').scrollIntoViewIfNeeded();
+  await pagina.click('[data-jd-dia="2026-12-12"]');
+  await pagina.waitForTimeout(900);
+  const v = await pagina.evaluate(() => ({
+    h2: document.querySelector("#jd-hoy-t").textContent,
+    titulo: document.querySelector(".jd-hoy-titulo")?.textContent || "",
+    hoy: document.querySelectorAll(".jd-v-hoy").length,
+  }));
+  r.ok(
+    v.hoy === 0 && v.h2 === "Lo del 12 de diciembre" && /^Día 13:/.test(v.titulo),
+    `${fecha}: sin ventana de hoy y el 12 dic se puede tocar («${v.titulo}»)`,
+  );
+  await ctx.close();
+}
+
+// 2c. Cierre sin correo: compartir y, debajo, el aviso «Próximamente»
+console.log("\nCierre sin correo");
+// Color de fondo real (de una captura) en un punto de la página: el gradiente no se puede leer del CSS.
+async function colorEn(pagina, x, y) {
+  const png = await pagina.screenshot({ clip: { x, y, width: 1, height: 1 } });
+  const otra = await navegador.newPage();
+  const rgb = await otra.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = c.height = 1;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    return [...g.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+  }, png.toString("base64"));
+  await otra.close();
+  return rgb;
+}
+const luminancia = ([r0, g0, b0]) =>
+  [r0, g0, b0]
+    .map((c) => c / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+const contraste = (a, b) => {
+  const [l1, l2] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+};
+for (const ancho of [390, 1440]) {
+  const { ctx, pagina } = await abrir(`${base}/index.html?jd_hoy=2026-11-30`, { ancho });
+  await recorrer(pagina);
+  const v = await pagina.evaluate(() => {
+    const cta = document.querySelector(".jd-cta");
+    const comp = document.querySelector(".jd-compartir");
+    return {
+      ultima: [...document.querySelectorAll("[data-jd-modo] section")].pop() === cta,
+      antes: cta.previousElementSibling === comp,
+      acciones: cta.querySelectorAll("a, button, input, form").length,
+      textos: [".jd-pronto-ante", ".jd-h2-cta", ".jd-cta-p", ".jd-firma-pronto"].map(
+        (s) => cta.querySelector(s)?.textContent,
+      ),
+      minis: cta.querySelectorAll(".jd-mini").length,
+      filasMinis: new Set(
+        [...cta.querySelectorAll(".jd-mini")].map((i) => Math.round(i.getBoundingClientRect().top)),
+      ).size,
+      sol: Math.round(cta.querySelector(".jd-sol-disco").getBoundingClientRect().width),
+      estrella: !!cta.querySelector(".jd-belen"),
+      wa: comp.querySelectorAll("[data-jd-compartir]").length,
+    };
+  });
+  const E = CONTENIDO.textosNuevos.estados;
+  r.ok(
+    v.ultima && v.antes && v.wa === 1,
+    `${ancho}: compartir va justo antes del cierre y lleva el WhatsApp`,
+  );
+  r.ok(v.acciones === 0, `${ancho}: el aviso no tiene botón, enlace ni campo (${v.acciones})`);
+  r.ok(
+    v.textos.join("|") ===
+      `${E.proximamente}|${E.correoTitulo}|${E.correoTexto}|Juan Diego Network · ${CONTENIDO.textosNuevos.deStitch.firma}`,
+    `${ancho}: textos del aviso «${v.textos[0]} / ${v.textos[1]}»`,
+  );
+  r.ok(
+    v.minis === 13 && v.filasMinis === (ancho < 768 ? 2 : 1) && v.estrella,
+    `${ancho}: 13 miniaturas en ${v.filasMinis} fila(s) y estrella de Belén`,
+  );
+  r.ok(v.sol <= (ancho < 768 ? 114 : 172), `${ancho}: sol proporcionado (${v.sol}px de diámetro)`);
+  // Contraste del título de compartir sobre su fondo real (a la izquierda del texto).
+  const t = await pagina.evaluate(() => {
+    const h = document.querySelector(".jd-compartir .jd-h2");
+    h.scrollIntoView({ block: "center" });
+    const rango = document.createRange();
+    rango.selectNodeContents(h);
+    const rr = rango.getClientRects()[0];
+    return {
+      x: Math.max(2, Math.round(rr.left) - 6),
+      y: Math.round(rr.top + 2),
+      color: getComputedStyle(h).color,
+    };
+  });
+  await pagina.waitForTimeout(200);
+  const fondo = await colorEn(pagina, t.x, t.y);
+  const tinta = t.color.match(/\d+/g).slice(0, 3).map(Number);
+  const c = contraste(fondo, tinta);
+  r.ok(
+    c >= 4.5,
+    `${ancho}: el título de compartir se lee (contraste ${c.toFixed(1)}:1 sobre rgb(${fondo}))`,
+  );
+  await ctx.close();
+}
+{
+  const { ctx, pagina } = await abrir(`${base}/form/index.html`, { ancho: 1440 });
+  const v = await pagina.evaluate(() => ({
+    titulo: document.querySelector(".jd-h2-cta").textContent,
+    aviso: !!document.querySelector(".jd-pronto, .jd-pronto-ante"),
+    form: !!document.querySelector("[data-jd-form]"),
+  }));
+  r.ok(
+    v.titulo === CONTENIDO.textosNuevos.delPlan.ctaTitulo && !v.aviso && v.form,
+    `con correo el cierre sigue igual: «${v.titulo}» con formulario y sin «Próximamente»`,
+  );
+  await ctx.close();
+}
+
 // 3. Robustez en el anfitrión: globales, doble ejecución, desmontaje
 console.log("\nRobustez en el anfitrión");
 {
@@ -354,12 +746,13 @@ console.log("\nRobustez en el anfitrión");
   r.ok(globales.length === 0, `sin variables globales nuevas ${globales.join(",")}`);
   const contar = () =>
     pagina.evaluate(
-      ([a, b, c, d]) => [a, b, c, d].map((s) => document.querySelectorAll(s).length),
+      (sels) => sels.map((s) => document.querySelectorAll(s).length),
       [
         S(".jd-cinta-1 .jd-cinta-item", true),
         S(".jd-cinta-2 .jd-cinta-item", true),
         S(".jd-minis li", true),
         S(".jd-resultado", true),
+        "[data-jd-dia]",
       ],
     );
   const antes = await contar();
@@ -548,6 +941,8 @@ console.log("\nMovimiento reducido y sin JavaScript");
       tabla: visible(document.querySelector(".jd-tabla")),
       hoy: visible(document.querySelector(".jd-hoy-titulo")),
       whatsapp: visible(document.querySelector("[data-jd-compartir]")),
+      hitos: [...document.querySelectorAll(".jd-ruta-lista li")].filter(visible).length,
+      ventanas: document.querySelectorAll("[data-jd-dia]").length,
       correo: document.querySelectorAll('input[type="email"]').length,
     };
   });
@@ -560,6 +955,10 @@ console.log("\nMovimiento reducido y sin JavaScript");
     "sin JS: tabla «¿Por dónde empezar?», «Hoy toca» y WhatsApp visibles",
   );
   r.ok(v.correo === 0, "sin JS y sin configurar: no hay campo de correo");
+  r.ok(
+    v.hitos === 6 && v.ventanas === 0,
+    `sin JS: la ruta se ve como lista de 6 hitos (${v.hitos})`,
+  );
   const saltos = await pagina.evaluate(() =>
     [...document.querySelectorAll("[data-jd-ir]")].map((b) => getComputedStyle(b).visibility),
   );
@@ -655,9 +1054,9 @@ console.log("\nFecha que cambia y HTML que llega tarde");
   await pagina.clock.setSystemTime(new Date("2026-12-10T07:30:00-06:00"));
   await pagina.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   const despues = await pagina.textContent(".jd-hoy-titulo");
-  const tramo = await pagina.getAttribute(".jd-nodo.jd-actual", "data-jd-hito");
+  const hoyCal = await pagina.getAttribute(".jd-v-hoy", "data-jd-dia");
   r.ok(
-    /^Día 10:/.test(antes) && /^Día 11:/.test(despues) && tramo === "san-juan-diego",
+    /^Día 10:/.test(antes) && /^Día 11:/.test(despues) && hoyCal === "2026-12-10",
     `al volver a la pestaña al día siguiente cambia «Hoy toca» («${antes}» → «${despues}»)`,
   );
   await ctx.close();

@@ -295,11 +295,27 @@
       return 5;
     }
 
+    // Día que muestra «Hoy toca»: hoy, o el que se tocó en el calendario.
+    let elegido = null;
+    const tituloHoy = $("#jd-hoy-t");
+    const textoTituloHoy = tituloHoy ? tituloHoy.textContent : "";
+    const pie = $(".jd-hoy-pie");
+    let volver = null;
+    if (pie) {
+      volver = document.createElement("button");
+      volver.type = "button";
+      volver.className = "jd-btn jd-btn-linea jd-btn-chico jd-volver";
+      volver.innerHTML = `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"/></svg><span>${esc(T.volverHoy)}</span>`;
+      volver.hidden = true;
+      pie.insertBefore(volver, pie.firstChild);
+    }
+
     function renderHoy() {
       const cuerpo = $(".jd-hoy-cuerpo");
       if (!cuerpo) return;
-      const estado = HOY.estadoDelDia(DIAS, fecha);
-      const [a, m, d] = fecha.split("-").map(Number);
+      const f = elegido || fecha;
+      const estado = HOY.estadoDelDia(DIAS, f);
+      const [a, m, d] = f.split("-").map(Number);
       const diaSemana = DIAS_SEMANA[new Date(a, m - 1, d).getDay()];
       const hoja = `<div class="jd-hoja" aria-hidden="true"><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-hoja-dia">${esc(diaSemana)}</span><span class="jd-hoja-num">${d}</span><span class="jd-hoja-mes">${esc(MESES[m - 1])}</span></div><p class="jd-oculto">${esc(diaSemana)} ${d} de ${esc(MESES[m - 1])}</p>`;
       let detalle = "";
@@ -320,7 +336,7 @@
         } else if (dia.celebracion) {
           celebra = dia.titular ? `${dia.celebracion} · ${dia.titular}` : dia.celebracion;
         } else {
-          celebra = T.semanasAdviento[Math.min(semanaAdviento(fecha), 4) - 1] || "";
+          celebra = T.semanasAdviento[Math.min(semanaAdviento(f), 4) - 1] || "";
         }
         const ep = dia.principal;
         const p = podcast(ep.pid);
@@ -338,36 +354,137 @@
             ? `<div class="jd-hoy-grupo"><p class="jd-rotulo jd-hoy-grupo-t">${icono || ""}${esc(titulo)}</p><ul class="jd-filas">${lista.map(fila).join("")}</ul></div>`
             : "";
         detalle = `<p class="jd-hoy-celebra">${esc(celebra)}</p><div class="jd-hoy-principal">${portadaImg(p, "jd-hoy-portada", 120)}<div class="jd-hoy-textos"><p class="jd-hoy-prog">${esc(p.titulo)}</p><h3 class="jd-hoy-titulo"><a href="${esc(url(ep.enlace))}">${esc(ep.titulo)}</a></h3></div><p class="jd-hoy-meta">${minutos(ep.duracion)}</p><button type="button" class="jd-play jd-play-grande" data-jd-ep="${ep.i}" aria-label="${esc(T.reproducir)}: ${esc(ep.titulo)}"></button></div>${inglesHtml}${grupo(T.tambienHoy, dia.tambienHoy.filter(Boolean))}${grupo(T.paraLaNoche, dia.noche ? [dia.noche] : [], ICONOS.luna)}`;
-        if (tarde) tarde.hidden = !(estado.tipo === "dia" && fecha > "2026-11-30");
+        if (tarde) tarde.hidden = !!elegido || !(estado.tipo === "dia" && f > "2026-11-30");
         if (mandar) mandar.hidden = false;
       }
       cuerpo.innerHTML = `${hoja}<div class="jd-hoy-detalle">${detalle}</div>`;
+      if (tituloHoy)
+        tituloHoy.textContent = elegido
+          ? T.loDel.replace("{fecha}", `${d} de ${MESES[m - 1]}`)
+          : textoTituloHoy;
+      if (volver) volver.hidden = !elegido;
     }
 
-    // Ruta del mes y corona de Adviento según la fecha.
+    // Corona de Adviento según la fecha.
     function marcarFecha() {
-      const tramo = HOY.tramoDeRuta(fecha);
-      $$(".jd-nodo").forEach((n) => {
-        n.classList.toggle("jd-actual", n.getAttribute("data-jd-hito") === tramo);
-      });
       const semana = semanaAdviento(fecha);
       $$("[data-jd-vela]").forEach((v) => {
         v.classList.toggle("jd-encendida", +v.getAttribute("data-jd-vela") <= semana);
       });
-      centrarRuta();
     }
 
-    function centrarRuta() {
-      const carril = $(".jd-ruta-carril");
-      const actual = $(".jd-nodo.jd-actual");
-      if (!carril || !actual || carril.scrollWidth <= carril.clientWidth + 1) return;
-      const rc = carril.getBoundingClientRect();
-      const ra = actual.getBoundingClientRect();
-      carril.scrollLeft += ra.left + ra.width / 2 - (rc.left + rc.width / 2);
+    // CALENDARIO DE ADVIENTO. Las 27 ventanas se arman aquí con los datos del calendario que ya
+    // viajan en el script: no van en el HTML (pesan menos y Beamly no las toca). Los rótulos salen
+    // de la lista de hitos del HTML, que es lo que se ve sin JS.
+    const VELA =
+      '<path d="M9.5 10.5h5V20h-5z"/><path class="jd-v-relleno" d="M12 3.5c1.7 2 1.7 3.8 0 5.2-1.7-1.4-1.7-3.2 0-5.2Z"/>';
+    const FAROL = '<path d="M8.5 7.5h7L14 18h-4zM9.5 5.5h5M10.5 20h3M12 3.5v2"/>';
+    const ICO_DIA = {
+      domingo: VELA,
+      gaudete: VELA,
+      sjd: '<path d="M12 4v16M7.5 9h9"/>',
+      gpe: '<circle cx="12" cy="9.5" r="4.5"/><path d="M12 7v3.5M12 14v6.5l-3-2"/>',
+      posada: FAROL,
+      nochebuena: FAROL,
+      navidad:
+        '<path class="jd-v-relleno" d="M12 2l1.2 7.3 6.8 1.7-6.8 1.6L12 22l-1.2-9.4L4 11l6.8-1.7z"/>',
+    };
+    const ruta = $(".jd-ruta");
+    const listaRuta = $(".jd-ruta-lista");
+    let cal = null;
+    if (ruta && listaRuta) {
+      const hito = (id, sel) => {
+        const li = $(`[data-jd-hito="${id}"]`, listaRuta);
+        return li && $(sel, li) ? esc($(sel, li).textContent) : "";
+      };
+      let html = "";
+      let k = 0;
+      const ventanas = (n) => {
+        for (const fin = k + n; k < fin && k < DIAS.length; k++) {
+          const f = DIAS[k].fecha;
+          const [a, m, d] = f.split("-").map(Number);
+          const sem = DIAS_SEMANA[new Date(a, m - 1, d).getDay()];
+          const fiesta = HOY.fiestaDelDia(f);
+          html += `<button type="button" class="jd-v${k === 14 ? " jd-cal-ini" : ""}" data-jd-dia="${f}"${fiesta ? ` data-jd-fiesta="${fiesta}"` : ""} data-jd-l="${esc(sem.charAt(0).toUpperCase() + sem.slice(1))} ${d} de ${MESES[m - 1]}" aria-pressed="false"><span class="jd-v-et">${esc(T.calHoy)}</span><span class="jd-v-sem">${esc(sem.slice(0, 3))}</span><span class="jd-v-num">${d}</span>${fiesta ? `<svg class="jd-v-ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_DIA[fiesta]}</svg>` : '<span class="jd-v-ico"></span>'}</button>`;
+        }
+      };
+      HOY.BANDAS_CAL.forEach(([id, n], i) => {
+        // Guadalupe cruza el salto de fila: arriba solo la fecha y abajo solo la celebración.
+        const cuando = i === 3 ? "" : hito(id, ".jd-nodo-fecha");
+        const celebra = i === 2 ? "" : hito(id, ".jd-nodo-celebra");
+        html += `<p class="jd-cal-banda${i > 2 ? " jd-cal-b2" : ""}${i === 3 ? " jd-cal-ini" : ""}${id === "guadalupe" ? " jd-cal-gpe" : ""}" data-jd-n="${n}">${cuando ? `<span class="jd-cal-fecha">${cuando}</span>` : ""}${celebra ? `<span class="jd-cal-celebra">${celebra}</span>` : ""}</p>`;
+        if (i === 2) ventanas(14);
+        if (i === 5) ventanas(13);
+      });
+      const caja = document.createElement("div");
+      caja.className = "jd-cal-caja";
+      caja.innerHTML = `<p class="jd-cal-toca">${esc(T.calToca)}</p><div class="jd-cal" role="group" aria-label="${esc(($(".jd-rotulo", ruta) || ruta).textContent)}">${html}</div><p class="jd-cal-desliza" aria-hidden="true">${esc(T.deslizaRuta)} →</p><p class="jd-cal-ley" aria-hidden="true"><span class="jd-ley-pasado">${esc(T.calYaPaso)}</span><span class="jd-ley-hoy">${esc(T.calHoy)}</span><span class="jd-ley-futuro">${esc(T.calPorVenir)}</span></p><p class="jd-cal-siempre"><span class="jd-cal-luna">${ICONOS.luna}</span><span><em>${hito("todos-los-dias", ".jd-nodo-fecha")} · ${hito("todos-los-dias", ".jd-nodo-celebra")}:</em> ${hito("todos-los-dias", ".jd-nodo-escucha")}</span></p>`;
+      listaRuta.parentNode.insertBefore(caja, listaRuta);
+      cal = $(".jd-cal", caja);
+      // El tramo que cubre cada rótulo solo importa en la rejilla (en móvil van en fila sobre el carril).
+      $$("[data-jd-n]", cal).forEach((b) => {
+        b.style.gridColumnEnd = `span ${b.getAttribute("data-jd-n")}`;
+      });
+      ruta.classList.add("jd-cal-listo");
+    }
+
+    // Estado de cada ventana: pasada, hoy o por venir; la elegida lleva aria-pressed y es la que
+    // recibe el foco con Tab (las flechas mueven entre ventanas).
+    function marcarCal() {
+      if (!cal) return;
+      const todas = $$("[data-jd-dia]", cal);
+      const fechas = todas.map((b) => b.getAttribute("data-jd-dia"));
+      const foco =
+        elegido ||
+        (fechas.indexOf(fecha) >= 0
+          ? fecha
+          : fecha < fechas[0]
+            ? fechas[0]
+            : fechas[fechas.length - 1]);
+      const textos = { pasado: T.calYaPaso, hoy: T.calHoy, futuro: T.calPorVenir };
+      todas.forEach((b, i) => {
+        const e = HOY.estadoVentana(fechas[i], fecha);
+        b.classList.toggle("jd-v-pasado", e === "pasado");
+        b.classList.toggle("jd-v-hoy", e === "hoy");
+        b.setAttribute("aria-pressed", String(fechas[i] === elegido));
+        b.setAttribute("aria-label", `${b.getAttribute("data-jd-l")} (${textos[e].toLowerCase()})`);
+        if (e === "hoy") b.setAttribute("aria-current", "date");
+        else b.removeAttribute("aria-current");
+        b.tabIndex = fechas[i] === foco ? 0 : -1;
+      });
+    }
+
+    // Carril de móvil: al cargar queda centrado en la ventana de hoy (o la elegida).
+    function centrarCal() {
+      if (!cal || cal.scrollWidth <= cal.clientWidth + 1) return;
+      const v = $('[data-jd-dia][tabindex="0"]', cal);
+      if (!v) return;
+      const rc = cal.getBoundingClientRect();
+      const rv = v.getBoundingClientRect();
+      cal.scrollLeft += rv.left + rv.width / 2 - (rc.left + rc.width / 2);
+    }
+
+    function elegirDia(f) {
+      elegido = f === fecha ? null : f;
+      renderHoy();
+      marcarCal();
+      medir("jd_dia", { fecha: f });
+      const hoy = $(".jd-hoy");
+      if (hoy) hoy.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+    }
+
+    function volverAHoy() {
+      elegido = null;
+      renderHoy();
+      marcarCal();
+      // El botón desaparece: el foco pasa al título de la sección.
+      if (tituloHoy) tituloHoy.focus({ preventScroll: true });
     }
 
     renderHoy();
     marcarFecha();
+    marcarCal();
+    centrarCal();
 
     // Enlaces dentro de un iframe salen a la ventana principal.
     function enlacesIframe() {
@@ -595,6 +712,15 @@
         saltar(ir.getAttribute("data-jd-ir"));
         return;
       }
+      const dia = t.closest("[data-jd-dia]");
+      if (dia) {
+        elegirDia(dia.getAttribute("data-jd-dia"));
+        return;
+      }
+      if (t.closest(".jd-volver")) {
+        volverAHoy();
+        return;
+      }
       const ep = t.closest("[data-jd-ep]");
       if (ep) {
         ev.preventDefault();
@@ -654,6 +780,20 @@
       }
       const comp = t.closest("[data-jd-compartir]");
       if (comp) medir("jd_compartir", { canal: comp.getAttribute("data-jd-compartir") });
+    });
+
+    // Teclado en el calendario: flechas izquierda y derecha entre ventanas, Inicio y Fin.
+    escuchar(raiz, "keydown", (ev) => {
+      const v = ev.target instanceof Element ? ev.target.closest("[data-jd-dia]") : null;
+      const paso = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[ev.key];
+      if (!v || !paso) return;
+      const todas = $$("[data-jd-dia]", cal);
+      const s = todas[Math.max(0, Math.min(todas.length - 1, todas.indexOf(v) + paso))];
+      ev.preventDefault();
+      todas.forEach((b) => {
+        b.tabIndex = b === s ? 0 : -1;
+      });
+      s.focus();
     });
 
     // Puntos de los carruseles (móvil).
@@ -910,8 +1050,11 @@
       const nueva = calcularFecha();
       if (!document.hidden && nueva !== fecha) {
         fecha = nueva;
+        if (elegido === fecha) elegido = null;
         renderHoy();
         marcarFecha();
+        marcarCal();
+        centrarCal();
       }
     });
     actualizarPausa();
@@ -944,14 +1087,7 @@
             cy: r.top - base.top + r.height / 2,
           };
         };
-        const necesarios = [
-          ".jd-hilo-origen",
-          ".jd-ruta-int",
-          ".jd-e1",
-          ".jd-riel",
-          ".jd-redes",
-          ".jd-sol",
-        ];
+        const necesarios = [".jd-hilo-origen", ".jd-e1", ".jd-riel", ".jd-redes", ".jd-sol"];
         if (necesarios.some((s) => !$(s))) return false;
         // El SVG mide lo mismo que la raíz; se encoge antes de medir para no estirar la página.
         svg.setAttribute("height", "0");
@@ -962,9 +1098,6 @@
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
         const o = rel($(".jd-hilo-origen"));
-        const nodos = $$(".jd-nodo-punto").map(rel);
-        const rutaInt = rel($(".jd-ruta-int"));
-        const ruta = rel($(".jd-ruta"));
         const e1 = rel($(".jd-e1"));
         const riel = rel($(".jd-riel"));
         const xr = riel.x + 1;
@@ -985,37 +1118,9 @@
           x = r2(nx);
           y = r2(ny);
         };
-        const codo = (nx, ny) => {
-          d.push(`Q${x} ${r2(ny)} ${r2(nx)} ${r2(ny)}`);
-          x = r2(nx);
-          y = r2(ny);
-        };
-        const codoAbajo = (nx, ny) => {
-          d.push(`Q${r2(nx)} ${y} ${r2(nx)} ${r2(ny)}`);
-          x = r2(nx);
-          y = r2(ny);
-        };
-        const ultimoNodo = nodos[nodos.length - 1];
-        const carril = $(".jd-ruta-carril");
-        const enFila =
-          nodos.length > 1 &&
-          carril.scrollWidth <= carril.clientWidth + 1 &&
-          Math.abs(nodos[0].cy - ultimoNodo.cy) < 2 &&
-          ultimoNodo.cx - nodos[0].cx > W * 0.5;
-        if (enFila) {
-          // Escritorio: baja por la izquierda, recorre la línea de la ruta y sale por la derecha.
-          const ly = nodos[0].cy;
-          const rad = 28;
-          const xd = rutaInt.r - 30;
-          linea(x, ly - rad);
-          codo(x + rad, ly);
-          linea(xd - rad, ly);
-          codoAbajo(xd, ly + rad);
-          linea(xd, ruta.b - 40);
-          curva(xr, e1.y + 64);
-        } else if (Math.abs(xr - x) > 1) {
-          curva(xr, e1.y + 40);
-        }
+        // Baja recto por el margen izquierdo, como en las estaciones: pasa junto a «Hoy toca» y al
+        // calendario sin cruzar sus ventanas, y al final se curva hacia el sol del cierre.
+        if (Math.abs(xr - x) > 1) curva(xr, e1.y + 40);
         linea(xr, redes.b + 12);
         curva(sol.cx, sol.y - 116);
         linea(sol.cx, sol.b);
@@ -1037,7 +1142,7 @@
         const dash = `${largo} ${largo}`;
         trazo.style.strokeDasharray = dash;
         if (halo) halo.style.strokeDasharray = dash;
-        medallones = $$(".jd-insignia, .jd-nodo").map((el) => ({ el, y: rel(el).cy }));
+        medallones = $$(".jd-insignia").map((el) => ({ el, y: rel(el).cy }));
         svg.classList.add("jd-listo");
         return true;
       }
@@ -1132,13 +1237,17 @@
 
     // Medidas que dependen del tamaño: ancho, cielo, hilo y alto para el iframe.
     let temporizador = 0;
+    let anchoCal = raiz.clientWidth;
     const remedir = () => {
       clearTimeout(temporizador);
       temporizador = setTimeout(() => {
         ajustarAncho();
         if (cielo) cielo.dimensionar();
         if (hilo) hilo.medir();
-        centrarRuta();
+        if (anchoCal !== raiz.clientWidth) {
+          anchoCal = raiz.clientWidth;
+          centrarCal();
+        }
         amanecer();
         avisarAlto();
       }, 120);
@@ -1180,7 +1289,9 @@
     avisarAlto();
     if (document.fonts?.ready) document.fonts.ready.then(remedir, () => {});
 
-    // FORMULARIO (solo existe en el HTML cuando la configuración está completa).
+    // @jd:correo
+    // FORMULARIO (solo existe en el HTML cuando la configuración está completa; sin ella el build
+    // quita este bloque y su CSS, marcados con @jd:correo).
     const form = $("[data-jd-form]");
     if (form) {
       form.hidden = false;
@@ -1265,6 +1376,7 @@
           });
       });
     }
+    // @jd:fin
 
     // Autodesmontaje: si la raíz sale del documento (router de Beamly), se para todo.
     const vigia = setInterval(() => {

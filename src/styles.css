@@ -1007,11 +1007,11 @@
   color: var(--jd-oro-claro);
 }
 
-/* LA RUTA DEL MES */
+/* LA RUTA DEL MES: calendario de Adviento. Las ventanas las arma app.js; sin JS se ve la lista. */
 #jdn-dic .jd-ruta {
   position: relative;
-  padding: 48px 0 88px;
-  background: linear-gradient(180deg, var(--jd-manto) 0%, var(--jd-morado) 100%);
+  padding: 48px 0 72px;
+  background: linear-gradient(180deg, var(--jd-manto) 0%, #211e49 55%, var(--jd-morado) 100%);
 }
 
 #jdn-dic .jd-ruta-int {
@@ -1022,209 +1022,21 @@
   margin-bottom: 10px;
 }
 
-#jdn-dic .jd-ruta-desliza {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--jd-oro);
-}
-
-#jdn-dic.jd-js .jd-ruta-desliza .jd-ico {
-  animation: jd-empuja 1.6s ease-in-out infinite;
-}
-
-@keyframes jd-empuja {
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-#jdn-dic .jd-ruta-carril {
-  margin: 24px -20px 0;
-  padding: 0 20px 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-#jdn-dic .jd-ruta-carril::-webkit-scrollbar {
-  display: none;
-}
-
 #jdn-dic .jd-ruta-lista {
-  position: relative;
-  display: flex;
+  display: grid;
   gap: 16px;
-  width: max-content;
-  padding: 0 calc(50cqi - 130px);
+  margin-top: 32px;
 }
 
-#jdn-dic .jd-ruta-lista::before {
-  content: "";
-  position: absolute;
-  top: 27px;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: rgba(242, 196, 61, 0.85);
-  box-shadow: 0 0 10px rgba(242, 196, 61, 0.8);
-}
-
-#jdn-dic .jd-nodo {
-  position: relative;
-  display: flex;
-  flex: 0 0 220px;
-  flex-direction: column;
-  align-items: center;
-  scroll-snap-align: center;
-  text-align: center;
-}
-
-#jdn-dic .jd-nodo-punto {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-}
-
-#jdn-dic .jd-nodo-punto > span {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--jd-oro);
-  border-radius: 50%;
-  background: #1d1f40;
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-#jdn-dic .jd-nodo-punto > span::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--jd-oro);
-}
-
-#jdn-dic .jd-nodo-ico {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  border: 2px solid var(--jd-oro);
-  border-radius: 50%;
-  background: #2a1850;
-  fill: none;
-  stroke: var(--jd-oro);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  box-shadow: 0 0 18px rgba(242, 196, 61, 0.45);
-}
-
-#jdn-dic .jd-nodo-ico-relleno {
-  fill: var(--jd-oro);
-  stroke: none;
-}
-
-#jdn-dic .jd-nodo-guadalupe .jd-nodo-ico {
-  width: 44px;
-  height: 44px;
-  border-color: var(--jd-rosa-texto);
-  background: var(--jd-rosa);
-  stroke: var(--jd-crema);
-  box-shadow: 0 0 22px rgba(200, 80, 106, 0.7);
-}
-
-#jdn-dic .jd-nodo-aqui {
-  visibility: hidden;
-  margin-top: 6px;
-  padding: 2px 10px;
-  border-radius: 9999px;
-  background: var(--jd-oro);
-  color: var(--jd-tinta);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-#jdn-dic .jd-nodo.jd-actual .jd-nodo-aqui {
-  visibility: visible;
-}
-
-#jdn-dic .jd-nodo.jd-actual .jd-nodo-punto > span {
-  width: 36px;
-  height: 36px;
-  border: 0;
-  background: var(--jd-oro);
-  box-shadow: 0 0 24px rgba(242, 196, 61, 0.95);
-}
-
-#jdn-dic .jd-nodo.jd-actual .jd-nodo-punto > span::after {
-  top: 11px;
-  left: 11px;
-  width: 14px;
-  height: 14px;
-  background: var(--jd-tinta);
-}
-
-#jdn-dic .jd-nodo.jd-actual .jd-nodo-punto::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(242, 196, 61, 0.35);
-}
-
-#jdn-dic.jd-js .jd-nodo.jd-actual .jd-nodo-punto::before {
-  animation: jd-pulso 2.2s ease-out infinite;
-}
-
-#jdn-dic .jd-nodo.jd-actual .jd-nodo-ico {
-  transform: scale(1.12);
-  box-shadow: 0 0 28px rgba(242, 196, 61, 0.95);
-}
-
-@keyframes jd-pulso {
-  from {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-
-  to {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
-
-#jdn-dic .jd-nodo-texto {
-  width: 100%;
-  margin-top: 10px;
-  padding: 14px 14px 16px;
-  border: 1px solid rgba(242, 196, 61, 0.4);
-  border-radius: 16px;
-  background: rgba(254, 255, 236, 0.06);
+#jdn-dic .jd-cal-listo .jd-ruta-lista {
+  display: none;
 }
 
 #jdn-dic .jd-nodo-fecha {
   font-family: var(--jd-f-titulo);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
-  font-variant-numeric: lining-nums;
 }
 
 #jdn-dic .jd-nodo-celebra {
@@ -1236,15 +1048,304 @@
   color: var(--jd-oro);
 }
 
-#jdn-dic .jd-nodo-guadalupe .jd-nodo-celebra {
-  color: var(--jd-rosa-texto);
-}
-
 #jdn-dic .jd-nodo-escucha {
   margin-top: 8px;
   font-size: 14px;
-  line-height: 1.6;
   color: rgba(254, 255, 236, 0.78);
+}
+
+#jdn-dic .jd-cal-toca {
+  margin-top: 12px;
+  font-family: var(--jd-f-titulo);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--jd-oro);
+}
+
+/* Móvil: carril deslizable con los rótulos en una fila encima de las ventanas. Arranca a la
+   derecha del hilo dorado y solo se sangra hasta el borde derecho: el hilo nunca pasa por debajo. */
+#jdn-dic .jd-cal {
+  display: grid;
+  grid-template-columns: repeat(27, 64px);
+  column-gap: 10px;
+  margin: 24px -20px 0 0;
+  padding: 8px 20px 12px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+
+#jdn-dic .jd-cal::-webkit-scrollbar {
+  display: none;
+}
+
+/* En el carril los textos del rótulo se quedan pegados al borde izquierdo mientras su tramo
+   esté a la vista. */
+#jdn-dic .jd-cal-banda {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(242, 196, 61, 0.5);
+  font-family: var(--jd-f-titulo);
+  line-height: 1.25;
+  text-align: left;
+}
+
+#jdn-dic .jd-cal-banda > * {
+  position: sticky;
+  left: 8px;
+}
+
+#jdn-dic .jd-cal-fecha {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#jdn-dic .jd-cal-celebra {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-cal-gpe {
+  border-top-color: rgba(238, 147, 167, 0.6);
+}
+
+#jdn-dic .jd-cal-gpe > * {
+  color: var(--jd-rosa-texto);
+}
+
+#jdn-dic .jd-cal-gpe .jd-cal-fecha {
+  font-size: 13px;
+}
+
+/* Ventana en forma de nicho: arco arriba. Las proporciones van en % para servir a 76 y a 64 px. */
+#jdn-dic .jd-v {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 76 / 100;
+  padding: 8px 0;
+  border: 1px solid rgba(242, 196, 61, 0.4);
+  border-radius: 50% 50% 16% 16% / 38% 38% 12% 12%;
+  background-color: rgba(254, 255, 236, 0.05);
+  color: rgba(254, 255, 236, 0.6);
+  scroll-snap-align: center;
+}
+
+#jdn-dic .jd-v:hover {
+  background-color: rgba(254, 255, 236, 0.08);
+  color: var(--jd-crema);
+}
+
+#jdn-dic .jd-v-sem {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#jdn-dic .jd-v-num {
+  font-family: var(--jd-f-titulo);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+#jdn-dic .jd-v-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--jd-oro);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#jdn-dic .jd-v-relleno {
+  fill: currentColor;
+  stroke: none;
+}
+
+#jdn-dic .jd-v-et {
+  display: none;
+}
+
+/* Ya pasó: ventana abierta, interior ámbar. La puerta gira sobre el borde izquierdo hacia quien
+   mira y queda fuera, como hoja fina en perspectiva. */
+#jdn-dic .jd-v-pasado {
+  border-color: var(--jd-oro);
+  background-color: #3a2a10;
+  box-shadow: inset 0 0 18px rgba(242, 196, 61, 0.35);
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-v-pasado::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  border: 1px solid rgba(242, 196, 61, 0.6);
+  border-radius: inherit;
+  background: var(--jd-manto);
+  transform: perspective(400px) rotateY(-100deg);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+#jdn-dic [data-jd-fiesta="gaudete"] .jd-v-ico {
+  color: var(--jd-rosa-texto);
+}
+
+#jdn-dic [data-jd-fiesta="sjd"] {
+  border: 2px solid var(--jd-oro);
+}
+
+#jdn-dic [data-jd-fiesta="gpe"] {
+  border: 2px solid var(--jd-rosa);
+  background-color: rgba(200, 80, 106, 0.1);
+  box-shadow: 0 0 20px rgba(200, 80, 106, 0.3);
+  color: var(--jd-rosa-texto);
+}
+
+#jdn-dic [data-jd-fiesta="nochebuena"] {
+  border-color: var(--jd-rojo);
+  background-color: rgba(179, 40, 45, 0.2);
+}
+
+#jdn-dic [data-jd-fiesta="navidad"] {
+  border: 2px solid var(--jd-oro);
+  background-color: rgba(242, 196, 61, 0.2);
+  box-shadow: 0 0 25px rgba(242, 196, 61, 0.4);
+  color: var(--jd-crema);
+}
+
+#jdn-dic .jd-v.jd-v-hoy {
+  z-index: 2;
+  border: 2px solid var(--jd-crema);
+  background-color: var(--jd-oro);
+  box-shadow: 0 0 40px rgba(242, 196, 61, 0.6);
+  color: var(--jd-tinta);
+  transform: scale(1.08);
+}
+
+#jdn-dic .jd-v-hoy .jd-v-ico,
+#jdn-dic [data-jd-fiesta="gpe"] .jd-v-ico {
+  color: inherit;
+}
+
+#jdn-dic .jd-v-hoy .jd-v-et {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  display: block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--jd-oro);
+  color: var(--jd-tinta);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  translate: -50% 0;
+}
+
+/* Día elegido: anillo crema por fuera; conserva su estado. */
+#jdn-dic .jd-v[aria-pressed="true"] {
+  outline: 2px solid var(--jd-crema);
+  outline-offset: 3px;
+}
+
+#jdn-dic .jd-cal-desliza {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-cal-ley {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  color: rgba(254, 255, 236, 0.7);
+}
+
+#jdn-dic .jd-cal-ley > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#jdn-dic .jd-cal-ley > *::before {
+  content: "";
+  width: 16px;
+  height: 20px;
+  border: 1px solid rgba(242, 196, 61, 0.4);
+  border-radius: 8px 8px 4px 4px;
+  background: rgba(254, 255, 236, 0.05);
+}
+
+#jdn-dic .jd-ley-pasado::before {
+  border-color: var(--jd-oro);
+  background: #3a2a10;
+}
+
+#jdn-dic .jd-ley-hoy {
+  font-weight: 700;
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-ley-hoy::before {
+  border-color: var(--jd-crema);
+  background: var(--jd-oro);
+}
+
+#jdn-dic .jd-cal-siempre {
+  margin-top: 28px;
+  font-family: var(--jd-f-titulo);
+  font-size: 17px;
+  font-style: italic;
+  color: rgba(254, 255, 236, 0.85);
+}
+
+#jdn-dic .jd-cal-siempre em {
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-cal-luna {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  color: var(--jd-oro);
+}
+
+#jdn-dic .jd-cal-luna::before,
+#jdn-dic .jd-cal-luna::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(242, 196, 61, 0.3);
+}
+
+#jdn-dic .jd-cal-luna .jd-ico {
+  width: 20px;
+  height: 20px;
 }
 
 /* ESTACIONES */
@@ -1944,6 +2045,13 @@
 #jdn-dic .jd-compartir {
   position: relative;
   padding: 80px 0 96px;
+  color: var(--jd-tinta);
+}
+
+/* El título cae siempre sobre el rosa del alba (contraste AA también en móvil). Con correo el
+   alba termina en crema, donde empieza el formulario; sin correo sigue hasta el aviso. */
+/* @jd:correo */
+#jdn-dic .jd-compartir {
   background:
     radial-gradient(
       ellipse 70% 420px at 50% -40px,
@@ -1953,15 +2061,26 @@
     linear-gradient(
       180deg,
       #6b3f6e 0,
-      #a3647f 90px,
-      #d58d97 180px,
-      var(--jd-alba) 30%,
-      #f3c9b8 62%,
+      var(--jd-alba) 64px,
+      var(--jd-alba) 40%,
+      #f3c9b8 65%,
       #fbf1d8 88%,
       var(--jd-crema) 100%
     );
-  color: var(--jd-tinta);
 }
+/* @jd:fin */
+/* @jd:pronto */
+#jdn-dic .jd-compartir {
+  padding-bottom: 72px;
+  background:
+    radial-gradient(
+      ellipse 70% 420px at 50% -40px,
+      rgba(255, 196, 160, calc(0.55 * var(--jd-amanece, 0.6))),
+      rgba(232, 165, 152, 0) 70%
+    ),
+    linear-gradient(180deg, #6b3f6e 0, var(--jd-alba) 64px);
+}
+/* @jd:fin */
 
 #jdn-dic .jd-compartir-int {
   max-width: 1000px;
@@ -1969,6 +2088,8 @@
 }
 
 #jdn-dic .jd-compartir .jd-h2 {
+  font-size: 40px;
+  line-height: 1.05;
   color: var(--jd-tinta);
 }
 
@@ -2022,7 +2143,7 @@
 
 /* Más oscuro que --jd-oliva-texto: sobre el rosa del alba este no llegaba a 4.5:1. */
 #jdn-dic .jd-hashtag {
-  color: #575604;
+  color: var(--jd-tinta);
 }
 
 #jdn-dic .jd-redes-iconos {
@@ -2039,7 +2160,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: var(--jd-oliva-texto);
+  color: var(--jd-tinta);
   transition: background-color 0.2s ease;
 }
 
@@ -2067,39 +2188,72 @@
 #jdn-dic .jd-sol {
   position: relative;
   width: 240px;
-  height: 120px;
+  aspect-ratio: 360 / 140;
   margin: 40px auto 0;
-  clip-path: inset(-200px -200px 0 -200px);
+  clip-path: inset(-300px -300px 0 -300px);
 }
 
-#jdn-dic .jd-sol-disco {
+#jdn-dic .jd-sol::before {
+  content: "";
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 100%;
+  height: 1.5px;
+  background: rgba(152, 150, 6, 0.3);
+}
+
+#jdn-dic .jd-sol-disco {
+  position: absolute;
+  bottom: 0;
+  left: 26.4%;
+  width: 47.2%;
+  aspect-ratio: 2 / 1;
   border-radius: 9999px 9999px 0 0;
-  background: linear-gradient(to top, #f2c43d 0%, #fad368 60%, #f2c43d 100%);
-  box-shadow: 0 0 100px 30px rgba(242, 196, 61, 0.35);
+  background: var(--jd-oro);
+  box-shadow: 0 0 80px 24px rgba(242, 196, 61, 0.3);
   transition: translate 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#jdn-dic .jd-sol-disco::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  width: 76%;
+  aspect-ratio: 2 / 1;
+  border-radius: 9999px 9999px 0 0;
+  background: rgba(246, 209, 102, 0.6);
 }
 
 #jdn-dic .jd-sol-rayos {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 150%;
-  max-width: none;
-  translate: -50% 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
   fill: none;
-  stroke: var(--jd-oro);
-  stroke-width: 1.6;
+  stroke: rgba(242, 196, 61, 0.55);
+  stroke-width: 1;
   stroke-linecap: round;
   transition:
     opacity 1.6s ease 0.5s,
     scale 1.6s ease 0.5s;
-  transform-origin: 50% 100%;
 }
+
+/* @jd:pronto */
+#jdn-dic .jd-belen {
+  width: 48px;
+  height: 56px;
+  margin: 0 auto 32px;
+  fill: var(--jd-oro);
+  filter: drop-shadow(0 0 10px rgba(242, 196, 61, 0.7));
+}
+
+#jdn-dic .jd-belen-c {
+  fill: var(--jd-crema);
+}
+/* @jd:fin */
 
 #jdn-dic .jd-hilo-fin {
   position: absolute;
@@ -2126,7 +2280,52 @@
   color: var(--jd-pizarra);
 }
 
-#jdn-dic .jd-cta-alterno,
+/* @jd:pronto */
+#jdn-dic .jd-cta.jd-pronto {
+  padding: 0 0 80px;
+  background: linear-gradient(180deg, var(--jd-alba) 0, #f5d3b8 40%, var(--jd-crema) 75%);
+}
+
+#jdn-dic .jd-pronto .jd-sol {
+  margin-top: 0;
+}
+
+/* Oliva oscuro y no el de marca: en 12 px el oliva de marca no llega a AA sobre el alba. */
+#jdn-dic .jd-pronto-ante {
+  margin: 32px 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jd-oliva-texto);
+}
+
+#jdn-dic .jd-pronto .jd-h2-cta {
+  margin: 0 0 16px;
+  font-size: 30px;
+}
+
+#jdn-dic .jd-pronto .jd-cta-p {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  font-family: var(--jd-f-titulo);
+  font-size: 18px;
+  font-style: italic;
+}
+
+#jdn-dic .jd-firma-pronto {
+  max-width: 384px;
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(35, 35, 34, 0.1);
+  font-family: var(--jd-f-titulo);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--jd-oliva-texto);
+}
+/* @jd:fin */
+
+/* @jd:correo */
 #jdn-dic .jd-form-alojado {
   margin-top: 4px;
 }
@@ -2251,33 +2450,34 @@
   font-size: 15px;
   color: var(--jd-pizarra);
 }
+/* @jd:fin */
 
 #jdn-dic .jd-minis {
   display: flex;
-  gap: 10px;
-  margin: 48px -20px 0;
-  padding: 4px 20px 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 328px;
+  margin: 48px auto 0;
 }
 
-#jdn-dic .jd-minis::-webkit-scrollbar {
-  display: none;
+/* @jd:pronto */
+#jdn-dic .jd-pronto .jd-minis {
+  margin-top: 0;
 }
+/* @jd:fin */
 
 #jdn-dic .jd-mini {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   max-width: none;
-  border: 1px solid var(--jd-oro);
-  border-radius: 12px;
+  border: 1px solid rgba(242, 196, 61, 0.3);
+  border-radius: 8px;
   object-fit: cover;
+  box-shadow: 0 4px 10px rgba(35, 35, 34, 0.12);
 }
 
-#jdn-dic .jd-minis li {
-  flex: none;
-}
-
+/* @jd:correo */
 #jdn-dic .jd-firma {
   margin-top: 28px;
   font-size: 22px;
@@ -2297,6 +2497,7 @@
   font-style: italic;
   color: var(--jd-pizarra);
 }
+/* @jd:fin */
 
 /* Reproductor único, fijo abajo a la izquierda (plan D2). No puede ser sticky: en Beamly
    app-page-template tiene overflow:hidden y el sticky quedaría a miles de píxeles. Con 300 px en
@@ -2496,12 +2697,22 @@
   }
 
   #jdn-dic.jd-js .jd-cta:not(.jd-visto) .jd-sol-disco {
-    translate: 0 78%;
+    translate: 0 100%;
+  }
+
+  #jdn-dic.jd-js .jd-sol-rayos {
+    animation: jd-gira 240s linear infinite;
   }
 
   #jdn-dic.jd-js .jd-cta:not(.jd-visto) .jd-sol-rayos {
     opacity: 0;
     scale: 0.85;
+  }
+}
+
+@keyframes jd-gira {
+  to {
+    rotate: 360deg;
   }
 }
 
@@ -2732,12 +2943,12 @@
   }
 
   #jdn-dic .jd-ruta {
-    padding: 56px 0 120px;
+    padding: 56px 0 96px;
   }
 
-  #jdn-dic .jd-ruta-carril {
-    margin: 32px -40px 0;
-    padding: 0 40px 12px;
+  #jdn-dic .jd-cal {
+    margin-right: -40px;
+    padding-right: 40px;
   }
 
   #jdn-dic .jd-estacion-int {
@@ -2839,13 +3050,41 @@
 
   #jdn-dic .jd-sol {
     width: 360px;
-    height: 180px;
   }
+
+  /* @jd:pronto */
+  #jdn-dic .jd-belen {
+    width: 62px;
+    height: 72px;
+    margin-bottom: 40px;
+  }
+
+  #jdn-dic .jd-compartir {
+    padding-bottom: 120px;
+  }
+
+  #jdn-dic .jd-cta.jd-pronto {
+    padding-bottom: 120px;
+  }
+
+  #jdn-dic .jd-pronto .jd-h2-cta {
+    font-size: 40px;
+  }
+
+  #jdn-dic .jd-pronto .jd-cta-p {
+    font-size: 21px;
+  }
+
+  #jdn-dic .jd-firma-pronto {
+    font-size: 18px;
+  }
+  /* @jd:fin */
 
   #jdn-dic .jd-cta {
     padding: 64px 0 88px;
   }
 
+  /* @jd:correo */
   #jdn-dic .jd-form-fila {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
@@ -2870,20 +3109,17 @@
   #jdn-dic .jd-campo:focus-visible {
     outline: 0;
   }
+  /* @jd:fin */
 
   #jdn-dic .jd-minis {
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 760px;
-    margin: 56px auto 0;
-    padding: 0;
-    overflow: visible;
+    flex-wrap: nowrap;
+    gap: 10px;
+    max-width: none;
   }
 
   #jdn-dic .jd-mini {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -2968,37 +3204,69 @@
     padding: 64px 0 128px;
   }
 
-  #jdn-dic .jd-ruta-desliza {
+  /* Una sola rejilla de 14 columnas para las dos filas (29 nov a 12 dic, 13 a 25 dic), con los
+     rótulos encima de cada fila. El relleno lateral deja libre el hilo del margen izquierdo. */
+  #jdn-dic .jd-cal {
+    grid-template-columns: repeat(14, minmax(0, 76px));
+    justify-content: center;
+    margin: 48px 0 0;
+    padding: 16px 40px 8px;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  #jdn-dic .jd-cal-banda {
+    order: 0;
+    align-items: center;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  #jdn-dic .jd-cal-b2 {
+    margin-top: 32px;
+  }
+
+  #jdn-dic .jd-cal-ini {
+    grid-column-start: 1;
+  }
+
+  #jdn-dic .jd-cal-fecha {
+    font-size: 17px;
+  }
+
+  #jdn-dic .jd-cal-celebra {
+    font-size: 15px;
+  }
+
+  #jdn-dic .jd-v-sem {
+    font-size: 9px;
+  }
+
+  #jdn-dic .jd-v-num {
+    font-size: clamp(22px, 2.2cqi, 32px);
+  }
+
+  #jdn-dic .jd-v-ico {
+    width: 22px;
+    height: 22px;
+  }
+
+  #jdn-dic .jd-cal-desliza {
     display: none;
   }
 
-  #jdn-dic .jd-ruta-carril {
-    margin: 56px 0 0;
+  #jdn-dic .jd-cal-ley {
+    gap: 32px;
+    margin-top: 40px;
     padding: 0;
-    overflow: visible;
-  }
-
-  #jdn-dic .jd-ruta-lista {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 24px;
-    width: auto;
-    padding: 0;
-  }
-
-  #jdn-dic .jd-ruta-lista::before {
-    right: calc(100% / 12);
-    left: calc(100% / 12);
-  }
-
-  #jdn-dic .jd-nodo-texto {
-    padding: 0;
-    border: 0;
     background: none;
   }
 
-  #jdn-dic .jd-nodo-fecha {
-    font-size: 24px;
+  #jdn-dic .jd-cal-siempre {
+    max-width: 1198px;
+    margin: 36px auto 0;
+    padding: 0 40px;
+    font-size: 18px;
   }
 
   #jdn-dic .jd-estacion-int {
@@ -3112,9 +3380,12 @@
     font-size: 56px;
   }
 
-  #jdn-dic .jd-empezar .jd-h2,
-  #jdn-dic .jd-compartir .jd-h2 {
+  #jdn-dic .jd-empezar .jd-h2 {
     font-size: 56px;
+  }
+
+  #jdn-dic .jd-compartir .jd-h2 {
+    font-size: 64px;
   }
 
   /* Sangría para que las opciones no queden encima del hilo dorado. */
