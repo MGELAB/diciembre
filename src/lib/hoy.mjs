@@ -2,14 +2,14 @@
 // que el build pueda incrustarlas tal cual en un <script> de navegador (basta con quitar `export`).
 
 // Rótulos del calendario de Adviento, en orden: [id del hito en contenido.json, ventanas que cubre].
-// Las 27 ventanas (29 nov a 25 dic) van en dos filas de 14 y 13 en escritorio; las tres primeras
-// bandas son la fila 1. Guadalupe (12 al 15 dic) cruza el salto de fila: en la fila 1 solo lleva la
-// fecha y en la 2 la celebración. Una prueba vigila que cuadren con las fechas de contenido.json.
+// Las 27 ventanas (29 nov a 25 dic) van en dos filas de 13 y 14 en escritorio; las dos primeras
+// bandas son la fila 1. La fila 2 empieza el 12 dic, para que la fiesta de Guadalupe lleve su
+// rótulo completo sobre sus propios días y no quede partido entre dos filas. Una prueba vigila que
+// cuadren con las fechas de contenido.json.
 export const BANDAS_CAL = [
   ["adviento", 10],
   ["san-juan-diego", 3],
-  ["guadalupe", 1],
-  ["guadalupe", 3],
+  ["guadalupe", 4],
   ["posadas", 8],
   ["navidad", 2],
 ];

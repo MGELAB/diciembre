@@ -439,10 +439,10 @@ for (const ancho of [390, 768, 1024, 1440]) {
   if (ancho >= 1024) {
     r.ok(
       v.desliza === "visible" &&
-        Math.abs(v.p29.left - v.p13.left) < 1 &&
-        v.p13.top > v.p29.bottom &&
-        Math.abs(v.p12.top - v.p29.top) < 1,
-      `${ancho}: rejilla de 14 columnas en dos filas (29 nov y 13 dic en la misma columna)`,
+        Math.abs(v.p29.left - v.p12.left) < 1 &&
+        v.p12.top > v.p29.bottom &&
+        Math.abs(v.p13.top - v.p12.top) < 1,
+      `${ancho}: rejilla de 14 columnas en dos filas (29 nov y 12 dic en la misma columna)`,
     );
     r.ok(v.pista === "none", `${ancho}: sin la pista «Desliza» en escritorio`);
   } else {
@@ -478,8 +478,7 @@ for (const ancho of [390, 768, 1024, 1440]) {
       JSON.stringify([
         [H.adviento.fecha, H.adviento.celebracion],
         [H["san-juan-diego"].fecha, H["san-juan-diego"].celebracion],
-        [H.guadalupe.fecha, ""],
-        ["", H.guadalupe.celebracion],
+        [H.guadalupe.fecha, H.guadalupe.celebracion],
         [H.posadas.fecha, H.posadas.celebracion],
         [H.navidad.fecha, H.navidad.celebracion],
       ]),

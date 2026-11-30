@@ -405,16 +405,15 @@
           const [a, m, d] = f.split("-").map(Number);
           const sem = DIAS_SEMANA[new Date(a, m - 1, d).getDay()];
           const fiesta = HOY.fiestaDelDia(f);
-          html += `<button type="button" class="jd-v${k === 14 ? " jd-cal-ini" : ""}" data-jd-dia="${f}"${fiesta ? ` data-jd-fiesta="${fiesta}"` : ""} data-jd-l="${esc(sem.charAt(0).toUpperCase() + sem.slice(1))} ${d} de ${MESES[m - 1]}" aria-pressed="false"><span class="jd-v-et">${esc(T.calHoy)}</span><span class="jd-v-sem">${esc(sem.slice(0, 3))}</span><span class="jd-v-num">${d}</span>${fiesta ? `<svg class="jd-v-ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_DIA[fiesta]}</svg>` : '<span class="jd-v-ico"></span>'}</button>`;
+          html += `<button type="button" class="jd-v${k === 0 || k === 13 ? " jd-cal-ini" : ""}" data-jd-dia="${f}"${fiesta ? ` data-jd-fiesta="${fiesta}"` : ""} data-jd-l="${esc(sem.charAt(0).toUpperCase() + sem.slice(1))} ${d} de ${MESES[m - 1]}" aria-pressed="false"><span class="jd-v-et">${esc(T.calHoy)}</span><span class="jd-v-sem">${esc(sem.slice(0, 3))}</span><span class="jd-v-num">${d}</span>${fiesta ? `<svg class="jd-v-ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_DIA[fiesta]}</svg>` : '<span class="jd-v-ico"></span>'}</button>`;
         }
       };
       HOY.BANDAS_CAL.forEach(([id, n], i) => {
-        // Guadalupe cruza el salto de fila: arriba solo la fecha y abajo solo la celebración.
-        const cuando = i === 3 ? "" : hito(id, ".jd-nodo-fecha");
-        const celebra = i === 2 ? "" : hito(id, ".jd-nodo-celebra");
-        html += `<p class="jd-cal-banda${i > 2 ? " jd-cal-b2" : ""}${i === 3 ? " jd-cal-ini" : ""}${id === "guadalupe" ? " jd-cal-gpe" : ""}" data-jd-n="${n}">${cuando ? `<span class="jd-cal-fecha">${cuando}</span>` : ""}${celebra ? `<span class="jd-cal-celebra">${celebra}</span>` : ""}</p>`;
-        if (i === 2) ventanas(14);
-        if (i === 5) ventanas(13);
+        const cuando = hito(id, ".jd-nodo-fecha");
+        const celebra = hito(id, ".jd-nodo-celebra");
+        html += `<p class="jd-cal-banda${i > 1 ? " jd-cal-b2" : ""}${i === 2 ? " jd-cal-ini" : ""}${id === "guadalupe" ? " jd-cal-gpe" : ""}" data-jd-n="${n}">${cuando ? `<span class="jd-cal-fecha">${cuando}</span>` : ""}${celebra ? `<span class="jd-cal-celebra">${celebra}</span>` : ""}</p>`;
+        if (i === 1) ventanas(13);
+        if (i === 4) ventanas(14);
       });
       const caja = document.createElement("div");
       caja.className = "jd-cal-caja";

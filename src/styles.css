@@ -1119,10 +1119,6 @@
   color: var(--jd-rosa-texto);
 }
 
-#jdn-dic .jd-cal-gpe .jd-cal-fecha {
-  font-size: 13px;
-}
-
 /* Ventana en forma de nicho: arco arriba. Las proporciones van en % para servir a 76 y a 64 px. */
 #jdn-dic .jd-v {
   position: relative;
@@ -3214,7 +3210,7 @@
     padding: 0 104px;
   }
 
-  /* Una sola rejilla de 14 columnas para las dos filas (29 nov a 12 dic, 13 a 25 dic), con los
+  /* Una sola rejilla de 14 columnas para las dos filas (29 nov a 11 dic, 12 a 25 dic), con los
      rótulos encima de cada fila. */
   #jdn-dic .jd-cal {
     grid-template-columns: repeat(14, minmax(0, 76px));

@@ -103,10 +103,10 @@ test("los rótulos del calendario cuadran con las fechas de la ruta en contenido
     BANDAS_CAL.reduce((n, [, v]) => n + v, 0),
     27,
   );
-  // Fila 1: 14 ventanas (29 nov a 12 dic); fila 2: 13 (13 a 25 dic).
+  // Fila 1: 13 ventanas (29 nov a 11 dic); fila 2: 14 (12 a 25 dic).
   assert.equal(
-    BANDAS_CAL.slice(0, 3).reduce((n, [, v]) => n + v, 0),
-    14,
+    BANDAS_CAL.slice(0, 2).reduce((n, [, v]) => n + v, 0),
+    13,
   );
   let k = 0;
   for (const [id, n] of BANDAS_CAL) {
@@ -130,5 +130,5 @@ test("hoy.mjs se puede incrustar en un script de navegador", () => {
     `${sinExport}; return { fechaLocalISO, estadoDelDia, estadoVentana, fiestaDelDia, BANDAS_CAL };`,
   );
   assert.equal(fn().fiestaDelDia("2026-12-12"), "gpe");
-  assert.equal(fn().BANDAS_CAL.length, 6);
+  assert.equal(fn().BANDAS_CAL.length, 5);
 });
