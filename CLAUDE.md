@@ -12,7 +12,7 @@
 | Proyecto en Linear | [diciembre](https://linear.app/mateo-evlab/project/diciembre-de62b2166e3e) |
 | Prefijo de issues en Linear | `MAT` |
 | ¿Incluye diseño UI/UX? | `sí` |
-| Proyecto en Stitch (si aplica) | «JDN Diciembre 2026» (id en `docs/design/README.md`) |
+| Proyecto en Stitch (si aplica) | «JDN Diciembre 2026», id `11461136912887667221` (detalle en `docs/design/README.md`) |
 | Comandos | install: `npm install` · dev: `npm run build && npx serve dist` · test: `npm test` · lint: `npm run lint` |
 
 ---
