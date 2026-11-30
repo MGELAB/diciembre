@@ -2681,6 +2681,76 @@
   color: var(--jd-crema);
 }
 
+/* Popup del día elegido en el calendario: la misma tarjeta que «Hoy toca». Lo crea app.js como hijo
+   directo de la raíz (fuera de .jd-lienzo) y el fondo es el contenedor de las container queries de
+   la tarjeta. Mientras está abierto, la raíz sube por encima del encabezado pegajoso del sitio. */
+#jdn-dic.jd-con-modal {
+  z-index: 2147483000;
+}
+
+#jdn-dic .jd-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: rgba(5, 12, 20, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  container: jdn / inline-size;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#jdn-dic .jd-modal.jd-abierto {
+  opacity: 1;
+}
+
+#jdn-dic .jd-modal .jd-modal-panel {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(rgba(254, 255, 236, 0.07), rgba(254, 255, 236, 0.07)) var(--jd-manto);
+  scale: 0.97;
+  transition: scale 0.2s ease;
+}
+
+#jdn-dic .jd-abierto .jd-modal-panel {
+  scale: 1;
+}
+
+#jdn-dic .jd-modal .jd-modal-t {
+  margin: 4px 44px 20px;
+  font-size: clamp(26px, 3.2cqi, 40px);
+  text-align: center;
+}
+
+#jdn-dic .jd-modal-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--jd-crema);
+  font-size: 22px;
+}
+
+#jdn-dic .jd-modal-x:hover {
+  background: rgba(254, 255, 236, 0.12);
+}
+
 /* Entrada escalonada (solo con JS activo y sin preferencia de movimiento reducido) */
 @media (prefers-reduced-motion: no-preference) {
   #jdn-dic.jd-js .jd-revelar {

@@ -535,68 +535,162 @@ for (const ancho of [390, 768, 1024, 1440]) {
     sjd.borde === "rgb(242, 196, 61)" && sjd.ancho === "2px" && sjd.fondo !== "rgb(242, 196, 61)",
     `9 dic con contorno dorado, sin relleno (${sjd.ancho} ${sjd.borde}, fondo ${sjd.fondo})`,
   );
-  // Tocar un día
+  // Tocar un día abre el popup; «Hoy toca» se queda en hoy y la página no se mueve.
   const leer = () =>
-    pagina.evaluate(() => ({
-      h2: document.querySelector("#jd-hoy-t").textContent,
-      num: document.querySelector(".jd-hoja-num").textContent,
-      titulo: document.querySelector(".jd-hoy-titulo").textContent,
-      tambien: document.querySelectorAll(".jd-hoy-grupo .jd-fila").length,
-      grupos: document.querySelectorAll(".jd-hoy-grupo").length,
-      ingles: document.querySelector(".jd-ingles")?.textContent || "",
-      volver: !document.querySelector(".jd-volver").hidden,
-      pulsadas: [...document.querySelectorAll('[aria-pressed="true"][data-jd-dia]')].map((b) =>
-        b.getAttribute("data-jd-dia"),
-      ),
-      arriba: Math.round(document.querySelector(".jd-hoy").getBoundingClientRect().top),
-      medidas: JSON.stringify(window.__medidas),
-    }));
+    pagina.evaluate(() => {
+      const m = document.querySelector(".jd-modal");
+      const hoy = document.querySelector(".jd-hoy");
+      const panel = m.querySelector("[role=dialog]");
+      return {
+        abierto: !m.hidden && getComputedStyle(m).display !== "none",
+        hijoDeRaiz: m.parentElement === document.querySelector("[data-jd-modo]"),
+        modal: panel.getAttribute("aria-modal"),
+        etiqueta: document.getElementById(panel.getAttribute("aria-labelledby"))?.textContent,
+        num: m.querySelector(".jd-hoja-num")?.textContent || "",
+        titulo: m.querySelector(".jd-hoy-titulo")?.textContent || "",
+        tambien: m.querySelectorAll(".jd-hoy-grupo .jd-fila").length,
+        grupos: m.querySelectorAll(".jd-hoy-grupo").length,
+        ingles: m.querySelector(".jd-ingles")?.textContent || "",
+        cerrarX: m.querySelector(".jd-modal-x")?.getAttribute("aria-label"),
+        volver: !!m.querySelector(".jd-volver"),
+        hoyH2: hoy.querySelector("#jd-hoy-t").textContent,
+        hoyNum: hoy.querySelector(".jd-hoja-num").textContent,
+        hoyTitulo: hoy.querySelector(".jd-hoy-titulo").textContent,
+        hoyVolver: !!hoy.querySelector(".jd-volver"),
+        pulsadas: [...document.querySelectorAll('[aria-pressed="true"][data-jd-dia]')].map((b) =>
+          b.getAttribute("data-jd-dia"),
+        ),
+        foco: document.activeElement?.getAttribute("data-jd-dia") || "",
+        focoDentro: panel.contains(document.activeElement),
+        y: Math.round(scrollY),
+        overflow: document.documentElement.style.overflow,
+        modales: document.querySelectorAll(".jd-modal").length,
+        hojas: m.querySelectorAll(".jd-hoja").length,
+        medidas: JSON.stringify(window.__medidas),
+      };
+    });
   const inicial = await leer();
-  await pagina.locator('[data-jd-dia="2026-12-03"]').scrollIntoViewIfNeeded();
-  await pagina.click('[data-jd-dia="2026-12-03"]');
-  await pagina.waitForTimeout(1200);
-  const elegido = await leer();
   r.ok(
-    elegido.h2 === "Lo del 3 de diciembre" && elegido.num === "3" && /^Día 4:/.test(elegido.titulo),
-    `tocar el 3 dic cambia «Hoy toca» («${elegido.h2}», hoja ${elegido.num}, «${elegido.titulo}»)`,
+    !inicial.abierto && inicial.hijoDeRaiz && !inicial.hoyVolver,
+    "el popup existe cerrado, como hijo directo de la raíz, y «Hoy toca» no tiene «Volver a hoy»",
   );
+  const casosPopup = {
+    "2026-12-09": /^Día 10:/,
+    "2026-12-12": /^Día 13:/,
+    "2026-12-16": /^Día 17:/,
+    "2026-12-24": /^Día 25:/,
+    "2026-12-25": /^Día 26:/,
+  };
+  // Cada caso se cierra de una forma distinta: X, clic fuera, Escape, «Volver a hoy».
+  const cierres = [
+    ["la X", () => pagina.click(".jd-modal-x")],
+    ["clic fuera", () => pagina.mouse.click(12, 450)],
+    ["Escape", () => pagina.keyboard.press("Escape")],
+    ["«Volver a hoy»", () => pagina.click(".jd-modal .jd-volver")],
+    ["la X", () => pagina.click(".jd-modal-x")],
+  ];
+  let k = 0;
+  for (const [f, titulo] of Object.entries(casosPopup)) {
+    const dia = Number(f.slice(8));
+    await pagina.locator(`[data-jd-dia="${f}"]`).scrollIntoViewIfNeeded();
+    const yAntes = await pagina.evaluate(() => Math.round(scrollY));
+    await pagina.click(`[data-jd-dia="${f}"]`);
+    await pagina.waitForTimeout(400);
+    const v = await leer();
+    r.ok(
+      v.abierto &&
+        v.modal === "true" &&
+        v.etiqueta === `Lo del ${dia} de diciembre` &&
+        v.num === String(dia) &&
+        titulo.test(v.titulo),
+      `${f}: el popup muestra «${v.etiqueta}», hoja ${v.num}, «${v.titulo}»`,
+    );
+    r.ok(
+      v.tambien <= 4 && v.grupos <= 2 && v.cerrarX === "Cerrar" && v.volver,
+      `${f}: mismo tope (${v.tambien} filas en ${v.grupos} grupos), X «${v.cerrarX}» y «Volver a hoy»`,
+    );
+    r.ok(
+      v.hoyH2 === inicial.hoyH2 && v.hoyNum === "30" && v.hoyTitulo === inicial.hoyTitulo,
+      `${f}: «Hoy toca» sigue en hoy («${v.hoyH2}», hoja ${v.hoyNum})`,
+    );
+    r.ok(
+      v.y === yAntes && v.focoDentro && v.pulsadas.join() === f && v.overflow === "hidden",
+      `${f}: sin scroll (${yAntes} → ${v.y}), foco dentro, aria-pressed y fondo bloqueado`,
+    );
+    const [como, cerrar] = cierres[k++];
+    await cerrar();
+    await pagina.waitForTimeout(250);
+    const c = await leer();
+    r.ok(
+      !c.abierto && c.foco === f && c.pulsadas.length === 0 && c.overflow === "",
+      `${f}: se cierra con ${como}, el foco vuelve a su ventana y el fondo se libera`,
+    );
+  }
   r.ok(
-    elegido.tambien === 4 && elegido.grupos === 2 && elegido.ingles.includes("In English"),
-    `el 3 dic respeta el tope: 3 «también hoy» + 1 para la noche, con «In English» (${elegido.tambien})`,
-  );
-  r.ok(
-    elegido.volver && elegido.pulsadas.join() === "2026-12-03",
-    `aparece «Volver a hoy» y la ventana queda marcada (aria-pressed ${elegido.pulsadas})`,
-  );
-  r.ok(
-    Math.abs(elegido.arriba) < 120,
-    `la página sube a la tarjeta (sección a ${elegido.arriba}px)`,
-  );
-  r.ok(
-    elegido.medidas.includes('["event","jd_dia",{"fecha":"2026-12-03"}]'),
+    inicial.medidas !== (await leer()).medidas &&
+      (await leer()).medidas.includes('["event","jd_dia",{"fecha":"2026-12-12"}]'),
     "mide jd_dia con la fecha",
   );
-  await pagina.click(".jd-volver");
+  // Clic dentro del panel no lo cierra; dos aperturas seguidas no duplican nada.
+  await pagina.click('[data-jd-dia="2026-12-03"]');
   await pagina.waitForTimeout(300);
-  const vuelta = await leer();
+  await pagina.click(".jd-modal .jd-hoja");
+  const dentro = await leer();
+  await pagina.keyboard.press("Escape");
+  await pagina.click('[data-jd-dia="2026-12-04"]');
+  await pagina.waitForTimeout(300);
+  const otra = await leer();
+  r.ok(dentro.abierto && /^Día 4:/.test(dentro.titulo), "un clic dentro del panel no lo cierra");
   r.ok(
-    vuelta.h2 === inicial.h2 &&
-      vuelta.num === "30" &&
-      vuelta.titulo === inicial.titulo &&
-      !vuelta.volver &&
-      vuelta.pulsadas.length === 0,
-    `«Volver a hoy» lo restaura («${vuelta.h2}», hoja ${vuelta.num})`,
+    otra.modales === 1 && otra.hojas === 1 && /^Día 5:/.test(otra.titulo),
+    `dos aperturas seguidas no duplican nada (${otra.modales} popup, ${otra.hojas} hoja)`,
   );
-  // Teclado: flechas entre ventanas, Enter para elegir
+  // Tab no sale del popup, ni hacia delante ni hacia atrás.
+  let fuera = 0;
+  for (let i = 0; i < 25; i++) {
+    await pagina.keyboard.press(i < 14 ? "Tab" : "Shift+Tab");
+    if (!(await leer()).focoDentro) fuera++;
+  }
+  r.ok(fuera === 0, `Tab y Mayús+Tab no sacan el foco del popup (${fuera} fugas)`);
+  // El fondo no se desplaza con la rueda mientras está abierto; al cerrar, sí.
+  const y0 = (await leer()).y;
+  await pagina.mouse.move(12, 450);
+  await pagina.mouse.wheel(0, 900);
+  await pagina.waitForTimeout(400);
+  const y1 = (await leer()).y;
+  // Play dentro del popup: suena en el reproductor de siempre y sigue al cerrar.
+  await pagina.click(".jd-modal .jd-play-grande");
+  await pagina.waitForTimeout(300);
+  const sonando = () =>
+    pagina.evaluate(() => ({
+      rep: !document.querySelector(".jd-reproductor").hidden,
+      audio: window.__audios.some((a) => a.__sonando),
+    }));
+  const s1 = await sonando();
+  await pagina.keyboard.press("Escape");
+  await pagina.waitForTimeout(200);
+  const s2 = await sonando();
+  await pagina.mouse.wheel(0, 900);
+  await pagina.waitForTimeout(400);
+  const y2 = (await leer()).y;
+  r.ok(
+    y1 === y0 && y2 > y1,
+    `el fondo no se desplaza con el popup abierto (${y0} → ${y1}) y al cerrar sí (${y2})`,
+  );
+  r.ok(s1.rep && s1.audio, "play dentro del popup hace sonar el reproductor");
+  r.ok(s2.audio, "cerrar el popup no detiene el audio");
+  // Teclado: flechas entre ventanas, Enter abre el popup
   await pagina.focus('[data-jd-dia="2026-11-30"]');
   await pagina.keyboard.press("ArrowRight");
   await pagina.keyboard.press("ArrowRight");
   const foco = await pagina.evaluate(() => document.activeElement.getAttribute("data-jd-dia"));
   const anillo = await pagina.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
   await pagina.keyboard.press("Enter");
-  await pagina.waitForTimeout(800);
+  await pagina.waitForTimeout(300);
   const conTeclado = await leer();
-  await pagina.focus('[data-jd-dia="2026-12-02"]');
+  await pagina.keyboard.press("Escape");
+  await pagina.waitForTimeout(200);
+  const trasEscape = await leer();
   await pagina.keyboard.press("Home");
   const inicio = await pagina.evaluate(() => [
     document.activeElement.getAttribute("data-jd-dia"),
@@ -606,12 +700,63 @@ for (const ancho of [390, 768, 1024, 1440]) {
     foco === "2026-12-02" && anillo !== "none",
     `flecha derecha mueve el foco visible (${foco}, ${anillo})`,
   );
-  r.ok(conTeclado.h2 === "Lo del 2 de diciembre", `Enter elige el día (${conTeclado.h2})`);
+  r.ok(
+    conTeclado.abierto &&
+      conTeclado.etiqueta === "Lo del 2 de diciembre" &&
+      trasEscape.foco === "2026-12-02",
+    `Enter abre el popup (${conTeclado.etiqueta}) y Escape devuelve el foco a la ventana`,
+  );
   r.ok(
     inicio[0] === "2026-11-29" && inicio[1] === 1,
     "Inicio va al 29 nov y solo una ventana queda en el orden de Tab",
   );
+  // La ventana de hoy también abre el popup, con lo de hoy.
+  await pagina.click('[data-jd-dia="2026-11-30"]');
+  await pagina.waitForTimeout(300);
+  const deHoy = await leer();
+  r.ok(
+    deHoy.abierto &&
+      deHoy.etiqueta === "Lo del 30 de noviembre" &&
+      deHoy.titulo === inicial.hoyTitulo,
+    `la ventana de hoy abre el popup con lo de hoy («${deHoy.titulo}»)`,
+  );
+  // Si la raíz sale del documento con el popup abierto, se devuelve el overflow del documento.
+  await pagina.evaluate(() => document.querySelector("[data-jd-modo]").remove());
+  await pagina.waitForTimeout(1500);
+  const ov = await pagina.evaluate(() => document.documentElement.style.overflow);
+  r.ok(ov === "", `quitar la raíz con el popup abierto restaura el overflow («${ov}»)`);
   r.ok(errores.length === 0, `calendario sin errores ${errores.join(" | ")}`);
+  await ctx.close();
+}
+// A 390 el popup cabe en la pantalla y su contenido se desplaza por dentro.
+{
+  const { ctx, pagina, errores } = await abrir(`${base}/index.html?jd_hoy=2026-11-30`, {
+    ancho: 390,
+  });
+  await pagina.locator('[data-jd-dia="2026-12-16"]').scrollIntoViewIfNeeded();
+  await pagina.click('[data-jd-dia="2026-12-16"]');
+  await pagina.waitForTimeout(400);
+  const v = await pagina.evaluate(() => {
+    const p = document.querySelector(".jd-modal [role=dialog]");
+    const r0 = p.getBoundingClientRect();
+    const alto = p.scrollHeight - p.clientHeight;
+    p.scrollTop = 200;
+    return {
+      cabe: r0.left >= 0 && r0.top >= 0 && r0.right <= innerWidth && r0.bottom <= innerHeight,
+      caja: [r0.left, r0.top, r0.right, r0.bottom].map(Math.round).join(","),
+      ancho: Math.round(r0.width),
+      alto,
+      desplazado: p.scrollTop,
+      // Lo que se ve en la esquina superior es el popup, no el encabezado ni otra cosa.
+      encima: p.contains(document.elementFromPoint(r0.left + 30, r0.top + 30)),
+    };
+  });
+  r.ok(
+    v.cabe && v.ancho >= 360 && v.encima,
+    `390: el popup cabe en la pantalla y está encima de todo (${v.caja})`,
+  );
+  r.ok(v.alto > 0 && v.desplazado > 0, `390: su contenido se desplaza por dentro (${v.alto}px)`);
+  r.ok(errores.length === 0, `390: popup sin errores ${errores.join(" | ")}`);
   await ctx.close();
 }
 // Fuera del rango ninguna ventana es «hoy», pero el calendario se puede tocar.
@@ -619,15 +764,15 @@ for (const fecha of ["2026-11-28", "2026-12-26"]) {
   const { ctx, pagina } = await abrir(`${base}/index.html?jd_hoy=${fecha}`, { ancho: 390 });
   await pagina.locator('[data-jd-dia="2026-12-12"]').scrollIntoViewIfNeeded();
   await pagina.click('[data-jd-dia="2026-12-12"]');
-  await pagina.waitForTimeout(900);
+  await pagina.waitForTimeout(500);
   const v = await pagina.evaluate(() => ({
-    h2: document.querySelector("#jd-hoy-t").textContent,
-    titulo: document.querySelector(".jd-hoy-titulo")?.textContent || "",
+    t: document.querySelector(".jd-modal .jd-modal-t").textContent,
+    titulo: document.querySelector(".jd-modal .jd-hoy-titulo")?.textContent || "",
     hoy: document.querySelectorAll(".jd-v-hoy").length,
   }));
   r.ok(
-    v.hoy === 0 && v.h2 === "Lo del 12 de diciembre" && /^Día 13:/.test(v.titulo),
-    `${fecha}: sin ventana de hoy y el 12 dic se puede tocar («${v.titulo}»)`,
+    v.hoy === 0 && v.t === "Lo del 12 de diciembre" && /^Día 13:/.test(v.titulo),
+    `${fecha}: sin ventana de hoy y el 12 dic abre su popup («${v.titulo}»)`,
   );
   await ctx.close();
 }

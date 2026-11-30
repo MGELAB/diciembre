@@ -99,3 +99,5 @@ El cliente pidió cambiar la línea de 6 puntos de «La ruta del mes» por un ca
 - `minificarCss` acorta además `transparent` a `#0000` y quita las comillas de `[atributo="valor"]`.
 
 **Consecuencias.** El embed queda en 149.9 KB, por debajo del límite de la prueba (150 KB) pero con muy poco margen: cualquier añadido obliga a quitar otra cosa o a probar en Beamly un bloque mayor. La comprobación contra la página publicada real (bloque pasado por el motor del editor, botones vaciados y estilos viejos presentes) dio 0 diferencias en 700 elementos, a 1440 y a 390.
+
+**Ajuste posterior (popup del calendario).** El cliente pidió que tocar un día abra un popup en vez de cambiar «Hoy toca». El popup lo crea el script como hijo directo de la raíz (fuera de `.jd-lienzo`, como el reproductor); mientras está abierto la raíz sube su `z-index` para quedar sobre el encabezado pegajoso del sitio y el documento lleva `overflow: hidden`, que se devuelve al cerrar y al desmontar. Con eso el embed pesa 151.8 KB y el límite de la prueba sube a 154 KB. **No se ha comprobado que Beamly acepte un bloque de más de 149.9 KB.**

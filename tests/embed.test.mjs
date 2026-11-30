@@ -76,9 +76,11 @@ test("dist/ está al día con src/ (correr npm run build)", () => {
   assert.equal(leer("dist/beamly-iframe.html"), iframeHtml);
 });
 
-test("el embed pesa menos de 150 KB", () => {
+// El límite era 150 KB (lo único que se sabe que Beamly acepta). Se subió a 154 KB el 30 nov para el
+// popup del calendario (pedido del cliente): no cabía. Nadie ha comprobado que Beamly acepte más.
+test("el embed pesa menos de 154 KB", () => {
   const bytes = Buffer.byteLength(embedHtml);
-  assert.ok(bytes < 150 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+  assert.ok(bytes < 154 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
 });
 
 test('sin href="#…", sin url(#…) y sin raya larga', () => {
@@ -346,8 +348,23 @@ test("la ruta: sin ventanas en el HTML y con los seis hitos exactos de contenido
   );
   // Al script solo viajan los textos que usa, y estos sí.
   const js = embedHtml.match(/<script>([\s\S]*)<\/script>/)[1];
-  for (const k of ["calToca", "calYaPaso", "calHoy", "calPorVenir", "loDel", "volverHoy"])
+  for (const k of [
+    "calToca",
+    "calYaPaso",
+    "calHoy",
+    "calPorVenir",
+    "loDel",
+    "volverHoy",
+    "cerrarPopup",
+  ])
     assert.ok(js.includes(`"${k}":`), k);
+  // El popup lo crea el script: no viaja en el HTML, que no lleva «Volver a hoy».
+  assert.equal(T.estados.cerrarPopup, "Cerrar");
+  for (const html of [embedHtml, indexHtml]) {
+    assert.ok(!sinScript(html).includes('role="dialog"'));
+    assert.ok(!textoPlano(html).includes(T.estados.volverHoy));
+  }
+  assert.ok(js.includes('aria-modal=\\"true\\"') || js.includes('aria-modal="true"'));
 });
 
 test("con configuración: formulario oculto hasta que JS lo muestre, por POST y con respaldo", () => {

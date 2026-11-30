@@ -89,7 +89,8 @@ Revisa todo en la página publicada, no en el editor. Hazlo en computadora y en 
 - [ ] El botón «Empezar por hoy» baja a la sección «Hoy toca». No debe mandarte al inicio del sitio.
 - [ ] «Hoy toca» muestra la fecha de hoy y el episodio del día.
 - [ ] «La ruta del mes» es un calendario de ventanas del 29 nov al 25 dic, con la de hoy en dorado y las de días pasados abiertas. En el celular se desliza de lado y al abrir la página queda centrado en hoy.
-- [ ] Al tocar un día del calendario, la página sube a «Hoy toca», que dice «Lo del…» con ese día, y aparece «Volver a hoy». «Volver a hoy» regresa al día de hoy.
+- [ ] Al tocar un día del calendario se abre un popup «Lo del…» con lo de ese día, por encima de todo (también del menú del sitio). «Hoy toca» no cambia y la página no se mueve. El popup se cierra con la X de arriba a la derecha, tocando fuera de él y con «Volver a hoy»; mientras está abierto, la página de fondo no se desplaza.
+- [ ] Dentro del popup, el play de un episodio suena en el reproductor de abajo y sigue sonando al cerrar el popup.
 - [ ] Los botones del calendario no salen vacíos (cada ventana trae su día de la semana y su número).
 - [ ] El botón «Escucha un adelanto» de una tarjeta reproduce audio.
 - [ ] Al dar play aparece el reproductor abajo a la izquierda, completo y sin tapar los botones redondos del sitio (subir y micrófono). Sigue ahí al bajar hasta el pie de la página.

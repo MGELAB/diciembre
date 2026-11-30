@@ -295,38 +295,17 @@
       return 5;
     }
 
-    // Día que muestra «Hoy toca»: hoy, o el que se tocó en el calendario.
-    let elegido = null;
-    const tituloHoy = $("#jd-hoy-t");
-    const textoTituloHoy = tituloHoy ? tituloHoy.textContent : "";
-    const pie = $(".jd-hoy-pie");
-    let volver = null;
-    if (pie) {
-      volver = document.createElement("button");
-      volver.type = "button";
-      volver.className = "jd-btn jd-btn-linea jd-btn-chico jd-volver";
-      volver.innerHTML = `<svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"/></svg><span>${esc(T.volverHoy)}</span>`;
-      volver.hidden = true;
-      pie.insertBefore(volver, pie.firstChild);
-    }
-
-    function renderHoy() {
-      const cuerpo = $(".jd-hoy-cuerpo");
-      if (!cuerpo) return;
-      const f = elegido || fecha;
+    // La tarjeta de un día (hoja de calendario y episodios). La usan «Hoy toca», siempre con lo de
+    // hoy, y el popup del calendario con el día que se tocó.
+    function tarjetaDia(f) {
       const estado = HOY.estadoDelDia(DIAS, f);
       const [a, m, d] = f.split("-").map(Number);
       const diaSemana = DIAS_SEMANA[new Date(a, m - 1, d).getDay()];
       const hoja = `<div class="jd-hoja" aria-hidden="true"><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-anilla"></span><span class="jd-hoja-dia">${esc(diaSemana)}</span><span class="jd-hoja-num">${d}</span><span class="jd-hoja-mes">${esc(MESES[m - 1])}</span></div><p class="jd-oculto">${esc(diaSemana)} ${d} de ${esc(MESES[m - 1])}</p>`;
-      let detalle = "";
-      const tarde = $(".jd-hoy-tarde");
-      const mandar = $('.jd-hoy-pie [data-jd-ir="cta"]');
-
+      let detalle;
       if (estado.tipo === "despues") {
         const diarios = ["rosario-del-dia", "oraciones-de-la-noche", "salmozzzz"].map(podcast);
         detalle = `<p class="jd-hoy-celebra">${esc(T.feliz)}</p><p class="jd-hoy-nota">${esc(T.felizTexto)}</p><div class="jd-hoy-grupo"><ul class="jd-filas">${diarios.map(filaPodcast).join("")}</ul></div>`;
-        if (tarde) tarde.hidden = true;
-        if (mandar) mandar.hidden = true;
       } else {
         const dia = estado.tipo === "dia" ? estado.dia : DIAS[0];
         let celebra;
@@ -354,15 +333,19 @@
             ? `<div class="jd-hoy-grupo"><p class="jd-rotulo jd-hoy-grupo-t">${icono || ""}${esc(titulo)}</p><ul class="jd-filas">${lista.map(fila).join("")}</ul></div>`
             : "";
         detalle = `<p class="jd-hoy-celebra">${esc(celebra)}</p><div class="jd-hoy-principal">${portadaImg(p, "jd-hoy-portada", 120)}<div class="jd-hoy-textos"><p class="jd-hoy-prog">${esc(p.titulo)}</p><h3 class="jd-hoy-titulo"><a href="${esc(url(ep.enlace))}">${esc(ep.titulo)}</a></h3></div><p class="jd-hoy-meta">${minutos(ep.duracion)}</p><button type="button" class="jd-play jd-play-grande" data-jd-ep="${ep.i}" aria-label="${esc(T.reproducir)}: ${esc(ep.titulo)}"></button></div>${inglesHtml}${grupo(T.tambienHoy, dia.tambienHoy.filter(Boolean))}${grupo(T.paraLaNoche, dia.noche ? [dia.noche] : [], ICONOS.luna)}`;
-        if (tarde) tarde.hidden = !!elegido || !(estado.tipo === "dia" && f > "2026-11-30");
-        if (mandar) mandar.hidden = false;
       }
-      cuerpo.innerHTML = `${hoja}<div class="jd-hoy-detalle">${detalle}</div>`;
-      if (tituloHoy)
-        tituloHoy.textContent = elegido
-          ? T.loDel.replace("{fecha}", `${d} de ${MESES[m - 1]}`)
-          : textoTituloHoy;
-      if (volver) volver.hidden = !elegido;
+      return { tipo: estado.tipo, html: `${hoja}<div class="jd-hoy-detalle">${detalle}</div>` };
+    }
+
+    function renderHoy() {
+      const cuerpo = $(".jd-hoy-cuerpo");
+      if (!cuerpo) return;
+      const t = tarjetaDia(fecha);
+      const tarde = $(".jd-hoy-tarde");
+      const mandar = $('.jd-hoy-pie [data-jd-ir="cta"]');
+      if (tarde) tarde.hidden = !(t.tipo === "dia" && fecha > "2026-11-30");
+      if (mandar) mandar.hidden = t.tipo === "despues";
+      cuerpo.innerHTML = t.html;
     }
 
     // Corona de Adviento según la fecha.
@@ -427,19 +410,18 @@
       ruta.classList.add("jd-cal-listo");
     }
 
-    // Estado de cada ventana: pasada, hoy o por venir; la elegida lleva aria-pressed y es la que
-    // recibe el foco con Tab (las flechas mueven entre ventanas).
+    // Estado de cada ventana: pasada, hoy o por venir. La de su popup abierto lleva aria-pressed.
+    // Con Tab se entra por la de hoy; las flechas mueven entre ventanas.
     function marcarCal() {
       if (!cal) return;
       const todas = $$("[data-jd-dia]", cal);
       const fechas = todas.map((b) => b.getAttribute("data-jd-dia"));
       const foco =
-        elegido ||
-        (fechas.indexOf(fecha) >= 0
+        fechas.indexOf(fecha) >= 0
           ? fecha
           : fecha < fechas[0]
             ? fechas[0]
-            : fechas[fechas.length - 1]);
+            : fechas[fechas.length - 1];
       const textos = { pasado: T.calYaPaso, hoy: T.calHoy, futuro: T.calPorVenir };
       todas.forEach((b, i) => {
         const e = HOY.estadoVentana(fechas[i], fecha);
@@ -453,7 +435,7 @@
       });
     }
 
-    // Carril de móvil: al cargar queda centrado en la ventana de hoy (o la elegida).
+    // Carril de móvil: al cargar queda centrado en la ventana de hoy.
     function centrarCal() {
       if (!cal || cal.scrollWidth <= cal.clientWidth + 1) return;
       const v = $('[data-jd-dia][tabindex="0"]', cal);
@@ -463,22 +445,57 @@
       cal.scrollLeft += rv.left + rv.width / 2 - (rc.left + rc.width / 2);
     }
 
-    function elegirDia(f) {
-      elegido = f === fecha ? null : f;
-      renderHoy();
+    // POPUP del día elegido: la misma tarjeta que «Hoy toca». Va fuera de .jd-lienzo, como el
+    // reproductor: dentro, el `container` de .jd-lienzo anclaría ahí su position: fixed. El propio
+    // fondo del popup es el contenedor de las container queries de la tarjeta.
+    let elegido = null;
+    let abridor = null;
+    let overflowPrevio = null;
+    const modal = document.createElement("div");
+    modal.className = "jd-modal";
+    modal.hidden = true;
+    modal.innerHTML = `<div class="jd-hoy-tarjeta jd-modal-panel" role="dialog" aria-modal="true" aria-labelledby="jd-modal-t" tabindex="-1"><button type="button" class="jd-modal-x" aria-label="${esc(T.cerrarPopup)}">${$(".jd-rep-cerrar")?.innerHTML || ""}</button><h2 class="jd-h2 jd-modal-t" id="jd-modal-t" tabindex="-1"></h2><div class="jd-hoy-cuerpo"></div><div class="jd-hoy-pie"><button type="button" class="jd-btn jd-btn-linea jd-btn-chico jd-volver"><svg class="jd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"/></svg><span>${esc(T.volverHoy)}</span></button></div></div>`;
+    raiz.insertBefore(modal, $(".jd-reproductor"));
+    const panel = $(".jd-modal-panel", modal);
+
+    function abrirDia(f, boton) {
+      const [, m, d] = f.split("-").map(Number);
+      elegido = f;
+      abridor = boton;
+      $(".jd-modal-t", modal).textContent = T.loDel.replace("{fecha}", `${d} de ${MESES[m - 1]}`);
+      $(".jd-hoy-cuerpo", modal).innerHTML = tarjetaDia(f).html;
+      enlacesIframe();
       marcarCal();
+      if (modal.hidden) {
+        // Única regla que sale del bloque además de la de los flotantes: el fondo no se desplaza.
+        overflowPrevio = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+        raiz.classList.add("jd-con-modal");
+        modal.hidden = false;
+        void modal.offsetWidth;
+        modal.classList.add("jd-abierto");
+      }
+      panel.scrollTop = 0;
+      $(".jd-modal-t", modal).focus({ preventScroll: true });
       medir("jd_dia", { fecha: f });
-      const hoy = $(".jd-hoy");
-      if (hoy) hoy.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
     }
 
-    function volverAHoy() {
+    function cerrarDia() {
+      if (modal.hidden) return;
+      modal.classList.remove("jd-abierto");
+      modal.hidden = true;
+      raiz.classList.remove("jd-con-modal");
+      document.documentElement.style.overflow = overflowPrevio || "";
       elegido = null;
-      renderHoy();
       marcarCal();
-      // El botón desaparece: el foco pasa al título de la sección.
-      if (tituloHoy) tituloHoy.focus({ preventScroll: true });
+      if (abridor?.isConnected) {
+        $$("[data-jd-dia]", cal).forEach((b) => {
+          b.tabIndex = b === abridor ? 0 : -1;
+        });
+        abridor.focus({ preventScroll: true });
+      }
     }
+    limpiezas.push(cerrarDia);
 
     renderHoy();
     marcarFecha();
@@ -713,11 +730,12 @@
       }
       const dia = t.closest("[data-jd-dia]");
       if (dia) {
-        elegirDia(dia.getAttribute("data-jd-dia"));
+        abrirDia(dia.getAttribute("data-jd-dia"), dia);
         return;
       }
-      if (t.closest(".jd-volver")) {
-        volverAHoy();
+      // Fuera del panel, la X o «Volver a hoy» cierran el popup.
+      if (t === modal || t.closest(".jd-modal-x, .jd-volver")) {
+        cerrarDia();
         return;
       }
       const ep = t.closest("[data-jd-ep]");
@@ -781,8 +799,21 @@
       if (comp) medir("jd_compartir", { canal: comp.getAttribute("data-jd-compartir") });
     });
 
-    // Teclado en el calendario: flechas izquierda y derecha entre ventanas, Inicio y Fin.
-    escuchar(raiz, "keydown", (ev) => {
+    // Teclado: en el popup, Escape cierra y Tab no sale de él; en el calendario, flechas izquierda
+    // y derecha entre ventanas, Inicio y Fin.
+    // En el documento y no en la raíz: un clic en un hueco del popup deja el foco en <body>.
+    escuchar(document, "keydown", (ev) => {
+      if (!modal.hidden) {
+        if (ev.key === "Escape") cerrarDia();
+        if (ev.key !== "Tab") return;
+        const focos = $$("a[href], button:not([hidden])", panel);
+        const i = focos.indexOf(document.activeElement);
+        if (ev.shiftKey ? i <= 0 : i === focos.length - 1 || i < 0) {
+          ev.preventDefault();
+          focos[ev.shiftKey ? focos.length - 1 : 0].focus();
+        }
+        return;
+      }
       const v = ev.target instanceof Element ? ev.target.closest("[data-jd-dia]") : null;
       const paso = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[ev.key];
       if (!v || !paso) return;
@@ -1049,7 +1080,6 @@
       const nueva = calcularFecha();
       if (!document.hidden && nueva !== fecha) {
         fecha = nueva;
-        if (elegido === fecha) elegido = null;
         renderHoy();
         marcarFecha();
         marcarCal();
