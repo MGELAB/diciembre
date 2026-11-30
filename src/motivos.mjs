@@ -221,41 +221,188 @@ export function luna() {
   return svg("0 0 220 200", "jd-motivo jd-motivo-luna", partes.join(""));
 }
 
-// Mandorla del hero: óvalo de estrellas de ocho puntas con rayos finos.
+// Manto de la Virgen de Guadalupe para el hero. No es un dibujo inventado: el contorno está calcado
+// a mano sobre una fotografía de la tilma (Wikimedia Commons, «Virgen de guadalupe1.jpg», 788x1226,
+// imagen del siglo XVI en dominio público) y las estrellas están en la posición en que se detectaron
+// en esa foto (36 de las 46 que cuenta la tradición; las demás no se distinguen ahí). Solo se dibuja
+// el manto: ni el rostro ni la figura. Coordenadas en píxeles de la foto.
+const MANTO = [
+  [318, -6],
+  [375, 2],
+  [415, 35],
+  [436, 85],
+  [446, 140],
+  [478, 168],
+  [520, 205],
+  [550, 250],
+  [570, 310],
+  [583, 380],
+  [590, 450],
+  [590, 520],
+  [581, 590],
+  [566, 650],
+  [561, 705],
+  [571, 765],
+  [586, 825],
+  [598, 885],
+  [606, 946],
+  [572, 932],
+  [548, 918],
+  [532, 960],
+  [522, 1008],
+  [504, 1002],
+  [492, 905],
+  [482, 805],
+  [471, 705],
+  [462, 605],
+  [466, 538],
+  [385, 531],
+  [383, 425],
+  [392, 400],
+  [404, 330],
+  [398, 312],
+  [428, 258],
+  [438, 215],
+  [416, 150],
+  [388, 82],
+  [350, 14],
+  [288, 24],
+  [276, 62],
+  [273, 120],
+  [281, 180],
+  [300, 214],
+  [287, 298],
+  [250, 350],
+  [243, 430],
+  [250, 510],
+  [239, 588],
+  [221, 650],
+  [214, 705],
+  [211, 800],
+  [217, 880],
+  [231, 950],
+  [246, 1002],
+  [236, 1004],
+  [221, 965],
+  [205, 922],
+  [193, 872],
+  [190, 822],
+  [176, 772],
+  [163, 728],
+  [169, 690],
+  [172, 640],
+  [165, 580],
+  [160, 520],
+  [158, 460],
+  [165, 400],
+  [178, 340],
+  [195, 282],
+  [215, 236],
+  [246, 200],
+  [272, 184],
+  [262, 132],
+  [258, 82],
+  [268, 32],
+];
+// Índices de MANTO que son esquinas vivas; el resto se suaviza.
+const MANTO_ESQUINAS = new Set([0, 18, 22, 23, 28, 29, 30, 55, 56, 62]);
+const MANTO_ESTRELLAS = [
+  [401, 98],
+  [430, 159],
+  [275, 199],
+  [456, 208],
+  [514, 226],
+  [244, 232],
+  [445, 265],
+  [211, 269],
+  [269, 270],
+  [493, 276],
+  [545, 281],
+  [240, 305],
+  [445, 321],
+  [494, 331],
+  [550, 333],
+  [193, 334],
+  [224, 377],
+  [531, 384],
+  [468, 396],
+  [572, 418],
+  [504, 423],
+  [184, 425],
+  [235, 443],
+  [479, 455],
+  [544, 456],
+  [577, 485],
+  [204, 486],
+  [512, 487],
+  [541, 519],
+  [240, 521],
+  [173, 526],
+  [567, 553],
+  [204, 557],
+  [178, 605],
+  [558, 614],
+  [177, 666],
+];
+
 export function mandorla() {
-  const cx = 230;
-  const cy = 260;
-  const partes = [];
-  partes.push(
-    `<ellipse class="jd-m-orla" cx="${cx}" cy="${cy}" rx="206" ry="246"/>`,
-    `<ellipse class="jd-m-orla2" cx="${cx}" cy="${cy}" rx="150" ry="184"/>`,
-  );
-  const rayos = [];
-  for (let i = 0; i < 32; i++) {
-    const a = (i / 32) * Math.PI * 2;
-    const largo = i % 2 ? 0.7 : 0.92;
-    const x1 = cx + 34 * Math.cos(a);
-    const y1 = cy + 40 * Math.sin(a);
-    const x2 = cx + 196 * largo * Math.cos(a);
-    const y2 = cy + 236 * largo * Math.sin(a);
-    rayos.push(`M${Math.round(x1)} ${Math.round(y1)}L${Math.round(x2)} ${Math.round(y2)}`);
-  }
-  partes.push(`<path class="jd-m-rayos" d="${rayos.join("")}"/>`);
-  const estrellas = [];
-  const n = 18;
+  const n = MANTO.length;
+  let manto = `M${MANTO[0][0]} ${MANTO[0][1]}`;
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    const R = i % 3 === 0 ? 12 : 7.5;
-    estrellas.push(estrella(cx + 190 * Math.cos(a), cy + 228 * Math.sin(a), R, R * 0.32, 8));
+    const p0 = MANTO[(i - 1 + n) % n];
+    const p1 = MANTO[i];
+    const p2 = MANTO[(i + 1) % n];
+    const p3 = MANTO[(i + 2) % n];
+    const t = 0.17;
+    const c1 = MANTO_ESQUINAS.has(i)
+      ? p1
+      : [p1[0] + (p2[0] - p0[0]) * t, p1[1] + (p2[1] - p0[1]) * t];
+    const c2 = MANTO_ESQUINAS.has((i + 1) % n)
+      ? p2
+      : [p2[0] - (p3[0] - p1[0]) * t, p2[1] - (p3[1] - p1[1]) * t];
+    manto += `C${Math.round(c1[0])} ${Math.round(c1[1])} ${Math.round(c2[0])} ${Math.round(c2[1])} ${p2[0]} ${p2[1]}`;
   }
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 - Math.PI / 2 + 0.39;
-    estrellas.push(estrella(cx + 122 * Math.cos(a), cy + 152 * Math.sin(a), 5, 1.4, 4));
+  // Rayos de la aureola: salen del borde del manto hacia una almendra, alternando largos y cortos.
+  const borde = (y) => {
+    let izq = 1e9;
+    let der = -1e9;
+    for (let i = 0; i < n; i++) {
+      const a = MANTO[i];
+      const b = MANTO[(i + 1) % n];
+      if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) {
+        const x = a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]);
+        izq = Math.min(izq, x);
+        der = Math.max(der, x);
+      }
+    }
+    return [izq, der];
+  };
+  let rayos = "";
+  for (let y = 18, k = 0; y < 1010; y += 15.5, k++) {
+    const [izq, der] = borde(y);
+    if (izq > 1e8) continue;
+    const fuera = 345 * Math.sqrt(Math.max(0, 1 - ((y - 520) / 575) ** 2)) * (k % 2 ? 1 : 0.86);
+    const dy = Math.round((y - 520) * 0.1);
+    for (const [x0, sentido] of [
+      [izq - 12, -1],
+      [der + 12, 1],
+    ]) {
+      const dx = Math.round(385 + sentido * fuera - x0);
+      if (dx * sentido < 30) continue;
+      rayos += `M${Math.round(x0)} ${Math.round(y)}l${dx} ${dy}`;
+    }
   }
-  partes.push(`<path class="jd-m-estrellas" d="${estrellas.join("")}"/>`);
-  partes.push(`<path class="jd-m-centro" d="${estrella(cx, cy, 26, 6, 8)}"/>`);
-  partes.push(`<circle class="jd-m-centro2" cx="${cx}" cy="${cy}" r="44"/>`);
-  return svg("0 0 460 520", "jd-mandorla-svg", partes.join(""));
+  // Estrella de ocho puntas como cuatro trazos cruzados.
+  const estrellas = MANTO_ESTRELLAS.map(
+    ([x, y]) => `M${x} ${y}m-9 0h18m-9-9v18m-6-15l12 12m-12 0l12-12`,
+  ).join("");
+  const luna =
+    "M150 888C190 1010 300 1080 392 1082C490 1080 596 1016 632 902C590 985 500 1034 392 1036C290 1034 196 985 150 888Z";
+  return svg(
+    "20 -30 730 1140",
+    "jd-mandorla-svg",
+    `<path class="jd-m-rayos" d="${rayos}"/><path class="jd-m-luna" d="${luna}"/><path class="jd-m-manto" d="${manto}Z"/><path class="jd-m-estrellas" d="${estrellas}"/>`,
+  );
 }
 
 // Rayos del sol del CTA final.

@@ -150,7 +150,7 @@ ${ir("estacion-1", "jd-btn jd-btn-linea jd-btn-grande", `<span>${esc(contenido.h
 </div>
 <span class="jd-hilo-origen" aria-hidden="true"></span>
 </div>
-<div class="jd-mandorla" aria-hidden="true"><span class="jd-mandorla-luz"></span>${mandorla()}</div>
+<div class="jd-mandorla"><span class="jd-mandorla-luz" aria-hidden="true"></span>${mandorla()}<p class="jd-manto-nota">${esc(P.mantoNota)}</p></div>
 </div>
 <div class="jd-cintas" aria-hidden="true">${CINTAS.map(cinta).join("")}</div>
 </section>`;
