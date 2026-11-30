@@ -517,6 +517,17 @@
           "idioma": "es",
           "rol": "ninos",
           "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -637,6 +648,17 @@
           "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-4",
           "enlaceTipo": "episodio",
           "guid": "8dbb0e3a-43a4-49c1-ab1d-e9e388978a0e",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 1",
+          "duracion": "02:31",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/5ee13aed-f38d-43d0-9159-34eb6e90be61/novena-virgen-de-guadalupe-or.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-1",
+          "enlaceTipo": "episodio",
+          "guid": "e232199c-a212-49ad-92c4-04524caee45e",
           "idioma": "es",
           "rol": "novena"
         },
@@ -782,6 +804,17 @@
           "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-5",
           "enlaceTipo": "episodio",
           "guid": "d7bd1709-e22e-426a-9125-9e05b8f4b2c9",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 2",
+          "duracion": "02:20",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/d937574e-afcc-4d88-bbe3-719e8602aee6/novena-virgen-de-guadalupe-or-2.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-2",
+          "enlaceTipo": "episodio",
+          "guid": "3c2557b7-122e-44ae-9904-da431960feec",
           "idioma": "es",
           "rol": "novena"
         },
@@ -943,6 +976,17 @@
           "rol": "novena"
         },
         {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 3",
+          "duracion": "02:28",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/24d2f23a-ccde-4985-92cf-13b6ba9f5207/novena-virgen-de-guadalupe-or-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-3",
+          "enlaceTipo": "episodio",
+          "guid": "b1f50b44-6b89-4c69-a5d1-0ae19c7989f6",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
           "podcastId": "aventuras-juan-diego",
           "titulo": "Episodio 3. La Pérdida",
           "duracion": "15:45",
@@ -1100,6 +1144,17 @@
           "rol": "novena"
         },
         {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 4",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/9fa1703d-acc8-441c-b702-a02bb26e83ab/novena-virgen-de-guadalupe-or-4.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-4",
+          "enlaceTipo": "episodio",
+          "guid": "72d5a8d9-a5ba-4e34-92a5-58c7df1617c7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
           "podcastId": "aventuras-juan-diego",
           "titulo": "Episodio 4. Revelaciones",
           "duracion": "15:38",
@@ -1241,6 +1296,17 @@
           "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-8",
           "enlaceTipo": "episodio",
           "guid": "10fbd3a2-da3e-4530-acae-f90ece811ad7",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 5",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1d0cc0bc-6e22-430a-9ad5-bb23ff6330d2/novena-virgen-de-guadalupe-or-5.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-5",
+          "enlaceTipo": "episodio",
+          "guid": "a0c4bdf8-ca4d-4b9a-9bb6-a6e815656818",
           "idioma": "es",
           "rol": "novena"
         },
@@ -1411,6 +1477,17 @@
           "enlace": "https://juandiegonetwork.com/podcast/novenasanjuandiego/episode/novena-a-san-juan-diego-oracion-9",
           "enlaceTipo": "episodio",
           "guid": "91b9dc41-b581-44a9-9b24-4f43c1c97eab",
+          "idioma": "es",
+          "rol": "novena"
+        },
+        {
+          "podcastId": "novena-guadalupe",
+          "titulo": "Novena a la Virgen de Guadalupe - Día 6",
+          "duracion": "02:24",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b9761d84-2c60-42db-8a63-da038cb133e3/novena-virgen-de-guadalupe-or-6.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/novenaguadalupe/episode/novena-a-la-virgen-de-guadalupe-dia-6",
+          "enlaceTipo": "episodio",
+          "guid": "0597b2a8-27ed-499f-a85e-cb91b4cd77d6",
           "idioma": "es",
           "rol": "novena"
         },
@@ -1607,6 +1684,17 @@
           "idioma": "es",
           "rol": "ninos",
           "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -1766,6 +1854,17 @@
           "idioma": "es",
           "rol": "ninos",
           "propuestaEditorial": true
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -1936,6 +2035,18 @@
           "guid": "902b11f0-c87a-4604-8a0d-f9f84099a4e5",
           "idioma": "es",
           "rol": "ninos",
+          "propuestaEditorial": true
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "Inicio de la investigación sobre Juan Diego",
+          "duracion": "14:56",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7cc885cc-7aa7-4aab-899c-a1bde16ddd49/SECRETOS-DEL-TEPEYAC-EP-01-10.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/inicio-de-la-investigacion-sobre-juan-diego",
+          "enlaceTipo": "episodio",
+          "guid": "c62df2b9-796c-4134-90a1-3990fc0e018a",
+          "idioma": "es",
+          "rol": "fiesta",
           "propuestaEditorial": true
         }
       ],
@@ -2449,6 +2560,17 @@
           "guid": "e2fabc74-7145-4040-81c5-a77384acf3a6",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -2592,6 +2714,17 @@
           "guid": "231432b7-811d-4687-9570-04315a4392a7",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -2735,6 +2868,17 @@
           "guid": "3e5d45a7-470e-4038-97e6-0b91daed72cb",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -2878,6 +3022,18 @@
           "guid": "5e39a2df-4aac-4ac3-bbc8-891fa0b37078",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "Contrastando algunas FUENTES HISTÓRICAS",
+          "duracion": "15:03",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/b160d755-63b9-46a6-af08-53fad72e8aa9/Episodio-3-2-3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/contrastando-algunas-fuentes-historicas",
+          "enlaceTipo": "episodio",
+          "guid": "242c23b7-e72e-462b-bc83-984686a5be11",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
         }
       ],
       "noche": {
@@ -3033,6 +3189,18 @@
           "guid": "63ef583e-dfff-41aa-807b-baea3823fa5a",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "secretos-del-tepeyac",
+          "titulo": "P. Miguél Sánchez, el presunto autor del mito guadalupano",
+          "duracion": "13:13",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/168946e1-2436-4974-b672-dcd5afea66eb/Episodio-4-2-converted.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/secretos-del-tepeyac-la-verdad-de-juan-diego-y-la-virgen-de-guadalupe/episode/p-miguel-sanchez-el-presunto-autor-del-mito-guadalupano",
+          "enlaceTipo": "episodio",
+          "guid": "0b3883ba-51c7-422d-9834-1b67777005a6",
+          "idioma": "es",
+          "rol": "profundizar",
+          "propuestaEditorial": true
         }
       ],
       "noche": {
@@ -3188,6 +3356,17 @@
           "guid": "a4777895-0bbb-456c-baa1-7b5823dd48d3",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gozosos (lunes y sábados)",
+          "duracion": "24:04",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/c5a17bbf-07ed-4637-993b-5d4c78149d8f/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gozosos-lunes-y-sabados",
+          "enlaceTipo": "episodio",
+          "guid": "f6ae8cb7-bb69-4e21-aaa4-f4de99e293f0",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -3331,6 +3510,17 @@
           "guid": "451854c2-ed68-4227-a2ed-eaf799b5d7c4",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Dolorosos (martes y viernes)",
+          "duracion": "23:44",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/1ed40535-cd9c-4585-820f-446a1ce2284c/Misterios-Dolorosos-V1.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-dolorosos-martes-y-viernes",
+          "enlaceTipo": "episodio",
+          "guid": "22550bfd-b615-43fd-99f1-a827aa83f020",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -3474,6 +3664,17 @@
           "guid": "fc90ecfb-3323-4ed9-b33e-7b6492189cb9",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Gloriosos (miércoles y domingos)",
+          "duracion": "25:41",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/36df7f1a-5ac1-42b4-bab7-e09014ac7c82/rosariodiario.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-gloriosos-miercoles-y-domingos",
+          "enlaceTipo": "episodio",
+          "guid": "e80a0da6-f09c-4408-a276-b30a29b33288",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {
@@ -3617,6 +3818,17 @@
           "guid": "a0d22123-97b7-4d4e-b947-0bf3a7c4637e",
           "idioma": "es",
           "rol": "novena"
+        },
+        {
+          "podcastId": "rosario-del-dia",
+          "titulo": "Misterios Luminosos (jueves)",
+          "duracion": "24:07",
+          "mp3": "https://dts.podtrac.com/redirect.mp3/podcasts.captivate.fm/media/7a20a2b9-0b8d-43ce-bf03-11b0f7c69cc2/Luminosos-final-MP3.mp3",
+          "enlace": "https://juandiegonetwork.com/podcast/rosario-del-dia/episode/misterios-luminosos-jueves",
+          "enlaceTipo": "episodio",
+          "guid": "a24a608e-9aae-42fd-85bb-c55829d60763",
+          "idioma": "es",
+          "rol": "diario"
         }
       ],
       "noche": {

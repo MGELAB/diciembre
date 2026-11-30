@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cargarFuente, EXCLUIDOS, episodiosPropios } from "../scripts/build-calendar.mjs";
+import {
+  cargarFuente,
+  EXCLUIDOS,
+  episodiosPropios,
+  TOPE_TAMBIEN_HOY,
+} from "../scripts/build-calendar.mjs";
 
 const leer = (ruta) => JSON.parse(readFileSync(new URL(`../${ruta}`, import.meta.url), "utf8"));
 const fuente = leer("docs/research/podcasts-fuente.json");
@@ -88,8 +93,9 @@ test("cada novena termina en su fiesta", () => {
 test("24 dic: Día 9 de las tres novenas más Adviento Día 25, todo visible en «Hoy toca»", () => {
   const d = dia("2026-12-24");
   assert.match(d.principal.titulo, /^Día 25:/);
-  const visibles = [...d.tambienHoy, d.noche].map((e) => e.podcastId).sort();
-  assert.deepEqual(visibles, ["las-posadas", "novena-navidad", "novena-navidad-ninos"]);
+  const visibles = [...d.tambienHoy, d.noche].map((e) => e.podcastId);
+  for (const id of ["las-posadas", "novena-navidad", "novena-navidad-ninos"])
+    assert.ok(visibles.includes(id), id);
   assert.equal(d.titular, "¡Llegó el Niño Dios!");
   assert.equal(dia("2026-12-25").titular, "¡Llegó el Niño Dios!");
 });
@@ -158,7 +164,7 @@ test("Aventuras, Here Is Told y Secretos siguen la propuesta editorial", () => {
 test("ningún día supera el tope de «Hoy toca» y el inglés no ocupa lugar", () => {
   for (const d of dias) {
     assert.ok(d.principal, d.fecha);
-    assert.ok(d.tambienHoy.length <= 2, d.fecha);
+    assert.ok(d.tambienHoy.length <= 3, d.fecha);
     assert.ok(d.noche, d.fecha);
     for (const e of d.tambienHoy) assert.equal(e.idioma, "es", d.fecha);
     const ids = d.tambienHoy.map((e) => e.guid);
@@ -199,4 +205,29 @@ test("todo enlace y mp3 del calendario es https", () => {
 test("título de la introducción de Adviento corregido (sin «Cuaresma»)", () => {
   const todos = dias.flatMap((d) => d.todos);
   assert.ok(todos.every((e) => !/Cuaresma/.test(e.titulo)));
+});
+
+test("tope de «también hoy» en 3: las novenas en curso van primero", () => {
+  assert.equal(TOPE_TAMBIEN_HOY, 3);
+  const ids = (f) => dia(f).tambienHoy.map((e) => e.podcastId);
+  for (let n = 4; n <= 9; n++) {
+    const f = `2026-12-0${n}`;
+    assert.deepEqual(
+      ids(f),
+      ["novena-san-juan-diego", "novena-guadalupe", "aventuras-juan-diego"],
+      f,
+    );
+  }
+  for (const f of ["2026-12-10", "2026-12-11", "2026-12-12"]) {
+    assert.equal(ids(f)[0], "novena-guadalupe", f);
+    assert.ok(ids(f).includes("aventuras-juan-diego"), f);
+  }
+  for (let n = 16; n <= 24; n++) {
+    const f = `2026-12-${n}`;
+    assert.deepEqual(ids(f).slice(0, 2), ["novena-navidad", "novena-navidad-ninos"], f);
+  }
+  for (const d of dias) {
+    const rosario = d.tambienHoy.findIndex((e) => e.podcastId === "rosario-del-dia");
+    if (rosario >= 0) assert.equal(rosario, d.tambienHoy.length - 1, d.fecha);
+  }
 });
