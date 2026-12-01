@@ -70,6 +70,11 @@ ${embedHtml.replace(/<div id="[^"]+"(?=[^>]*data-jd-modo)/, (m) => m + extra)}
 writeFileSync(join(dirHost, "index.html"), anfitriona());
 writeFileSync(join(dirHost, "fecha.html"), anfitriona(' data-jd-hoy="2026-12-12"'));
 writeFileSync(join(dirHost, "vercel.html"), anfitriona("", conVercel.embedHtml));
+// Embed a todo lo ancho, como en Beamly: ahí el hero lleva el rostro en constelación.
+writeFileSync(
+  join(dirHost, "ancha.html"),
+  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/"><style>body{margin:0}</style></head><body>${normal.embedHtml}</body></html>`,
+);
 // El HTML llega 15 s después del script (hidratación lenta): el script va primero, solo.
 const scriptEmbed = normal.embedHtml.match(/<script>[\s\S]*<\/script>/)[0];
 writeFileSync(
@@ -1271,6 +1276,85 @@ for (const ancho of [390, 1440]) {
     );
   }
   await ctx.close();
+}
+
+// Rostro en constelación del hero: se ve en escritorio, el móvil no lo descarga y en Beamly sale
+// del repo público, con un segundo origen si el primero falla.
+console.log("\nConstelación del hero");
+{
+  const FIGURA = join(DIST, "assets/constelacion-guadalupe.webp");
+  const medir = () => {
+    const caja = document.querySelector(".jd-const, [role=img][aria-label*=constelaci]");
+    const img = caja?.querySelector("img");
+    return {
+      visible: !!caja && getComputedStyle(caja).display !== "none",
+      nombre: caja?.getAttribute("aria-label") || "",
+      ancho: img ? img.naturalWidth : 0,
+      opacidad: img ? getComputedStyle(img).opacity : "",
+      alt: img ? img.getAttribute("alt") : null,
+    };
+  };
+  for (const ancho of [390, 1440]) {
+    const ctx = await navegador.newContext({ viewport: { width: ancho, height: 900 } });
+    const pagina = await ctx.newPage();
+    let pedidas = 0;
+    pagina.on("request", (q) => {
+      if (/constelacion-guadalupe/.test(q.url())) pedidas++;
+    });
+    await pagina.goto(`${base}/index.html`, { waitUntil: "networkidle" });
+    await pagina.waitForTimeout(2200);
+    const v = await pagina.evaluate(medir);
+    if (ancho === 390)
+      r.ok(!v.visible && pedidas === 0, `390: sin figura y sin descargarla (${pedidas} pedidos)`);
+    else
+      r.ok(
+        v.visible && v.ancho === 800 && v.opacidad === "1" && v.alt === "" && pedidas === 1,
+        `1440: el rostro en constelación se ve (${v.ancho}px, opacidad ${v.opacidad})`,
+      );
+    if (ancho === 1440) {
+      r.ok(/Virgen de Guadalupe/.test(v.nombre), `1440: se anuncia como imagen («${v.nombre}»)`);
+      await pagina.setViewportSize({ width: 390, height: 844 });
+      await pagina.waitForTimeout(400);
+      const chico = await pagina.evaluate(medir);
+      r.ok(!chico.visible, "al angostar la ventana la figura se oculta");
+    }
+    await ctx.close();
+  }
+  // En el embed: primer origen caído, entra el respaldo; los dos caídos, no queda nada roto.
+  for (const caso of ["respaldo", "sin red"]) {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 900 } });
+    const pagina = await ctx.newPage();
+    const errores = [];
+    pagina.on("pageerror", (e) => errores.push(String(e)));
+    const pedidas = [];
+    await pagina.route(/constelacion-guadalupe\.webp/, (ruta) => {
+      const u = ruta.request().url();
+      pedidas.push(new URL(u).hostname);
+      if (caso === "respaldo" && /raw\.githubusercontent\.com/.test(u))
+        return ruta.fulfill({ path: FIGURA, contentType: "image/webp" });
+      return ruta.abort();
+    });
+    await pagina.goto(`${base}/host/ancha.html`, { waitUntil: "load" });
+    await pagina.waitForTimeout(2600);
+    const v = await pagina.evaluate(medir);
+    const orden = pedidas.join(" > ");
+    if (caso === "respaldo")
+      r.ok(
+        orden === "cdn.jsdelivr.net > raw.githubusercontent.com" && v.ancho === 800,
+        `embed: si falla el CDN entra el respaldo (${orden})`,
+      );
+    else {
+      const resto = await pagina.evaluate(
+        () => document.querySelectorAll("[data-jd-modo] [role=img] img").length,
+      );
+      r.ok(
+        pedidas.length === 2 && v.ancho === 0 && resto === 0 && v.nombre === "",
+        `embed: sin ningún origen no queda imagen rota ni se anuncia (${orden})`,
+      );
+    }
+    r.ok(errores.length === 0, `embed (${caso}): sin errores ${errores.join(" | ")}`);
+    await ctx.close();
+  }
 }
 
 // 6. Capturas para docs/capturas (página completa, hilo dibujado)

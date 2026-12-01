@@ -1,14 +1,23 @@
 // Pruebas sobre las salidas del build (plan D2, D4, D6). Se construye en una carpeta temporal y
 // además se exige que dist/ esté al día con src/.
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { Script } from "node:vm";
-import { acortarClases, construir, minificarCss, segunCorreo } from "../scripts/build.mjs";
+import {
+  acortarClases,
+  construir,
+  minificarCss,
+  origenesFigura,
+  segunCorreo,
+} from "../scripts/build.mjs";
 import { minificarJs } from "../scripts/minificar.mjs";
 
+const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const leer = (r) => readFileSync(new URL(`../${r}`, import.meta.url), "utf8");
 const podcasts = JSON.parse(leer("src/data/podcasts.json")).podcasts;
 const contenido = JSON.parse(leer("src/data/contenido.json"));
@@ -78,10 +87,41 @@ test("dist/ está al día con src/ (correr npm run build)", () => {
 
 // El límite era 150 KB, lo único que entonces se sabía que Beamly aceptaba. El 30 nov Beamly
 // aceptó en producción una versión de 151.8 KB (la del popup del calendario), así que ese número no
-// era un tope real. Se deja en 156 KB para el manto del hero; por encima de eso no hay nada probado.
+// era un tope real. Se deja en 156 KB; por encima de eso no hay nada probado.
 test("el embed pesa menos de 156 KB", () => {
   const bytes = Buffer.byteLength(embedHtml);
   assert.ok(bytes < 156 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+});
+
+// El rostro en constelación del hero (Stitch, docs/design/v3) no viaja dentro del bloque: pesa más
+// que todo el embed. Sale del repo público con el commit fijado (ADR 0007).
+test("la figura del hero se sirve desde el repo, con respaldo, y no va incrustada", () => {
+  const f = configVacia.figuraHero;
+  assert.match(f.commit, /^[0-9a-f]{40}$/);
+  assert.ok(existsSync(new URL(`../${f.archivo}`, import.meta.url)), f.archivo);
+  const ruta = `${f.repo}@${f.commit}/${f.archivo}`;
+  assert.ok(embedHtml.includes(`"https://cdn.jsdelivr.net/gh/${ruta}"`));
+  assert.ok(
+    embedHtml.includes(`"https://raw.githubusercontent.com/${f.repo}/${f.commit}/${f.archivo}"`),
+  );
+  assert.ok(!embedHtml.includes("data:image/"), "sin imágenes incrustadas");
+  assert.ok(!sinScript(embedHtml).includes("constelacion-"), "la pide el script, no el HTML");
+  assert.ok(indexHtml.includes('"figura":["assets/constelacion-guadalupe.webp"]'));
+  assert.deepEqual(origenesFigura({ ...f, commit: "main" }, true), undefined, "commit sin fijar");
+  assert.deepEqual(origenesFigura(undefined, true), undefined);
+});
+
+// La URL del embed apunta a un commit: el archivo de ese commit tiene que ser el que está en dist/.
+test("el commit fijado de la figura trae el mismo archivo que dist/", (t) => {
+  const f = configVacia.figuraHero;
+  const git = (...a) => execFileSync("git", a, { cwd: RAIZ, encoding: "utf8" }).trim();
+  let enCommit;
+  try {
+    enCommit = git("rev-parse", `${f.commit}:${f.archivo}`);
+  } catch {
+    return t.skip("el commit no está en este clon");
+  }
+  assert.equal(enCommit, git("hash-object", f.archivo));
 });
 
 test('sin href="#…", sin url(#…) y sin raya larga', () => {

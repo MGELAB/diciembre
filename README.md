@@ -106,6 +106,7 @@ Por qué y cómo: [ADR 0006](docs/decisions/0006-diseno-en-stitch-por-http.md).
 | [0004](docs/decisions/0004-calendario-por-fecha-y-tope-de-hoy-toca.md) | Calendario por fecha y tope de «Hoy toca» |
 | [0005](docs/decisions/0005-biome-como-unico-linter-y-formateador.md) | Biome como único linter y formateador |
 | [0006](docs/decisions/0006-diseno-en-stitch-por-http.md) | Diseño en Stitch llamado por HTTP |
+| [0007](docs/decisions/0007-figura-del-hero-servida-desde-el-repo.md) | La figura del hero (rostro en constelación) se sirve desde el repo público |
 
 ## Pendientes
 

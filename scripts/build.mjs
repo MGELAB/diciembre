@@ -172,6 +172,19 @@ export function segunCorreo(texto, conCorreo) {
     .replace(/\/\/ @jd:(correo|pronto)\n([\s\S]*?)\/\/ @jd:fin\n/g, elegir);
 }
 
+// Rostro en constelación del hero. En Beamly no puede viajar dentro del bloque (pesa más que todo
+// el resto junto), así que se sirve desde este mismo repo, que es público: jsDelivr con el commit
+// fijado y GitHub como respaldo (ADR 0007). La página de Vercel usa su copia local.
+export function origenesFigura(figura, embed) {
+  if (!figura?.archivo) return undefined;
+  if (!embed) return [figura.archivo.replace(/^dist\//, "")];
+  if (!figura.repo || !/^[0-9a-f]{40}$/.test(figura.commit || "")) return undefined;
+  return [
+    `https://cdn.jsdelivr.net/gh/${figura.repo}@${figura.commit}/${figura.archivo}`,
+    `https://raw.githubusercontent.com/${figura.repo}/${figura.commit}/${figura.archivo}`,
+  ];
+}
+
 function scriptCliente({ datos, config, textos, modo }) {
   const embed = modo === "embed";
   const app = segunCorreo(leer("src/app.js"), hayCorreo(config));
@@ -189,6 +202,7 @@ function scriptCliente({ datos, config, textos, modo }) {
     // y volver arriba), que tapan las tarjetas. Lo pidió Mateo el 30 nov.
     sinFlotantes: embed && config.ocultarFlotantesDelSitio ? true : undefined,
     v: embed ? (config.urlVercel || "").replace(/\/+$/, "") || undefined : undefined,
+    figura: origenesFigura(config.figuraHero, embed),
   })}, textos: ${JSON.stringify(textos)}, iconos: ${JSON.stringify({ luna: ICONOS.luna, flecha: embed ? ICONOS.flecha : undefined })}, hoy: ${libHoy()} }`;
   const js = minificarJs(app.replace(marca, () => iny));
   new Script(js); // Falla el build si el minificado rompió la sintaxis.

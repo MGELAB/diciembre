@@ -2,14 +2,25 @@
 
 Fecha: 1 dic 2026. Pedido del cliente: «en un dorado la silueta perfecta de la Virgen, solo el rostro de la Virgen de Guadalupe, perfecto, pero dibujado en un dorado como si fuera una constelación. ¡Hazlo bien! Y usa Stitch».
 
-Estado: imágenes candidatas generadas con Stitch. **No están integradas** en el código de la página.
+Estado: **integrada la B** en el hero (solo escritorio). La A queda como alternativa lista para cambiar.
+
+## Cómo llegó a la página
+
+1. De las dos finalistas se eligió la **B** para publicar: es la más dorada, la de rostro más fino y la que mejor se lee al tamaño del hero (unos 520 px). La A es más «constelación» pero su trazo es tan delgado que a ese tamaño se ve pálido. La valoración de abajo, escrita antes de verlas montadas, recomendaba la A; montadas en la página gana la B. La decisión final es de Mateo.
+2. `recortar.py` quita el fondo plano de Stitch, centra el dibujo en un lienzo cuadrado y desvanece la parte de abajo, donde Stitch corta el manto en seco. No redibuja nada.
+   `python3 docs/design/v3/recortar.py docs/design/v3/constelacion-b.png dist/assets/constelacion-guadalupe.webp 800 80`
+   (para la A: mismo comando con `constelacion-a.png` y un quinto argumento `70`, que sube la opacidad de su trazo fino).
+3. El resultado es `dist/assets/constelacion-guadalupe.webp` (800×800, transparente, 164 KB). En Beamly se sirve desde este repo: ver `docs/decisions/0007-figura-del-hero-servida-desde-el-repo.md`.
+4. En la página: clase `jd-const` (plantilla y estilos), carga en `src/app.js` (`cargarFigura`). Lleva un halo tenue y un resplandor dorado por CSS; en móvil no existe ni se descarga.
+
+Sustituye al manto calcado a mano de la versión anterior, que Mateo descartó («hagamos con Stitch, no tú»).
 
 ## Archivos finales
 
 | Archivo | Pantalla de imagen en Stitch | Tamaño |
 |---|---|---|
-| `constelacion-a.png` (recomendada) | `506668a4f0dd4fe39176370291949a0e` | 1200×896 |
-| `constelacion-b.png` | `6cb6b60002f74b19ba5952a76c1ec3e6` | 1200×896 |
+| `constelacion-a.png` (alternativa) | `506668a4f0dd4fe39176370291949a0e` | 1200×896 |
+| `constelacion-b.png` (publicada) | `6cb6b60002f74b19ba5952a76c1ec3e6` | 1200×896 |
 
 1200×896 es la resolución nativa del modelo de imagen de Stitch: la URL de googleusercontent con `=s0` o `=w2400` devuelve el mismo 1200×896 (no hay versión mayor).
 

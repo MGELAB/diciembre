@@ -1,16 +1,6 @@
 // Plantilla de la página: arma el HTML estático de <div id="jdn-dic"> desde los JSON.
 // Todo el contenido queda en el HTML sin JS; app.js solo mejora (plan D2).
-import {
-  belen,
-  corona,
-  farolitos,
-  ICONOS,
-  luna,
-  mandorla,
-  nopales,
-  rayosSol,
-  rosas,
-} from "./motivos.mjs";
+import { belen, corona, farolitos, ICONOS, luna, nopales, rayosSol, rosas } from "./motivos.mjs";
 
 export const esc = (s) =>
   String(s ?? "")
@@ -150,7 +140,7 @@ ${ir("estacion-1", "jd-btn jd-btn-linea jd-btn-grande", `<span>${esc(contenido.h
 </div>
 <span class="jd-hilo-origen" aria-hidden="true"></span>
 </div>
-<div class="jd-mandorla"><span class="jd-mandorla-luz" aria-hidden="true"></span>${mandorla()}<p class="jd-manto-nota">${esc(P.mantoNota)}</p></div>
+<div class="jd-const" role="img" aria-label="${esc(P.constelacionAlt)}"><span class="jd-const-luz" aria-hidden="true"></span></div>
 </div>
 <div class="jd-cintas" aria-hidden="true">${CINTAS.map(cinta).join("")}</div>
 </section>`;

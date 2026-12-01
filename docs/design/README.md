@@ -2,6 +2,8 @@
 
 Fase B del plan (`docs/plan.md` §5). Diseño generado en Google Stitch por su MCP (llamado por HTTP con `scripts/stitch-mcp.mjs`) y revisado contra la sección 3 del plan, «De la noche del Tepeyac al amanecer de Navidad».
 
+> Versiones posteriores, en el mismo proyecto de Stitch: `v2/` (calendario de Adviento y cierre) y `v3/` (rostro de la Virgen de Guadalupe en constelación, la figura del hero en escritorio).
+
 ## Proyecto en Stitch
 
 | Campo | Valor |

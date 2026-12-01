@@ -116,7 +116,12 @@ async function medir(bloque, ancho, estilos) {
   p.on("pageerror", (e) => errores.push(e.message));
   await p.route("**/*", (r) => (r.request().url().startsWith("data:") ? r.continue() : r.abort()));
   await p.setContent(
-    anfitrion(bloque.replace("data-jd-modo=", 'data-jd-hoy="2026-11-30" data-jd-modo='), estilos),
+    // La fecha fija va en la raíz del bloque. Ojo: el CSS viejo guardado también contiene el texto
+    // «data-jd-modo=», así que se busca dentro de la etiqueta <div> y no la primera aparición.
+    anfitrion(
+      bloque.replace(/(<div\b[^>]*?) data-jd-modo=/, '$1 data-jd-hoy="2026-11-30" data-jd-modo='),
+      estilos,
+    ),
     { waitUntil: "load" },
   );
   await p.waitForTimeout(1500);

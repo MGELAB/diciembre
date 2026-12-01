@@ -486,7 +486,7 @@
   gap: 12px;
 }
 
-#jdn-dic .jd-mandorla {
+#jdn-dic .jd-const {
   display: none;
 }
 
@@ -539,7 +539,7 @@
 
 #jdn-dic .jd-cintas:hover .jd-pista,
 #jdn-dic .jd-fuera .jd-pista,
-#jdn-dic .jd-fuera .jd-mandorla-svg {
+#jdn-dic .jd-fuera .jd-const-luz {
   animation-play-state: paused;
 }
 
@@ -559,87 +559,40 @@
   }
 }
 
-/* Mandorla de estrellas que respira */
-#jdn-dic .jd-mandorla-luz {
+/* Rostro de la Virgen de Guadalupe en constelación: ilustración hecha en Stitch (docs/design/v3).
+   Solo existe en escritorio; app.js pide la imagen cuando la columna se muestra. */
+#jdn-dic .jd-const-luz {
   position: absolute;
   top: 4%;
-  right: -8%;
-  bottom: 14%;
-  left: -8%;
+  right: 0;
+  bottom: 8%;
+  left: 0;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 230, 150, 0.75) 0%,
-    rgba(242, 196, 61, 0.3) 40%,
+    rgba(255, 226, 140, 0.13) 0%,
+    rgba(242, 196, 61, 0.05) 45%,
     rgba(242, 196, 61, 0) 70%
   );
 }
 
-#jdn-dic .jd-mandorla-svg {
+#jdn-dic .jd-const-img {
   position: relative;
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 730 / 1140;
+  aspect-ratio: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px rgba(242, 196, 61, 0.38));
+  transition: opacity 1.6s ease;
 }
 
-#jdn-dic .jd-m-rayos {
-  fill: none;
-  stroke: rgba(242, 196, 61, 0.3);
-  stroke-width: 2.2;
-  stroke-linecap: round;
+#jdn-dic .jd-const-img.jd-lista {
+  opacity: 1;
 }
 
-#jdn-dic .jd-m-luna {
-  fill: #08222a;
-  stroke: rgba(242, 196, 61, 0.85);
-  stroke-width: 2.5;
-}
-
-/* Verde azulado del manto de la tilma, con su galón dorado. */
-#jdn-dic .jd-m-manto {
-  fill: #1c6a6e;
-  stroke: var(--jd-oro);
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-
-#jdn-dic .jd-m-estrellas {
-  fill: none;
-  stroke: var(--jd-oro-claro);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-#jdn-dic .jd-manto-nota {
-  position: relative;
-  max-width: 280px;
-  margin: 6px auto 0;
-  font-family: var(--jd-f-titulo);
-  font-size: 14px;
-  font-style: italic;
-  line-height: 1.4;
-  text-align: center;
-  color: rgba(254, 255, 236, 0.72);
-}
-
-#jdn-dic.jd-js .jd-mandorla-svg {
-  animation: jd-respira 9s ease-in-out infinite alternate;
-}
-
-#jdn-dic.jd-js .jd-mandorla-luz {
+#jdn-dic.jd-js .jd-const-luz {
   animation: jd-late 9s ease-in-out infinite alternate;
-}
-
-@keyframes jd-respira {
-  from {
-    transform: scale(0.97);
-    opacity: 0.78;
-  }
-
-  to {
-    transform: scale(1.03);
-    opacity: 1;
-  }
 }
 
 @keyframes jd-late {
@@ -3245,11 +3198,12 @@
     margin-top: 40px;
   }
 
-  #jdn-dic .jd-mandorla {
+  #jdn-dic .jd-const {
     position: relative;
     display: block;
     justify-self: center;
-    width: min(340px, 100%);
+    width: min(520px, 100%);
+    aspect-ratio: 1;
     pointer-events: none;
   }
 

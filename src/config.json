@@ -9,5 +9,10 @@
   "privacyUrl": "",
   "urlPagina": "https://juandiegonetwork.com/diciembre2026",
   "urlVercel": "",
-  "ocultarFlotantesDelSitio": true
+  "ocultarFlotantesDelSitio": true,
+  "figuraHero": {
+    "archivo": "dist/assets/constelacion-guadalupe.webp",
+    "repo": "MGELAB/diciembre",
+    "commit": "9fa9db750e60150f81b11f6ad956bc9fab3d4055"
+  }
 }

@@ -1060,7 +1060,7 @@
       return { dimensionar, encender };
     })();
 
-    // Pausa del cielo, las cintas y la mandorla fuera de vista o con la pestaña oculta.
+    // Pausa del cielo, las cintas y el halo de la constelación fuera de vista o con la pestaña oculta.
     let heroVisible = true;
     const actualizarPausa = () => {
       const ver = heroVisible && !document.hidden;
@@ -1264,6 +1264,36 @@
     );
     limpiezas.push(() => cancelAnimationFrame(pendienteScroll));
 
+    // Rostro en constelación del hero. Solo se pide cuando su columna se muestra (escritorio), así
+    // el móvil no la descarga. Viene del repo público por CDN, con un segundo origen de respaldo;
+    // si ninguno responde, la columna queda con el cielo y no se anuncia una imagen que no está.
+    const figura = raiz.querySelector(".jd-const");
+    let figuraPedida = false;
+    const cargarFigura = () => {
+      if (figuraPedida || !figura || !JD.config.figura) return;
+      if (getComputedStyle(figura).display === "none") return;
+      figuraPedida = true;
+      const origenes = JD.config.figura.slice();
+      const img = document.createElement("img");
+      img.className = "jd-const-img";
+      img.alt = "";
+      img.width = 800;
+      img.height = 800;
+      img.decoding = "async";
+      img.onload = () => requestAnimationFrame(() => img.classList.add("jd-lista"));
+      img.onerror = () => {
+        if (origenes.length) img.src = origenes.shift();
+        else {
+          img.remove();
+          figura.removeAttribute("role");
+          figura.removeAttribute("aria-label");
+        }
+      };
+      img.src = origenes.shift();
+      figura.appendChild(img);
+    };
+    cargarFigura();
+
     // Medidas que dependen del tamaño: ancho, cielo, hilo y alto para el iframe.
     let temporizador = 0;
     let anchoCal = raiz.clientWidth;
@@ -1271,6 +1301,7 @@
       clearTimeout(temporizador);
       temporizador = setTimeout(() => {
         ajustarAncho();
+        cargarFigura();
         if (cielo) cielo.dimensionar();
         if (hilo) hilo.medir();
         if (anchoCal !== raiz.clientWidth) {
